@@ -1,16 +1,4 @@
-# Dossiers frères sur le Bureau (hors app)
-/Backups/
-/Lex/
-/Photos Voc latin/
-/Pirate PNG/
-
-# App
-node_modules/
-dist/
-.env
-.env.local
-.env.*.local
-*.log
-.DS_Store
-coverage/
-.vite/
+# Ne versionner que l'app Lexigo (dossier parent = brouillons / assets hors repo)
+/*
+!/.gitignore
+!/Lexigo app/
