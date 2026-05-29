@@ -3,10 +3,18 @@ import { Navigate, Route, Routes, useParams } from "react-router-dom";
 import { App as AntdApp, Spin } from "antd";
 import { AppLayout } from "./AppLayout";
 import { UserAppShell } from "./UserAppShell";
+import { ParentAuthProvider } from "./auth/ParentAuthContext";
+import { RequireParentAuth } from "./auth/RequireParentAuth";
+import { RedirectIfAuthed } from "./auth/RedirectIfAuthed";
 import { isGameOnlyBuild } from "./appMode";
 import { lazyWithRetry } from "./lazyWithRetry";
 import {
   ADMIN_HOME_PATH,
+  PARENT_APP_PATH,
+  PARENT_CHILDREN_NEW_PATH,
+  PARENT_CHILDREN_PATH,
+  PARENT_LOGIN_PATH,
+  PARENT_SIGNUP_PATH,
   USER_HOME_PATH,
   adminListEditPath,
   isAdminAreaAvailable,
@@ -24,6 +32,27 @@ const PlayDefiPage = lazyWithRetry(() =>
 );
 const PlaySwipePage = lazyWithRetry(() =>
   import("./pages/play/PlaySwipePage").then((m) => ({ default: m.PlaySwipePage })),
+);
+const ParentLoginPage = lazyWithRetry(() =>
+  import("./pages/parent/ParentLoginPage").then((m) => ({ default: m.ParentLoginPage })),
+);
+const ParentSignupPage = lazyWithRetry(() =>
+  import("./pages/parent/ParentSignupPage").then((m) => ({ default: m.ParentSignupPage })),
+);
+const ParentAuthShell = lazyWithRetry(() =>
+  import("./pages/parent/ParentAuthShell").then((m) => ({ default: m.ParentAuthShell })),
+);
+const ParentAppLayout = lazyWithRetry(() =>
+  import("./pages/parent/ParentAppLayout").then((m) => ({ default: m.ParentAppLayout })),
+);
+const ParentDashboardPage = lazyWithRetry(() =>
+  import("./pages/parent/ParentDashboardPage").then((m) => ({ default: m.ParentDashboardPage })),
+);
+const ParentChildrenListPage = lazyWithRetry(() =>
+  import("./pages/parent/ParentChildrenListPage").then((m) => ({ default: m.ParentChildrenListPage })),
+);
+const ParentNewChildPage = lazyWithRetry(() =>
+  import("./pages/parent/ParentNewChildPage").then((m) => ({ default: m.ParentNewChildPage })),
 );
 
 /** Anciens liens `/play/:id` (flashcards) et `/apword/:id` → Swipe. */
@@ -111,17 +140,34 @@ export function App() {
   ) : null;
 
   return (
-    <Suspense fallback={routeFallback}>
-      <Routes>
-        <Route element={<UserAppShell />}>
-          <Route path={USER_HOME_PATH} element={<GameHomePage />} />
-        </Route>
-        <Route element={<AppLayout />}>
-          {adminRoutes}
-          {playRoutes}
-        </Route>
-        <Route path="*" element={<Navigate to={USER_HOME_PATH} replace />} />
-      </Routes>
-    </Suspense>
+    <ParentAuthProvider>
+      <Suspense fallback={routeFallback}>
+        <Routes>
+          <Route element={<RedirectIfAuthed />}>
+            <Route element={<ParentAuthShell />}>
+              <Route path={PARENT_LOGIN_PATH} element={<ParentLoginPage />} />
+              <Route path={PARENT_SIGNUP_PATH} element={<ParentSignupPage />} />
+            </Route>
+          </Route>
+
+          <Route element={<RequireParentAuth />}>
+            <Route element={<ParentAppLayout />}>
+              <Route path={PARENT_APP_PATH} element={<ParentDashboardPage />} />
+              <Route path={PARENT_CHILDREN_PATH} element={<ParentChildrenListPage />} />
+              <Route path={PARENT_CHILDREN_NEW_PATH} element={<ParentNewChildPage />} />
+            </Route>
+          </Route>
+
+          <Route element={<UserAppShell />}>
+            <Route path={USER_HOME_PATH} element={<GameHomePage />} />
+          </Route>
+          <Route element={<AppLayout />}>
+            {adminRoutes}
+            {playRoutes}
+          </Route>
+          <Route path="*" element={<Navigate to={USER_HOME_PATH} replace />} />
+        </Routes>
+      </Suspense>
+    </ParentAuthProvider>
   );
 }
