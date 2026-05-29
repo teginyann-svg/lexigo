@@ -1,4 +1,4 @@
-# Ne versionner que l’app Lexilogo (dossier parent = brouillons / assets hors repo)
+# Ne versionner que l’app (dossier parent = brouillons / assets hors repo)
 /*
 !/.gitignore
-!/Lexilogo/
+!/Lexigo app/
