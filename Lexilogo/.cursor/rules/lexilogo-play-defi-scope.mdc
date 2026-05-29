@@ -1,0 +1,13 @@
+---
+description: Play mode changes target Défi only; leave Flashcards unless asked
+alwaysApply: true
+---
+
+# Play mode scope — Défi only
+
+Unless the user **explicitly** asks to change flashcards:
+
+- **Edit** the Défi flow: `src/pages/play/PlayDefiPage.tsx`, and déf-related wiring (routes, home links, grading used by déf, etc.).
+- **Do not modify** `src/pages/play/PlayFlashcardsPage.tsx` for Défi-only work.
+
+**Shared code** (`src/pages/play/playShared.tsx`, `src/styles/global.css` play blocks): change only when required for Défi. Prefer **Défi-scoped** selectors (e.g. `.lexigo-play-inner-card`, déf-specific classes) over changing rules that also apply to the single-card flashcards layout. If a shared change would alter flashcards, say so and narrow the CSS/structure unless the user wants both updated.

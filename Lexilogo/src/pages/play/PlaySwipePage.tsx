@@ -1,0 +1,491 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Link, useParams } from "react-router-dom";
+import { Button, Card, Flex, Typography } from "antd";
+import { ReloadOutlined } from "@ant-design/icons";
+import { USER_HOME_PATH } from "../../routes/appPaths";
+import type { VocabEntry } from "../../api/types";
+import {
+  PlayMissingListIdCard,
+  PlayPageShell,
+  PlayPrimaryButton,
+  PlayVocabLoadState,
+} from "./playShared";
+import { usePlayVocabList } from "./usePlayVocabList";
+import { resampleRecapBeforeReplay } from "../user/recapTest";
+import { SwipeCard, type SwipeCardHandle } from "./swipe/SwipeCard";
+import { SwipeHudStatsRow, type SwipeHudProps } from "./swipe/SwipeHud";
+import { SwipeBrainState } from "./swipe/SwipeBrainState";
+import { SwipeCompletionBar } from "./swipe/SwipeCompletionBar";
+import { SwipeKnownCelebration } from "./swipe/SwipeKnownCelebration";
+import { SwipeKnownReply } from "./swipe/SwipeKnownReply";
+import { SwipeListFinished } from "./swipe/SwipeListFinished";
+import { SwipePassRecap } from "./swipe/SwipePassRecap";
+import { SwipeResults } from "./swipe/SwipeResults";
+import { SwipeSessionSetsResults } from "./swipe/SwipeSessionSetsResults";
+import { SwipeSetIntermediaryResults } from "./swipe/SwipeSetIntermediaryResults";
+import { SwipeUnknownReveal } from "./swipe/SwipeUnknownReveal";
+import { SwipeUnknownAnswer } from "./swipe/SwipeUnknownAnswer";
+import { useSwipeSession } from "./swipe/useSwipeSession";
+import { SWIPE_LOGO_IMG, SWIPE_LIGHTNING_IMG, SWIPE_STAR_IMG } from "./swipe/swipeAssets";
+import { pctOrZero } from "./swipe/swipeMetrics";
+import { PLAY_CARD_MODE_CLASS } from "./playModes";
+
+function entryWord(entry: VocabEntry | undefined, askSide: "source" | "translation"): string {
+  if (!entry) return "";
+  return askSide === "translation"
+    ? String(entry.translation ?? "").trim()
+    : String(entry.source ?? "").trim();
+}
+
+export function PlaySwipePage() {
+  const { id } = useParams<{ id: string }>();
+  const listId = useMemo(() => id ?? "", [id]);
+  const { data, loadError, reload } = usePlayVocabList(listId);
+  const [askSide, setAskSide] = useState<"source" | "translation">("source");
+
+  const entries = data?.entries ?? [];
+  const entryById = useMemo(() => new Map(entries.map((e) => [e.id, e])), [entries]);
+
+  const {
+    phase,
+    streak,
+    sessionXp,
+    summary,
+    currentEntryId,
+    passRecapItems,
+    currentSetSize,
+    currentSetWordIndex,
+    displayWordIndex,
+    displayWordTotal,
+    setsCompleted,
+    setIndex,
+    setCount,
+    playableCount,
+    wordsCompleted,
+    listTotalWords,
+    listProgressWords,
+    upcomingSetIds,
+    setSize,
+    currentSetFirstAttemptKnown,
+    currentSetFirstAttemptSeen,
+    startFromTitle,
+    beginUnknownSwipe,
+    beginKnownSwipe,
+    markKnown,
+    markUnknown,
+    retryMissed,
+    continueMoreWords,
+    restartCurrentSet,
+    retryAllSessionMissed,
+    endSession,
+    replayAll,
+    resetListAndRestart,
+  } = useSwipeSession({
+    listDataId: data?.id,
+    dataPresent: Boolean(data),
+    entries,
+  });
+
+  const handleReplayAll = useCallback(() => {
+    resampleRecapBeforeReplay(listId, reload);
+    replayAll();
+  }, [listId, reload, replayAll]);
+
+  const handleResetListAndRestart = useCallback(() => {
+    resampleRecapBeforeReplay(listId, reload);
+    resetListAndRestart();
+  }, [listId, reload, resetListAndRestart]);
+
+  useEffect(() => {
+    const p = new URLSearchParams(window.location.search);
+    const ask = p.get("ask");
+    if (ask === "translation" || ask === "source") setAskSide(ask);
+  }, []);
+
+  const [knownStep, setKnownStep] = useState<"none" | "celebrate" | "reply">("none");
+  const [unknownStep, setUnknownStep] = useState<"none" | "reveal" | "answer">("none");
+  const [unknownXpPenalty, setUnknownXpPenalty] = useState(100);
+  const [knownXpGain, setKnownXpGain] = useState(100);
+  const [resultsRevealed, setResultsRevealed] = useState(false);
+
+  useEffect(() => {
+    setKnownStep("none");
+    setUnknownStep("none");
+  }, [phase, currentEntryId]);
+
+  useEffect(() => {
+    if (phase !== "summary") setResultsRevealed(false);
+  }, [phase]);
+
+  const handleSwipeKnown = useCallback(() => {
+    setUnknownStep("none");
+    setKnownXpGain(beginKnownSwipe());
+    setKnownStep("celebrate");
+  }, [beginKnownSwipe]);
+
+  const handleAdvanceFromCelebration = useCallback(() => {
+    setKnownStep("reply");
+  }, []);
+
+  const handleAdvanceFromKnownReply = useCallback(() => {
+    setKnownStep("none");
+    markKnown(knownXpGain);
+  }, [markKnown, knownXpGain]);
+
+  const handleSwipeUnknown = useCallback(() => {
+    setUnknownXpPenalty(beginUnknownSwipe());
+    setUnknownStep("reveal");
+  }, [beginUnknownSwipe]);
+
+  const handleAdvanceFromUnknownReveal = useCallback(() => {
+    setUnknownStep("answer");
+  }, []);
+
+  const handleAdvanceFromUnknownAnswer = useCallback(() => {
+    setUnknownStep("none");
+    markUnknown(unknownXpPenalty);
+  }, [markUnknown, unknownXpPenalty]);
+
+  useEffect(() => {
+    if (phase !== "playing" || !currentEntryId || knownStep !== "none" || unknownStep !== "none")
+      return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      const tag = target?.tagName;
+      if (
+        tag === "INPUT" ||
+        tag === "TEXTAREA" ||
+        tag === "SELECT" ||
+        target?.isContentEditable
+      ) {
+        return;
+      }
+      if (e.key === "ArrowRight") {
+        e.preventDefault();
+        swipeCardRef.current?.triggerKnown();
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        swipeCardRef.current?.triggerUnknown();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [phase, currentEntryId, knownStep, unknownStep]);
+
+  const homePath = USER_HOME_PATH;
+  const currentEntry = currentEntryId ? entryById.get(currentEntryId) : undefined;
+  const currentWord = entryWord(currentEntry, askSide);
+  const currentAnswer = entryWord(
+    currentEntry,
+    askSide === "source" ? "translation" : "source",
+  );
+  const listFinished = playableCount > 0 && wordsCompleted >= playableCount;
+  const noMoreWordsToStart = !listFinished && upcomingSetIds.length === 0;
+  const swipeCardRef = useRef<SwipeCardHandle>(null);
+
+  if (!listId) {
+    return (
+      <PlayPageShell>
+        <PlayMissingListIdCard />
+      </PlayPageShell>
+    );
+  }
+
+  if (loadError) {
+    return (
+      <PlayPageShell>
+        <PlayVocabLoadState listId={listId} loadError={loadError} onRetry={reload} />
+      </PlayPageShell>
+    );
+  }
+
+  if (!data) {
+    return (
+      <PlayPageShell>
+        <PlayVocabLoadState listId={listId} loadError={null} onRetry={reload} />
+      </PlayPageShell>
+    );
+  }
+
+  const cardClass = `${PLAY_CARD_MODE_CLASS.swipe} lexigo-play-card--${phase}`;
+  const remainingInList = Math.max(0, playableCount - wordsCompleted);
+  const upcomingSetSize = Math.min(setSize, remainingInList);
+  const setRetentionPct = pctOrZero(currentSetFirstAttemptKnown, currentSetFirstAttemptSeen);
+  const summaryRetentionPct = summary
+    ? pctOrZero(summary.firstAttemptKnown, summary.firstAttemptSeen)
+    : 0;
+  const isSummaryRevealed = phase === "summary" && Boolean(summary) && resultsRevealed;
+  const shellModifier = isSummaryRevealed ? " lexigo-play-swipe-shell--summary-revealed" : "";
+
+  const showGlobalProgress = playableCount > 0;
+
+  const swipeHudStatsProps: SwipeHudProps = {
+    setIndex,
+    setCount,
+    wordsCompleted,
+    playableCount,
+    ...(phase === "continuePrompt" || isSummaryRevealed
+      ? { completedSetCount: setsCompleted }
+      : {}),
+  };
+
+  return (
+    <PlayPageShell>
+      <div className={`lexigo-play-swipe-shell lexigo-play-swipe-shell--${phase}${shellModifier}`}>
+        {showGlobalProgress && !isSummaryRevealed && phase !== "continuePrompt" ? (
+          <div className="lexigo-play-swipe-global-progress">
+            <div className="lexigo-play-swipe-global-progress-meta">
+              <SwipeHudStatsRow {...swipeHudStatsProps} />
+            </div>
+            <SwipeCompletionBar
+              progressWords={listProgressWords}
+              totalWords={listTotalWords}
+            />
+          </div>
+        ) : null}
+        {phase === "title" ? (
+          listFinished ? (
+            <Card className={`lexigo-card lexigo-play-card ${cardClass}`}>
+              <SwipeListFinished
+                totalWords={playableCount}
+                homePath={homePath}
+                onRetest={handleResetListAndRestart}
+              />
+            </Card>
+          ) : (
+            <>
+              <Card className={`lexigo-card lexigo-play-card ${cardClass}`}>
+                <div className="lexigo-play-swipe-title">
+                  <img
+                    src={SWIPE_LOGO_IMG}
+                    alt="Swipe"
+                    className="lexigo-play-swipe-logo lexigo-play-swipe-logo--title"
+                  />
+                  <div className="lexigo-play-swipe-title-text">
+                    <h2 className="lexigo-play-swipe-title-heading">Comment jouer ?</h2>
+                    <p className="lexigo-play-swipe-title-paragraph">
+                      Glisse <strong>à droite</strong> si tu connais la traduction du mot,{" "}
+                      <strong>à gauche</strong> si tu ne la connais pas.
+                    </p>
+                  </div>
+                </div>
+              </Card>
+              <div className="lexigo-play-swipe-title-actions">
+                {noMoreWordsToStart ? (
+                  <p className="lexigo-play-swipe-title-note">
+                    Aucun mot disponible pour le moment.
+                  </p>
+                ) : null}
+                <PlayPrimaryButton
+                  size="large"
+                  autoFocus
+                  disabled={noMoreWordsToStart}
+                  onClick={startFromTitle}
+                >
+                  Commencer
+                </PlayPrimaryButton>
+              </div>
+            </>
+          )
+        ) : isSummaryRevealed ? (
+          <div className="lexigo-play-swipe-summary-layout">
+            {showGlobalProgress ? (
+              <div className="lexigo-play-swipe-global-progress lexigo-play-swipe-global-progress--summary">
+                <div className="lexigo-play-swipe-global-progress-meta">
+                  <SwipeHudStatsRow {...swipeHudStatsProps} />
+                </div>
+                <SwipeCompletionBar
+                  progressWords={listProgressWords}
+                  totalWords={listTotalWords}
+                />
+              </div>
+            ) : null}
+            <Card className={`lexigo-card lexigo-play-card ${cardClass}`}>
+              <div className="lexigo-play-swipe-summary">
+                <SwipeResults
+                  knownCount={summary!.wordsMastered}
+                  unknownCount={Math.max(0, summary!.wordsSeen - summary!.wordsMastered)}
+                  streak={summary!.bestStreak}
+                  xp={summary!.sessionXp}
+                  firstAttemptSeen={summary!.firstAttemptSeen}
+                  firstAttemptKnown={summary!.firstAttemptKnown}
+                />
+                <SwipeSessionSetsResults
+                  sets={summary!.setResults}
+                  onRetryAllMissed={retryAllSessionMissed}
+                />
+                <Flex gap={12} wrap justify="center" className="lexigo-play-swipe-summary-actions">
+                  <PlayPrimaryButton autoFocus icon={<ReloadOutlined />} onClick={handleReplayAll}>
+                    Recommencer
+                  </PlayPrimaryButton>
+                  <Link to={homePath}>
+                    <Button>Accueil</Button>
+                  </Link>
+                </Flex>
+              </div>
+            </Card>
+            <SwipeBrainState precisionPct={summaryRetentionPct} />
+          </div>
+        ) : phase === "continuePrompt" ? (
+          <div className="lexigo-play-swipe-summary-layout lexigo-play-swipe-intermediary-layout">
+            {showGlobalProgress ? (
+              <div className="lexigo-play-swipe-global-progress lexigo-play-swipe-global-progress--summary">
+                <div className="lexigo-play-swipe-global-progress-meta">
+                  <SwipeHudStatsRow {...swipeHudStatsProps} />
+                </div>
+                <SwipeCompletionBar
+                  progressWords={listProgressWords}
+                  totalWords={listTotalWords}
+                />
+              </div>
+            ) : null}
+            <Card className={`lexigo-card lexigo-play-card ${cardClass}`}>
+              <SwipeSetIntermediaryResults
+                setWordCount={currentSetSize}
+                firstAttemptKnown={currentSetFirstAttemptKnown}
+                firstAttemptSeen={currentSetFirstAttemptSeen}
+                upcomingSetSize={upcomingSetSize}
+                onContinue={continueMoreWords}
+                onRestartSet={restartCurrentSet}
+                onEndSession={endSession}
+              />
+            </Card>
+            <SwipeBrainState precisionPct={setRetentionPct} />
+          </div>
+        ) : (
+          <Card className={`lexigo-card lexigo-play-card ${cardClass}`}>
+
+          {phase === "playing" ? (
+            <div
+              className={`lexigo-play-swipe-playing${
+                unknownStep === "answer" || knownStep === "reply"
+                  ? " lexigo-play-swipe-playing--answer"
+                  : ""
+              }`}
+            >
+              {unknownStep !== "answer" && knownStep !== "reply" ? (
+                <>
+                  <img
+                    src={SWIPE_LOGO_IMG}
+                    alt="Swipe"
+                    className="lexigo-play-swipe-logo lexigo-play-swipe-logo--playing"
+                  />
+                  <div className="lexigo-play-swipe-streaks-completion">
+                    <div className="lexigo-play-swipe-hud-strip" role="status">
+                      <span className="lexigo-play-swipe-hud-strip-item">
+                        <img
+                          src={SWIPE_LIGHTNING_IMG}
+                          alt=""
+                          className="lexigo-play-swipe-hud-strip-icon"
+                          aria-hidden
+                        />
+                        <span>Streaks (set) : {streak}</span>
+                      </span>
+                      <span className="lexigo-play-swipe-hud-strip-item">
+                        <img
+                          src={SWIPE_STAR_IMG}
+                          alt=""
+                          className="lexigo-play-swipe-hud-strip-icon"
+                          aria-hidden
+                        />
+                        <span
+                          className={
+                            sessionXp < 0 ? "lexigo-play-swipe-hud-xp lexigo-play-swipe-hud-xp--negative" : "lexigo-play-swipe-hud-xp"
+                          }
+                        >
+                          XP : {sessionXp}
+                        </span>
+                      </span>
+                    </div>
+                  </div>
+                </>
+              ) : null}
+              <div className="lexigo-play-swipe-word-section">
+                {knownStep === "celebrate" ? (
+                  <SwipeKnownCelebration
+                    onAdvance={handleAdvanceFromCelebration}
+                    xpGain={knownXpGain}
+                  />
+                ) : knownStep === "reply" ? (
+                  <SwipeKnownReply
+                    word={currentWord}
+                    answer={currentAnswer}
+                    onAdvance={handleAdvanceFromKnownReply}
+                  />
+                ) : unknownStep === "reveal" ? (
+                  <SwipeUnknownReveal
+                    onAdvance={handleAdvanceFromUnknownReveal}
+                    penalty={unknownXpPenalty}
+                  />
+                ) : unknownStep === "answer" ? (
+                  <SwipeUnknownAnswer
+                    word={currentWord}
+                    answer={currentAnswer}
+                    onAdvance={handleAdvanceFromUnknownAnswer}
+                  />
+                ) : (
+                  <SwipeCard
+                    ref={swipeCardRef}
+                    word={currentWord || "…"}
+                    onKnown={handleSwipeKnown}
+                    onUnknown={handleSwipeUnknown}
+                    disabled={!currentEntryId}
+                  />
+                )}
+                {unknownStep !== "answer" && knownStep !== "reply" ? (
+                  <p className="lexigo-play-swipe-word-counter">
+                    {displayWordIndex}/{displayWordTotal}{" "}
+                    <span className="lexigo-play-swipe-word-counter-set">dans ce set</span>
+                  </p>
+                ) : null}
+              </div>
+            </div>
+          ) : null}
+
+          {phase === "passRecap" ? (
+            <SwipePassRecap
+              items={passRecapItems}
+              entryById={entryById}
+              onRetry={retryMissed}
+            />
+          ) : null}
+
+          {phase === "summary" && summary ? (
+            !resultsRevealed ? (
+              <div className="lexigo-play-swipe-results-gate">
+                <img
+                  src={SWIPE_LOGO_IMG}
+                  alt="Swipe"
+                  className="lexigo-play-swipe-logo lexigo-play-swipe-logo--summary"
+                />
+                <Typography.Title
+                  level={3}
+                  style={{
+                    margin: 0,
+                    textAlign: "center",
+                    fontFamily: "\"Inter\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+                    color: "#323338",
+                  }}
+                >
+                  {summary.listFinished
+                    ? "Vocabulaire terminé !"
+                    : summary.stoppedByUser
+                      ? "Progression sauvegardée"
+                      : "Partie terminée"}
+                </Typography.Title>
+                <PlayPrimaryButton
+                  size="large"
+                  autoFocus
+                  onClick={() => setResultsRevealed(true)}
+                >
+                  Voir les résultats
+                </PlayPrimaryButton>
+              </div>
+            ) : null
+          ) : null}
+          </Card>
+        )}
+      </div>
+    </PlayPageShell>
+  );
+}

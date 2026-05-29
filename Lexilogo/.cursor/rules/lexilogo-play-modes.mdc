@@ -1,0 +1,17 @@
+---
+description: Flashcards vs Mode défi — designs séparés (pas de style partagé implicite)
+globs: src/pages/play/**,src/AppLayout.tsx,src/styles/global.css
+alwaysApply: false
+---
+
+# Modes de jeu (designs indépendants)
+
+- **Source de vérité** : `src/pages/play/playModes.ts` (classes, routes, tableau récap).
+- **Flashcards** : `PLAY_CARD_MODE_CLASS.flashcards`, `playCardChrome`, fond grotte dans `AppLayout` si `isFlashcardsPlayPath`.
+- **Défi** : `PLAY_CARD_MODE_CLASS.defiOuter`, `playCardChromeDefi`, fond nuit si `isDefiPlayPath`.
+
+## Règles
+
+- Ne pas appliquer une couleur / dégradé / image d’un mode à l’autre sans **nouveau sélecteur** du type `.lexigo-play-card--flashcards` ou `.lexigo-play-card--defi-outer` (ou fichier dédié plus tard).
+- Les pages utilisent **`playCardChrome`** (flashcards) ou **`playCardChromeDefi`** (défi) pour la carte externe — ne pas mélanger.
+- Le **`AppLayout`** ne doit pas traiter `/play/` et `/defi/` avec le même fond : utiliser `isFlashcardsPlayPath` / `isDefiPlayPath`.

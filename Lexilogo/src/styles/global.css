@@ -1,0 +1,3921 @@
+@import url("https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap");
+
+html,
+body {
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  min-height: 100%;
+  min-height: 100dvh;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  overflow-x: clip;
+  font-family: Figtree, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background: #f7f8fb;
+  color: #1f2328;
+}
+
+#root {
+  width: 100%;
+  max-width: 100%;
+  min-height: 100%;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Screen-reader only (e.g. libellé d’un item menu icône seule) */
+.lexigo-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Listes : lien « jouer » (icône) — même gabarit qu’un ant-btn texte icône seule */
+.lexigo-home-table-play-link {
+  display: inline-flex;
+  width: 32px;
+  height: 32px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  color: rgba(0, 0, 0, 0.88);
+  line-height: 1;
+  text-decoration: none;
+}
+
+.lexigo-home-table-play-link:hover {
+  color: rgba(0, 0, 0, 0.88);
+  background: rgba(0, 0, 0, 0.06);
+}
+
+.lexigo-home-table-play-link:focus-visible {
+  outline: 2px solid #6161ff;
+  outline-offset: 1px;
+}
+
+/* User home shell (accueil élève / jeu seul) */
+.lexigo-user-shell {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: #e3ebfd;
+}
+
+.lexigo-user-shell-header.ant-layout-header {
+  height: 64px;
+  line-height: 64px;
+  padding: 0;
+  background: #fafafa;
+  border-bottom: 1px solid #e6e9ef;
+}
+
+.lexigo-user-shell-header-inner {
+  height: 64px;
+  padding-inline: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.lexigo-user-shell-header-start {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.lexigo-admin-nav-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  border-radius: 999px;
+}
+
+.lexigo-admin-nav-avatar:focus-visible {
+  outline: 2px solid #1668dc;
+  outline-offset: 2px;
+}
+
+.lexigo-admin-nav-avatar--user .ant-avatar {
+  background: #e6e9ef;
+  color: #676879;
+}
+
+.lexigo-admin-nav-avatar--admin .ant-avatar {
+  background: #e6e9ef;
+  color: #676879;
+}
+
+.lexigo-admin-nav-avatar--play .ant-avatar {
+  background: rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.lexigo-admin-nav-menu-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.lexigo-admin-nav-menu-link:hover {
+  color: inherit;
+}
+
+.lexigo-user-shell-home {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  color: #323338;
+  font-size: 18px;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.lexigo-user-shell-home:hover {
+  color: #323338;
+  background: #f5f6f8;
+}
+
+.lexigo-user-shell-logo {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  line-height: 0;
+}
+
+.lexigo-user-shell-logo-placeholder {
+  display: block;
+  width: 128px;
+  height: 36px;
+  border-radius: 8px;
+  background: #e6e9ef;
+  border: 1px dashed #c3c6d4;
+}
+
+.lexigo-user-shell-cours-trigger.ant-btn {
+  height: 40px;
+  padding-inline: 12px;
+  color: #323338;
+  font-size: 14px;
+  font-weight: 500;
+  gap: 6px;
+}
+
+.lexigo-user-shell-cours-trigger.ant-btn:hover {
+  color: #323338;
+  background: #f5f6f8;
+}
+
+.lexigo-user-shell-cours-trigger-chevron {
+  font-size: 10px;
+  color: #676879;
+}
+
+.lexigo-user-cours-menu.ant-dropdown-menu {
+  min-width: 11rem;
+}
+
+.lexigo-user-shell-main.ant-layout-content {
+  flex: 1;
+  min-height: 0;
+  padding: 0;
+  background: #e3ebfd;
+}
+
+.lexigo-user-home-blank {
+  min-height: 100%;
+}
+
+.lexigo-user-home-hint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40vh;
+  padding: 24px 16px;
+  text-align: center;
+}
+
+/* Catalogue vocabulaire (Figma — 3ème cycle) */
+.lexigo-vocab-catalog {
+  position: relative;
+  min-height: 100%;
+  overflow: hidden;
+}
+
+.lexigo-vocab-catalog-side-deco {
+  pointer-events: none;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: min(5vw, 32px);
+  background: linear-gradient(
+    180deg,
+    #000000 0%,
+    #000000 33.33%,
+    #dd0000 33.33%,
+    #dd0000 66.66%,
+    #ffce00 66.66%,
+    #ffce00 100%
+  );
+}
+
+.lexigo-vocab-catalog-side-deco--left {
+  left: 0;
+}
+
+.lexigo-vocab-catalog-side-deco--right {
+  right: 0;
+}
+
+.lexigo-vocab-catalog-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 16px 16px 32px;
+}
+
+.lexigo-vocab-catalog-breadcrumb.ant-breadcrumb {
+  font-size: 14px;
+}
+
+.lexigo-vocab-catalog-breadcrumb .ant-breadcrumb-link,
+.lexigo-vocab-catalog-breadcrumb .ant-breadcrumb-separator {
+  color: rgba(0, 0, 0, 0.45);
+}
+
+.lexigo-vocab-catalog-breadcrumb-current {
+  color: #323338;
+  font-weight: 500;
+}
+
+.lexigo-vocab-catalog-breadcrumb-sep {
+  display: inline-block;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.25);
+  vertical-align: middle;
+}
+
+.lexigo-vocab-catalog-divider {
+  height: 1px;
+  margin: 12px 0 24px;
+  background: #e6e9ef;
+}
+
+.lexigo-vocab-catalog-loading {
+  display: flex;
+  justify-content: center;
+  padding: 48px;
+}
+
+.lexigo-vocab-catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 30px;
+}
+
+@media (max-width: 900px) {
+  .lexigo-vocab-catalog-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+}
+
+@media (max-width: 560px) {
+  .lexigo-vocab-catalog-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .lexigo-vocab-catalog-side-deco {
+    display: none;
+  }
+}
+
+.lexigo-vocab-catalog-card.ant-card {
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow:
+    0 1px 2px -2px rgba(0, 0, 0, 0.16),
+    0 3px 6px 0 rgba(0, 0, 0, 0.12);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.lexigo-vocab-catalog-card.ant-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.lexigo-vocab-catalog-card--disabled.ant-card {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.lexigo-vocab-catalog-card--disabled.ant-card:hover {
+  transform: none;
+  box-shadow:
+    0 1px 2px -2px rgba(0, 0, 0, 0.16),
+    0 3px 6px 0 rgba(0, 0, 0, 0.12),
+    0 5px 12px 4px rgba(0, 0, 0, 0.09);
+}
+
+.lexigo-vocab-catalog-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 38px;
+  padding: 8px 12px;
+  background: rgba(0, 0, 0, 0.02);
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.lexigo-vocab-catalog-card-title {
+  font-size: 14px !important;
+  line-height: 22px !important;
+  color: #323338 !important;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lexigo-vocab-catalog-card-index {
+  margin-right: 4px;
+}
+
+.lexigo-vocab-catalog-flag.lexigo-subject-flag {
+  flex-shrink: 0;
+}
+
+/* Drapeaux matière (25×16) */
+.lexigo-subject-flag {
+  display: inline-block;
+  width: 25px;
+  height: 16px;
+  border-radius: 2px;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.12);
+  background: #e6e9ef;
+}
+
+/* Allemagne — horizontal noir / rouge / or */
+.lexigo-subject-flag--de {
+  background: linear-gradient(
+    180deg,
+    #000000 0%,
+    #000000 33.33%,
+    #dd0000 33.33%,
+    #dd0000 66.66%,
+    #ffce00 66.66%,
+    #ffce00 100%
+  );
+}
+
+/* France — vertical bleu / blanc / rouge */
+.lexigo-subject-flag--fr {
+  background: linear-gradient(
+    90deg,
+    #002395 0%,
+    #002395 33.33%,
+    #ffffff 33.33%,
+    #ffffff 66.66%,
+    #ed2939 66.66%,
+    #ed2939 100%
+  );
+}
+
+/* Italie — vertical vert / blanc / rouge */
+.lexigo-subject-flag--it {
+  background: linear-gradient(
+    90deg,
+    #009246 0%,
+    #009246 33.33%,
+    #ffffff 33.33%,
+    #ffffff 66.66%,
+    #ce2b37 66.66%,
+    #ce2b37 100%
+  );
+}
+
+/* Anglais — simplifié (Union Jack, lisible à petite taille) */
+.lexigo-subject-flag--en {
+  background-color: #012169;
+  background-image:
+    linear-gradient(18deg, transparent 46%, #ffffff 46%, #ffffff 54%, transparent 54%),
+    linear-gradient(-18deg, transparent 46%, #ffffff 46%, #ffffff 54%, transparent 54%),
+    linear-gradient(90deg, transparent 44%, #ffffff 44%, #ffffff 56%, transparent 56%),
+    linear-gradient(0deg, transparent 44%, #ffffff 44%, #ffffff 56%, transparent 56%),
+    linear-gradient(90deg, transparent 47%, #c8102e 47%, #c8102e 53%, transparent 53%),
+    linear-gradient(0deg, transparent 47%, #c8102e 47%, #c8102e 53%, transparent 53%);
+}
+
+/* Latin — pourpre / or (repère visuel, pas un État) */
+.lexigo-subject-flag--la {
+  background: linear-gradient(180deg, #6b2d5c 0%, #6b2d5c 50%, #c9a227 50%, #c9a227 100%);
+}
+
+.lexigo-subject-flag--neutral {
+  background: linear-gradient(180deg, #c3c6d4 0%, #676879 100%);
+}
+
+.lexigo-vocab-catalog-card-cover {
+  aspect-ratio: 315 / 191;
+  background: #f5f6f8;
+}
+
+.lexigo-vocab-catalog-card-cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.lexigo-vocab-catalog-play-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.lexigo-user-shell-footer.ant-layout-footer {
+  height: 40px;
+  min-height: 40px;
+  padding: 0 16px;
+  line-height: 40px;
+  text-align: center;
+  background: #fafafa;
+  border-top: 1px solid #e6e9ef;
+}
+
+.lexigo-user-shell-footer-text {
+  font-size: 12px;
+  color: #8c8c8c;
+}
+
+/* App shell — dynamic viewport height (mobile browser chrome) */
+.lexigo-app-shell {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  flex: 1;
+}
+
+.lexigo-app-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.lexigo-app-content:not(.lexigo-app-content--play) {
+  padding-top: 40px;
+}
+
+.lexigo-app-shell--backend {
+  background: #e3ebfd;
+}
+
+.lexigo-app-shell--backend .lexigo-app-content {
+  background: #e3ebfd;
+}
+
+@media (max-width: 560px) {
+  .lexigo-app-content:not(.lexigo-app-content--play) {
+    padding-top: 16px;
+  }
+
+  .lexigo-app-shell--backend .lexigo-app-header .lexigo-app-header-inner {
+    padding-inline: 12px;
+  }
+}
+
+.lexigo-app-content--play {
+  padding-top: 28px;
+  min-height: calc(100vh - 112px);
+  min-height: calc(100dvh - 112px);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: top center;
+}
+
+@media (max-width: 560px) {
+  .lexigo-app-content--play {
+    padding-top: 44px;
+  }
+}
+
+/* App shell header: Figma split bar + logo overlap */
+.ant-layout-header.lexigo-app-header {
+  overflow: visible !important;
+}
+
+/* Frontend /play/ : menu desktop (Défi / Swipe) + hamburger mobile */
+.lexigo-app-shell--play .lexigo-app-header .lexigo-app-header-nav-menu--play.ant-menu-horizontal {
+  flex: 0 0 auto;
+  border-bottom: none;
+  background: transparent;
+  line-height: 62px;
+  min-width: 0;
+}
+
+.lexigo-app-shell--play .lexigo-app-header .lexigo-app-header-nav-menu--play.ant-menu-horizontal > .ant-menu-item {
+  padding-inline: 12px;
+  color: rgba(255, 255, 255, 0.65) !important;
+}
+
+.lexigo-app-shell--play .lexigo-app-header .lexigo-app-header-nav-menu--play.ant-menu-horizontal > .ant-menu-item:hover {
+  color: rgba(255, 255, 255, 0.95) !important;
+}
+
+.lexigo-app-shell--play .lexigo-app-header .lexigo-app-header-nav-menu--play.ant-menu-horizontal > .ant-menu-item-selected {
+  color: rgba(255, 255, 255, 0.98) !important;
+}
+
+.lexigo-app-shell--play .lexigo-app-header .lexigo-app-header-nav-menu--play.ant-menu-horizontal .ant-menu-item::after,
+.lexigo-app-shell--play .lexigo-app-header .lexigo-app-header-nav-menu--play.ant-menu-horizontal .ant-menu-item-selected::after {
+  display: none !important;
+}
+
+.lexigo-app-header-nav-menu--play-desktop {
+  display: none;
+}
+
+.lexigo-app-header-play-menu-mobile {
+  display: inline-flex;
+}
+
+@media (min-width: 561px) {
+  .lexigo-app-header-nav-menu--play-desktop {
+    display: flex;
+  }
+
+  .lexigo-app-header-play-menu-mobile {
+    display: none;
+  }
+}
+
+.lexigo-app-shell--play .lexigo-app-header .lexigo-app-header-inner {
+  padding-top: env(safe-area-inset-top, 0px);
+  box-sizing: border-box;
+}
+
+.lexigo-app-shell--play .lexigo-app-header .lexigo-app-header-play-menu-trigger.ant-btn {
+  width: 40px;
+  height: 40px;
+  color: rgba(255, 255, 255, 0.78) !important;
+}
+
+@media (max-width: 560px) {
+  .lexigo-app-shell--play .lexigo-app-header .lexigo-app-header-play-menu-trigger.ant-btn {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+.lexigo-app-shell--play .lexigo-app-header .lexigo-app-header-play-menu-trigger.ant-btn:hover {
+  color: rgba(255, 255, 255, 0.98) !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+}
+
+.lexigo-app-shell--play .lexigo-app-header .lexigo-app-header-play-menu-trigger.ant-btn .anticon {
+  font-size: 18px;
+}
+
+.lexigo-app-shell--play .lexigo-app-header .lexigo-app-header-play-home {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  margin-right: 8px;
+  border-radius: 8px;
+  color: rgba(255, 255, 255, 0.78);
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.lexigo-app-shell--play .lexigo-app-header .lexigo-app-header-play-home:hover {
+  color: rgba(255, 255, 255, 0.98);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.lexigo-app-shell--play .lexigo-app-header .lexigo-app-header-play-home .anticon {
+  font-size: 18px;
+}
+
+/* Frontend /play/ : fil d’Ariane ailleurs */
+.lexigo-app-shell--play .lexigo-app-header .ant-breadcrumb a,
+.lexigo-app-shell--play .lexigo-app-header .ant-breadcrumb-link {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.lexigo-app-shell--play .lexigo-app-header .ant-breadcrumb a:hover {
+  color: #fff;
+}
+
+.lexigo-app-shell--play .lexigo-app-header .ant-breadcrumb-separator {
+  color: rgba(255, 255, 255, 0.35);
+}
+
+/* Séparateur fil d’Ariane : point discret (remplace le « / » par défaut). */
+.lexigo-app-breadcrumb-separator-dot {
+  display: inline-block;
+  width: 3px;
+  height: 3px;
+  margin: 0 8px;
+  border-radius: 50%;
+  vertical-align: middle;
+  background: rgba(255, 255, 255, 0.32);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+.lexigo-app-shell--backend .lexigo-app-header .lexigo-app-breadcrumb-separator-dot {
+  background: #c3c6d4;
+  box-shadow: none;
+}
+
+.lexigo-app-shell--play .lexigo-app-header .ant-breadcrumb li:last-child {
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.lexigo-app-shell--play .lexigo-app-header a.lexigo-app-header-brand {
+  font-family: Figtree, system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 18px;
+  line-height: 1.2;
+  color: rgba(255, 255, 255, 0.96);
+  text-decoration: none;
+  letter-spacing: -0.02em;
+}
+
+.lexigo-app-shell--play .lexigo-app-header a.lexigo-app-header-brand:hover {
+  color: #fff;
+}
+
+/* Backend : bandeau & fond blancs — texte foncé (tokens Lexilogo) */
+.lexigo-app-shell--backend .lexigo-app-header .ant-breadcrumb a,
+.lexigo-app-shell--backend .lexigo-app-header .ant-breadcrumb-link {
+  color: #676879;
+}
+
+.lexigo-app-shell--backend .lexigo-app-header .ant-breadcrumb a:hover {
+  color: #323338;
+}
+
+.lexigo-app-shell--backend .lexigo-app-header .ant-breadcrumb-separator {
+  color: #c3c6d4;
+}
+
+.lexigo-app-shell--backend .lexigo-app-header .ant-breadcrumb li:last-child {
+  color: #323338;
+}
+
+.lexigo-app-shell--backend .lexigo-app-header a.lexigo-app-header-brand {
+  font-family: Figtree, system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 18px;
+  line-height: 1.2;
+  color: #000000;
+  text-decoration: none;
+  letter-spacing: -0.02em;
+}
+
+.lexigo-app-shell--backend .lexigo-app-header a.lexigo-app-header-brand:hover {
+  color: #000000;
+  opacity: 0.85;
+}
+
+.lexigo-app-shell--backend .lexigo-app-header .ant-btn-text.ant-btn-icon-only {
+  color: #676879 !important;
+}
+
+.lexigo-app-shell--backend .lexigo-app-header .ant-btn-text.ant-btn-icon-only:hover {
+  color: #323338 !important;
+  background: rgba(0, 0, 0, 0.04) !important;
+}
+
+/* Menu principal (Listes / Défi) — bandeau backend */
+.lexigo-app-shell--backend .lexigo-app-header .lexigo-app-header-nav-menu.ant-menu-horizontal {
+  flex: 0 0 auto;
+  border-bottom: none;
+  background: transparent;
+  line-height: 62px;
+  min-width: auto;
+}
+
+.lexigo-app-shell--backend .lexigo-app-header .lexigo-app-header-nav-menu .ant-menu-overflow-item-rest {
+  display: none !important;
+}
+
+.lexigo-app-shell--backend .lexigo-app-header .lexigo-app-header-nav-menu.ant-menu-horizontal > .ant-menu-item {
+  padding-inline: 12px;
+  color: #676879 !important;
+}
+
+.lexigo-app-shell--backend .lexigo-app-header .lexigo-app-header-nav-menu.ant-menu-horizontal > .ant-menu-item:hover {
+  color: #323338 !important;
+}
+
+.lexigo-app-shell--backend .lexigo-app-header .lexigo-app-header-nav-menu.ant-menu-horizontal > .ant-menu-item-selected {
+  color: #323338 !important;
+}
+
+.lexigo-app-shell--backend .lexigo-app-header .lexigo-app-header-nav-menu.ant-menu-horizontal .ant-menu-item::after,
+.lexigo-app-shell--backend .lexigo-app-header .lexigo-app-header-nav-menu.ant-menu-horizontal .ant-menu-item-selected::after {
+  display: none !important;
+}
+
+.lexigo-app-shell--backend .lexigo-app-header .lexigo-app-header-nav-menu.ant-menu-horizontal > .ant-menu-item-disabled {
+  color: #c3c6d4 !important;
+}
+
+/* App footer — couleur du texte pilotée dans AppLayout (play vs backend) */
+.ant-layout-footer.lexigo-app-footer {
+  color: inherit;
+}
+
+.lexigo-app-shell--play .lexigo-app-footer {
+  padding-bottom: calc(8px + env(safe-area-inset-bottom, 0px)) !important;
+}
+
+.lexigo-card {
+  width: 100%;
+  max-width: 1100px;
+  margin-inline: auto;
+  box-sizing: border-box;
+}
+
+/* Backend pages — fluid width within viewport */
+.lexigo-page-wrap {
+  width: 100%;
+  max-width: 1100px;
+  margin-inline: auto;
+  padding: 24px 16px;
+  box-sizing: border-box;
+}
+
+@media (max-width: 560px) {
+  .lexigo-page-wrap {
+    padding: 12px;
+  }
+}
+
+/* List edit — steps & import layout */
+.lexigo-list-edit-steps {
+  margin-top: 12px;
+  padding-inline: 44px;
+}
+
+.lexigo-list-edit-import-row {
+  flex-wrap: nowrap;
+}
+
+.lexigo-list-edit-import-col {
+  flex: 0 0 calc(50% - 8px);
+  width: calc(50% - 8px);
+  min-width: 0;
+}
+
+.lexigo-list-edit-table-search {
+  width: 260px;
+}
+
+/* Tableau entrées — une seule table (pas de scroll Ant) : colonnes auto + en-têtes alignés */
+.lexigo-list-edit-entries-table .ant-table-wrapper {
+  overflow-x: auto;
+}
+
+.lexigo-list-edit-entries-table .ant-table-content table {
+  table-layout: auto;
+  width: max-content;
+  min-width: 100%;
+}
+
+.lexigo-list-edit-entries-table .lexigo-list-edit-col-text {
+  white-space: nowrap;
+}
+
+.lexigo-list-edit-entries-table .lexigo-list-edit-col-forms {
+  white-space: pre-wrap;
+  max-width: 28rem;
+}
+
+.lexigo-list-edit-entries-table .lexigo-list-edit-col-control {
+  width: 1%;
+  white-space: nowrap;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.lexigo-list-edit-entries-table .lexigo-list-edit-col-control .ant-table-cell-content {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+@media (max-width: 768px) {
+  .lexigo-list-edit-import-row {
+    flex-wrap: wrap !important;
+  }
+
+  .lexigo-list-edit-import-col {
+    flex: 1 1 100% !important;
+    width: 100% !important;
+  }
+}
+
+@media (max-width: 560px) {
+  .lexigo-list-edit-steps {
+    padding-inline: 0;
+  }
+
+  .lexigo-list-edit-steps .ant-steps-item-title {
+    font-size: 12px !important;
+  }
+
+  .lexigo-list-edit-form .ant-form-item {
+    flex: 1 1 100% !important;
+    min-width: 0 !important;
+  }
+
+  .lexigo-list-edit-table-search {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .lexigo-home-table-wrap .ant-table-wrapper {
+    overflow-x: auto;
+  }
+}
+
+.lexigo-card.ant-card {
+  border: none !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+/* List edit — import fichier (désactivé dans cette version) */
+.lexigo-list-edit-import-dragger-wrap .ant-upload.ant-upload-drag {
+  background: #f5f6f8 !important;
+  border-color: #e6e9ef !important;
+}
+
+.lexigo-list-edit-import-dragger-wrap .ant-upload.ant-upload-drag:not(.ant-upload-disabled):hover,
+.lexigo-list-edit-import-dragger-wrap .ant-upload.ant-upload-drag-hover.ant-upload-drag:not(.ant-upload-disabled) {
+  border-color: #c3c6d4 !important;
+  background: #f0f1f4 !important;
+}
+
+.lexigo-list-edit-import-dragger-wrap .ant-upload-drag-icon .anticon {
+  color: #91939d !important;
+}
+
+.lexigo-list-edit-import-dragger-wrap .ant-upload-text,
+.lexigo-list-edit-import-dragger-wrap .ant-upload-hint {
+  color: #676879 !important;
+}
+
+.lexigo-list-edit-import-dragger-wrap .ant-upload-disabled.ant-upload-drag {
+  cursor: not-allowed;
+  border: 2px solid #e2445c !important;
+  background: #fff5f6 !important;
+}
+
+.lexigo-list-edit-import-dragger-wrap .ant-upload-disabled.ant-upload-drag:hover {
+  border-color: #e2445c !important;
+  background: #fff5f6 !important;
+}
+
+.lexigo-list-edit-import-dragger-wrap .ant-upload-disabled .lexigo-list-edit-import-dragger-icon {
+  color: #e2445c !important;
+}
+
+.lexigo-list-edit-import-dragger-wrap .ant-upload-disabled .lexigo-list-edit-import-dragger-title {
+  color: #323338 !important;
+  font-weight: 600;
+}
+
+.lexigo-list-edit-import-dragger-wrap .lexigo-list-edit-import-dragger-version {
+  margin: 0 0 10px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: #e2445c;
+}
+
+@keyframes lexigo-pop {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.25);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.lexigo-pop {
+  display: inline-block;
+  animation: lexigo-pop 260ms ease-out;
+  transform-origin: center;
+}
+
+/* Play : zone principale sous le header (padding + pile de sections). */
+.lexigo-play-page-shell {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 14px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  --lexigo-play-w-defi: 568px;
+  --lexigo-play-w-summary: 615px;
+  --lexigo-play-w-defi-inner: 535px;
+}
+
+@media (min-width: 561px) {
+  .lexigo-play-page-shell {
+    --lexigo-play-w-defi: 455px;
+    --lexigo-play-w-summary: 840px;
+    --lexigo-play-w-defi-inner: 455px;
+  }
+}
+
+@media (max-width: 560px) {
+  .lexigo-play-page-shell {
+    padding: 10px 12px 16px;
+    padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+.lexigo-play-page-shell-stack {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  /* Espacement large uniquement entre enfants directs (ex. deck + bandeau sous-carte). */
+  gap: 20px;
+}
+
+/* Colonne jeu : largeur pilotée par --lexigo-play-w-* (mobile vs desktop). */
+.lexigo-play-deck-wrap {
+  width: 100%;
+  margin-inline: auto;
+  box-sizing: border-box;
+}
+
+.lexigo-play-deck-wrap--defi.lexigo-play-deck-wrap--playing,
+.lexigo-play-deck-wrap--defi.lexigo-play-deck-wrap--load {
+  max-width: min(100%, calc(var(--lexigo-play-w-defi) + 150px));
+}
+
+.lexigo-play-defi-deck-row {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.lexigo-play-deck-wrap--defi .lexigo-play-card.lexigo-play-card--defi-outer {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: var(--lexigo-play-w-defi);
+}
+
+.lexigo-play-deck-wrap--defi.lexigo-play-deck-wrap--summary {
+  max-width: var(--lexigo-play-w-summary);
+}
+
+/*
+ * Jeu — designs séparés par mode (voir `src/pages/play/playModes.ts`).
+ * - `.lexigo-play-card--defi-outer` : coque externe mode Défi
+ * - `.lexigo-play-card--swipe` : mini-jeu Swipe
+ */
+/* Play : carte question (défi) vs résumé (615px) */
+.lexigo-play-card.ant-card {
+  color: rgba(255, 255, 255, 0.94);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.lexigo-play-card.lexigo-play-card--defi-outer.lexigo-play-card--playing.ant-card {
+  width: 100%;
+  --lexigo-play-playing-max-w: var(--lexigo-play-w-defi);
+  max-width: var(--lexigo-play-playing-max-w);
+  max-height: none;
+  height: auto;
+}
+
+/* Coque externe Défi : `<div>` (plus de wrapper `ant-card-body` sur la carte externe). */
+.lexigo-play-card.lexigo-play-card--defi-outer.lexigo-play-defi-outer-shell {
+  color: rgba(255, 255, 255, 0.94);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border: none;
+}
+
+.lexigo-play-card.lexigo-play-card--defi-outer.lexigo-play-card--playing.lexigo-play-defi-outer-shell {
+  width: 100%;
+  --lexigo-play-playing-max-w: var(--lexigo-play-w-defi);
+  max-width: var(--lexigo-play-playing-max-w);
+  max-height: none;
+  height: auto;
+}
+
+.lexigo-play-card.lexigo-play-card--defi-outer.lexigo-play-card--summary.lexigo-play-defi-outer-shell {
+  width: 100%;
+  max-width: var(--lexigo-play-w-summary);
+  max-height: none;
+  min-height: 0;
+  height: auto;
+}
+
+.lexigo-play-card.lexigo-play-card--defi-outer.lexigo-play-defi-outer-shell > .lexigo-play-shell-stack {
+  padding: 12px;
+  color: rgba(255, 255, 255, 0.94);
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  box-sizing: border-box;
+}
+
+.lexigo-play-card.lexigo-play-card--defi-outer.lexigo-play-defi-outer-shell > .lexigo-play-defi-outer-direct {
+  color: rgba(255, 255, 255, 0.94);
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  box-sizing: border-box;
+}
+
+.lexigo-play-card.lexigo-play-card--defi-outer.lexigo-play-card--playing.lexigo-play-defi-outer-shell
+  > .lexigo-play-shell-stack,
+.lexigo-play-card.lexigo-play-card--defi-outer.lexigo-play-card--playing.lexigo-play-defi-outer-shell
+  > .lexigo-play-defi-outer-direct {
+  flex: 0 1 auto;
+  overflow: visible;
+  min-height: unset;
+}
+
+.lexigo-play-card.lexigo-play-card--defi-outer.lexigo-play-card--summary.lexigo-play-defi-outer-shell
+  > .lexigo-play-shell-stack,
+.lexigo-play-card.lexigo-play-card--defi-outer.lexigo-play-card--summary.lexigo-play-defi-outer-shell
+  > .lexigo-play-defi-outer-direct {
+  flex: 0 1 auto;
+  overflow: visible;
+  min-height: unset;
+}
+
+.lexigo-play-card .ant-card-head-title {
+  flex: 1;
+  width: 100%;
+  text-align: left;
+  color: rgba(255, 255, 255, 0.96) !important;
+}
+
+.lexigo-play-card .ant-card-extra {
+  flex-shrink: 0;
+  margin-inline-start: 12px;
+  padding: 0 !important;
+}
+
+/* Résumé : ancre cible (scores chiffrés) si lien externe */
+#lexigo-summary-scores {
+  scroll-margin-top: 20px;
+}
+
+.lexigo-play-card > .ant-card-body {
+  padding: 12px !important;
+  color: rgba(255, 255, 255, 0.94);
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+
+/* En jeu : le corps épouse le contenu (plus de colonne vide sous le dégradé) */
+.lexigo-play-card.lexigo-play-card--playing > .ant-card-body {
+  flex: 0 1 auto;
+  overflow: visible;
+  min-height: unset;
+}
+
+/* Résumé : même logique — pas d’étirement sur toute la hauteur du viewport ; la carte suit le contenu */
+.lexigo-play-card.lexigo-play-card--summary.ant-card {
+  width: 100%;
+  max-width: var(--lexigo-play-w-summary);
+  max-height: none;
+  min-height: 0;
+  height: auto;
+}
+
+.lexigo-play-card.lexigo-play-card--summary > .ant-card-body {
+  flex: 0 1 auto;
+  overflow: visible;
+  min-height: unset;
+}
+
+.lexigo-play-card.lexigo-play-card--summary .lexigo-play-inner-card.ant-card {
+  flex: 0 1 auto;
+  width: 100%;
+  max-width: 100%;
+  min-height: 0;
+}
+
+.lexigo-play-card.lexigo-play-card--summary .lexigo-play-inner-card .ant-card-body {
+  flex: 0 1 auto;
+  min-height: unset;
+  overflow: visible;
+}
+
+.lexigo-play-card.lexigo-play-card--summary .lexigo-play-game-summary {
+  flex: 0 1 auto !important;
+  min-height: 0;
+}
+
+/* Résumé : 4 blocs (grille 2×2 ; 4e cellule = zone visuelle, boutons sous la carte) */
+.lexigo-play-summary-blocks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+@media (max-width: 560px) {
+  .lexigo-play-summary-blocks {
+    grid-template-columns: 1fr;
+  }
+
+  .lexigo-play-rate-donut--in-block {
+    transform: scale(0.85);
+    transform-origin: center top;
+  }
+
+  .lexigo-play-summary-actions-image-slot {
+    min-height: 120px;
+    height: 120px;
+  }
+
+  .lexigo-play-summary-block.lexigo-play-summary-block--actions {
+    min-height: 120px;
+  }
+
+  .lexigo-play-summary-actions-image {
+    max-height: 120px;
+  }
+}
+
+/* Boutons « Refaire tout » / « Sortir » : même colonne que la carte (deck wrap), sous la carte */
+.lexigo-play-summary-footer-actions {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-top: 12px;
+}
+
+.lexigo-play-summary-footer-actions .lexigo-play-summary-actions {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  align-items: center;
+  margin-top: 0;
+  padding-top: 6px;
+  box-sizing: border-box;
+}
+
+.lexigo-play-summary-block {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  min-width: 0;
+  padding: 14px 16px;
+  border-radius: 10px;
+  box-sizing: border-box;
+}
+
+/* Résumé : animations d'entrée séquencées (synthèse → scores → illustration → conseil/CTA). */
+@keyframes lexigo-summary-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+    filter: blur(2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes lexigo-summary-swirl-in {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.92) rotate(-6deg);
+    filter: blur(2px);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(-2px) scale(1.02) rotate(2deg);
+    filter: blur(0);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(0deg);
+    filter: blur(0);
+  }
+}
+
+@keyframes lexigo-summary-donut-reveal {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.92) rotate(-8deg);
+    filter: blur(1px);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(-2px) scale(1.02) rotate(2deg);
+    filter: blur(0);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(0deg);
+    filter: blur(0);
+  }
+}
+
+@keyframes lexigo-summary-percent-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.85);
+    filter: blur(1px);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.06);
+    filter: blur(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Donut : % centré au milieu du cercle (horizontal + vertical). */
+.lexigo-play-rate-donut--in-block .ant-progress.ant-progress-circle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lexigo-play-rate-donut--in-block .ant-progress-circle .ant-progress-text {
+  position: absolute;
+  inset: 0;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 100% !important;
+  height: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  line-height: 1 !important;
+  text-align: center;
+}
+
+@keyframes lexigo-summary-cta-pulse {
+  0% {
+    transform: translateY(0) scale(1);
+    box-shadow: 0 0 0 rgba(22, 104, 220, 0);
+  }
+  55% {
+    transform: translateY(-1px) scale(1.02);
+    box-shadow: 0 8px 18px rgba(22, 104, 220, 0.22);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    box-shadow: 0 0 0 rgba(22, 104, 220, 0);
+  }
+}
+
+.lexigo-play-game-summary .lexigo-play-summary-block {
+  opacity: 0;
+  animation: lexigo-summary-enter 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.lexigo-play-game-summary .lexigo-play-summary-block--synthesis {
+  animation-delay: 40ms;
+}
+.lexigo-play-game-summary .lexigo-play-summary-block--scores {
+  animation-delay: 140ms;
+}
+.lexigo-play-game-summary .lexigo-play-summary-block--actions {
+  animation-delay: 240ms;
+}
+.lexigo-play-game-summary .lexigo-play-summary-block--detail {
+  animation-delay: 340ms;
+}
+
+/* Donut : anime aussi le contenu (cercle + %). */
+.lexigo-play-game-summary
+  .lexigo-play-summary-block--synthesis
+  .lexigo-play-rate-donut--in-block
+  .ant-progress-circle {
+  opacity: 0;
+  transform-origin: 50% 55%;
+  animation: lexigo-summary-donut-reveal 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: 160ms;
+}
+
+.lexigo-play-game-summary
+  .lexigo-play-summary-block--synthesis
+  .lexigo-play-rate-donut--in-block
+  .ant-progress-text {
+  opacity: 0;
+  transform-origin: center center;
+  animation: lexigo-summary-percent-pop 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: 300ms;
+}
+
+/* Illustration : swirl + apparition (donne l'effet coffre / tourbillon). */
+.lexigo-play-game-summary .lexigo-play-summary-block--actions .lexigo-play-summary-actions-image {
+  opacity: 0;
+  animation: lexigo-summary-swirl-in 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: 300ms;
+  transform-origin: 50% 55%;
+}
+
+/* CTA « Refaire les erreurs » : dernier, attire l'envie de cliquer. */
+.lexigo-play-game-summary .lexigo-play-summary-replay-mistakes.ant-btn {
+  animation: lexigo-summary-cta-pulse 980ms ease-in-out both;
+  animation-delay: 620ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lexigo-play-game-summary .lexigo-play-summary-block,
+  .lexigo-play-game-summary .lexigo-play-summary-block--actions .lexigo-play-summary-actions-image,
+  .lexigo-play-game-summary .lexigo-play-summary-block--synthesis .ant-progress-circle,
+  .lexigo-play-game-summary .lexigo-play-summary-block--synthesis .ant-progress-text,
+  .lexigo-play-game-summary .lexigo-play-summary-replay-mistakes.ant-btn {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+}
+
+.lexigo-play-inner-card .lexigo-play-game-summary .lexigo-play-summary-block {
+  background: #ffffff;
+  border: 1px solid #e6e9ef;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.lexigo-play-summary-block-heading.ant-typography {
+  margin: 0 0 2px 0 !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  line-height: 1.3 !important;
+}
+
+.lexigo-play-inner-card .lexigo-play-game-summary .lexigo-play-summary-block-heading {
+  color: #323338 !important;
+}
+
+.lexigo-play-summary-detail-text.ant-typography {
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.lexigo-play-inner-card .lexigo-play-game-summary .lexigo-play-summary-detail-text {
+  color: #323338 !important;
+}
+
+.lexigo-play-summary-block--detail .lexigo-play-summary-replay-mistakes.ant-btn {
+  align-self: stretch;
+}
+
+/* Conseil : « Refaire les erreurs » aligné en bas du bloc (résumé Défi, grille 2×2). */
+.lexigo-play-game-summary .lexigo-play-summary-block.lexigo-play-summary-block--detail {
+  height: 100%;
+  min-height: 0;
+}
+
+/* Scores : même hauteur que la synthèse (cellule grille) ; stats réparties verticalement (Flashcards + Défi). */
+.lexigo-play-game-summary .lexigo-play-summary-block.lexigo-play-summary-block--scores {
+  height: 100%;
+  min-height: 0;
+}
+
+.lexigo-play-game-summary .lexigo-play-summary-block--scores .lexigo-play-summary-stats-grid {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  gap: 0;
+}
+
+.lexigo-play-game-summary .lexigo-play-summary-block--scores .lexigo-play-summary-stats-grid > .ant-statistic {
+  flex-shrink: 0;
+}
+
+.lexigo-play-game-summary .lexigo-play-summary-detail-mistakes-space.ant-space.ant-space-vertical {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100% !important;
+  display: flex !important;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.lexigo-play-game-summary .lexigo-play-summary-detail-mistakes-space.ant-space-vertical > .ant-space-item:last-child {
+  margin-top: auto;
+}
+
+/* Synthèse : message en haut ; donut un peu plus bas sous le texte. */
+.lexigo-play-summary-block.lexigo-play-summary-block--synthesis {
+  justify-content: flex-start;
+  align-items: stretch;
+  gap: 14px;
+}
+
+.lexigo-play-summary-block.lexigo-play-summary-block--synthesis .lexigo-play-rate-donut--in-block {
+  margin-top: 12px;
+}
+
+.lexigo-play-rate-donut--in-block {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  margin-top: 4px;
+}
+
+/* Cellule illustration (résumé) : taille fixe lisible dans la grille 2×2 (Flashcards + Défi). */
+.lexigo-play-summary-block.lexigo-play-summary-block--actions {
+  justify-content: center;
+  align-items: stretch;
+  align-self: stretch;
+  min-height: 168px;
+}
+
+.lexigo-play-summary-actions-image-slot {
+  flex: 0 0 auto;
+  width: 100%;
+  max-width: 288px;
+  height: 168px;
+  margin-inline: auto;
+  border-radius: 8px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lexigo-play-summary-actions-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  border-radius: inherit;
+}
+
+/* Actions résumé sous la carte interne (Défi) */
+.lexigo-play-shell-controls > .lexigo-play-summary-footer-actions {
+  width: 100%;
+}
+
+.lexigo-play-shell-controls > .lexigo-play-summary-footer-actions .lexigo-play-summary-actions {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+/* Grille score / pièces / série : groupe dédié ; un peu plus haut sous le message du résumé */
+.lexigo-play-card .lexigo-play-game-summary .lexigo-play-summary-stats-wrap {
+  min-width: 0;
+  width: 100%;
+}
+
+.lexigo-play-card .lexigo-play-game-summary .lexigo-play-summary-stats-wrap--after-praise {
+  margin-top: -8px;
+}
+
+/* Écran titre jeu (mode Défi). */
+.lexigo-play-title-screen-wrap {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  align-self: stretch;
+}
+
+/* Défi : colonne max-width ; espacement serré intro / large avant CTA (voir .lexigo-play-game-title-card-*). */
+.lexigo-play-defi-title-screen-inner {
+  display: flex;
+  flex-direction: column;
+  flex: 0 1 auto;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  max-width: 480px;
+  margin-inline: auto;
+  box-sizing: border-box;
+}
+
+.lexigo-play-game-title-card-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  gap: 10px;
+}
+
+.lexigo-play-game-title-card-cta {
+  margin-top: 24px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+/* CTA unique « Commencer » : alignement vertical fiable + cible confortable (Flashcards verre / Défi blanc). */
+.lexigo-play-game-title-start-btn.ant-btn.ant-btn-lg {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 160px;
+  padding-inline: 28px;
+  font-weight: 600;
+}
+
+/* Colonne : carte interne + zone d’action sur le dégradé (sous la carte blanche) */
+.lexigo-play-shell-stack {
+  display: flex;
+  flex-direction: column;
+  flex: 0 1 auto;
+  min-height: 0;
+  width: 100%;
+  gap: 12px;
+}
+
+/* Défi : carte seule (écran titre, chargement…) — pas de `lexigo-play-shell-stack`. */
+.lexigo-play-defi-outer-direct {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  box-sizing: border-box;
+  /* Même inset sur les 4 côtés (évite l’impression gauche/droite ≠ haut/bas). */
+  padding: 12px;
+}
+
+/* Contrôles sous la carte blanche (dégradé) */
+.lexigo-play-shell-controls {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+/* Champ réponse Défi : largeur max 535px, centré */
+.lexigo-play-shell-input-wrap {
+  width: 100%;
+  max-width: var(--lexigo-play-w-defi-inner);
+  box-sizing: border-box;
+}
+
+/* Variante Input sans affix : classes sur <input> (ant-input-outlined) */
+.lexigo-play-shell-input-wrap--correct .ant-input-affix-wrapper,
+.lexigo-play-shell-input-wrap--correct input.ant-input.ant-input-outlined {
+  border: 2px solid #7ba800 !important;
+  border-color: #7ba800 !important;
+}
+
+.lexigo-play-shell-input-wrap--correct .ant-input-affix-wrapper-focused,
+.lexigo-play-shell-input-wrap--correct input.ant-input.ant-input-outlined:focus,
+.lexigo-play-shell-input-wrap--correct input.ant-input.ant-input-outlined:focus-within {
+  border-color: #7ba800 !important;
+  box-shadow: 0 0 0 2px rgba(123, 168, 0, 0.2) !important;
+}
+
+.lexigo-play-shell-input-wrap--correct input.ant-input {
+  color: #7ba800 !important;
+  font-weight: 600 !important;
+  -webkit-text-fill-color: #7ba800;
+}
+
+.lexigo-play-shell-input-wrap--incorrect .ant-input-affix-wrapper,
+.lexigo-play-shell-input-wrap--incorrect input.ant-input.ant-input-outlined {
+  border: 2px solid #c71438 !important;
+  border-color: #c71438 !important;
+}
+
+.lexigo-play-shell-input-wrap--incorrect .ant-input-affix-wrapper-focused,
+.lexigo-play-shell-input-wrap--incorrect input.ant-input.ant-input-outlined:focus,
+.lexigo-play-shell-input-wrap--incorrect input.ant-input.ant-input-outlined:focus-within {
+  border-color: #c71438 !important;
+  box-shadow: 0 0 0 2px rgba(199, 20, 56, 0.2) !important;
+}
+
+.lexigo-play-shell-input-wrap--incorrect input.ant-input {
+  color: #c71438 !important;
+  font-weight: 600 !important;
+  -webkit-text-fill-color: #c71438;
+}
+
+.lexigo-play-shell-controls--center {
+  align-items: center;
+}
+
+/* Carte interne (WordChest) : en-tête bleu + zone de jeu */
+.lexigo-play-inner-card.ant-card {
+  flex: 1;
+  min-height: 0;
+  display: flex !important;
+  flex-direction: column;
+  background: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+
+/* Défi en jeu : même largeur max que le champ réponse ; hauteur corps = largeur / φ */
+.lexigo-play-inner-card.lexigo-play-inner-card--compact.ant-card {
+  flex: 0 1 auto !important;
+  width: 100%;
+  max-width: var(--lexigo-play-w-defi-inner);
+  margin-inline: auto;
+  box-sizing: border-box;
+  container-type: inline-size;
+  container-name: lexigo-defi-inner;
+}
+
+/* Hauteur totale sous l’en-tête bleu = largeur carte (= en-tête) / φ ; le panneau jeu occupe le reste après le bandeau stats */
+.lexigo-play-inner-card.lexigo-play-inner-card--compact .ant-card-body {
+  flex: 0 0 auto !important;
+  height: calc(100cqw / 1.618);
+  padding: 0 !important;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+@media (max-width: 560px) {
+  .lexigo-play-inner-card.lexigo-play-inner-card--compact .ant-card-body {
+    height: auto;
+    min-height: min(52vw, 220px);
+    max-height: none;
+    overflow: visible;
+  }
+}
+
+/* Défi partie : pile de sections dans le corps de carte (chrome stats → zone question). */
+.lexigo-play-defi-card-playing-root {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+}
+
+.lexigo-play-defi-card-section--chrome {
+  flex-shrink: 0;
+  width: 100%;
+}
+
+.lexigo-play-defi-card-section--main {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid #e6e9ef;
+  margin-top: 2px;
+}
+
+.lexigo-play-defi-stats-above-body {
+  flex-shrink: 0;
+  padding: 10px 16px 12px;
+  background: #ffffff;
+}
+
+.lexigo-play-defi-stats-row {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+}
+
+.lexigo-play-defi-stats-row .lexigo-play-defi-stats-inner {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.lexigo-play-defi-progress-wrap {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  flex: 1 1 120px;
+  justify-content: flex-end;
+  min-width: 0;
+}
+
+.lexigo-play-defi-progress-wrap .ant-progress {
+  width: 100%;
+  max-width: 220px;
+  margin: 0;
+  min-width: 120px;
+}
+
+@media (max-width: 560px) {
+  .lexigo-play-defi-progress-wrap {
+    flex: 1 1 100%;
+    justify-content: stretch;
+  }
+
+  .lexigo-play-defi-progress-wrap .ant-progress {
+    max-width: none;
+    width: 100%;
+  }
+}
+
+.lexigo-play-defi-playing-shell {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  padding: 12px 16px 16px;
+  box-sizing: border-box;
+  background: #ffffff;
+}
+
+.lexigo-play-inner-card .lexigo-play-defi-playing-outer {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  justify-content: flex-start;
+}
+
+.lexigo-play-defi-playing-shell .lexigo-play-defi-playing-outer {
+  flex: 1;
+  min-height: 0;
+}
+
+.lexigo-play-inner-card.lexigo-play-inner-card--compact .lexigo-play-defi-compact-body-fallback {
+  padding: 16px;
+}
+
+.lexigo-play-inner-card .ant-card-head {
+  background: #2563eb !important;
+  border-bottom: none !important;
+  border-radius: 16px 16px 0 0 !important;
+  padding-inline: 16px !important;
+  min-height: 56px;
+}
+
+/* Défi : en-tête carte interne après bonne réponse */
+.lexigo-play-inner-card.lexigo-play-inner-card--answer-correct .ant-card-head {
+  background: #7ba800 !important;
+}
+
+/* Défi : en-tête carte interne après mauvaise réponse */
+.lexigo-play-inner-card.lexigo-play-inner-card--answer-incorrect .ant-card-head {
+  background: #c71438 !important;
+}
+
+.lexigo-play-inner-card .ant-card-head-title {
+  flex: 1;
+  width: 100%;
+  text-align: left;
+  color: rgba(255, 255, 255, 0.96) !important;
+}
+
+.lexigo-play-inner-card .ant-card-extra {
+  flex-shrink: 0;
+  margin-inline-start: 12px;
+  padding: 0 !important;
+}
+
+.lexigo-play-inner-card .ant-card-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff !important;
+  color: #323338;
+  padding: 16px !important;
+  border-radius: 0 0 16px 16px;
+  overflow: auto;
+}
+
+/* Défi : écran titre — fond blanc uniquement (pas de dégradé / verre sur le corps de carte). */
+.lexigo-play-inner-card .ant-card-body.lexigo-play-inner-card-body--defi-title-screen {
+  justify-content: center;
+  align-items: center;
+  padding: 24px !important;
+  background: #ffffff !important;
+}
+
+/* Texte / stats lisibles sur fond blanc (carte interne) — plus spécifique que `.lexigo-play-card .ant-typography-secondary` */
+.lexigo-play-card .lexigo-play-inner-card .ant-typography-secondary {
+  color: #676879 !important;
+}
+
+.lexigo-play-inner-card .lexigo-play-progress-row-divider.ant-divider-horizontal {
+  margin: 6px 0 14px !important;
+  border-block-start: none !important;
+}
+
+/* Défi : pas de « carte » autour du libellé question (fond blanc déjà sur le corps) */
+.lexigo-play-inner-card .lexigo-play-wc-panel {
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  min-height: 0;
+  flex: 0 1 auto;
+  overflow: visible;
+  align-items: center;
+}
+
+/* Défi : colonne question + pastilles (rythme serré dans la section). */
+.lexigo-play-inner-card .lexigo-play-defi-body-main {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  align-items: center;
+}
+
+.lexigo-play-inner-card .lexigo-play-defi-body-main[data-defi-feedback="open"] {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.lexigo-play-inner-card .lexigo-play-defi-body-main[data-defi-feedback="closed"] {
+  flex: 0 1 auto;
+}
+
+.lexigo-play-defi-answer-tag.ant-tag {
+  font-size: 14px;
+  padding: 4px 10px;
+  color: #ffffff;
+  border: none;
+}
+
+.lexigo-play-shell-controls-nav {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  align-self: stretch;
+}
+
+.lexigo-play-defi-correct-tag-footer {
+  margin-top: auto;
+  display: flex;
+  justify-content: flex-start;
+  align-self: stretch;
+  width: 100%;
+  flex-shrink: 0;
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+
+/* Pastille « Faux » : même alignement que Correct */
+.lexigo-play-defi-incorrect-tag-footer {
+  margin-top: auto;
+  display: flex;
+  justify-content: flex-start;
+  align-self: stretch;
+  width: 100%;
+  flex-shrink: 0;
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+
+.lexigo-play-inner-card .lexigo-play-wc-prompt.ant-typography {
+  text-align: center !important;
+}
+
+.lexigo-play-inner-card .lexigo-play-wc-panel .lexigo-play-wc-forms {
+  text-align: center !important;
+}
+
+.lexigo-play-inner-card .lexigo-play-wc-prompt + .lexigo-play-defi-prompt-translation.ant-typography {
+  margin-top: -6px !important;
+}
+
+.lexigo-play-inner-card .lexigo-play-wc-prompt + .lexigo-play-defi-prompt-translation--incorrect.ant-typography {
+  margin-top: -6px !important;
+}
+
+.lexigo-play-inner-card .lexigo-play-defi-prompt-translation.ant-typography {
+  display: block;
+  width: 100%;
+  text-align: center !important;
+  font-size: 15px !important;
+  line-height: 1.35 !important;
+  margin-bottom: 0 !important;
+  white-space: pre-wrap;
+}
+
+/* Bonne réponse attendue sous l’énoncé si « Faux » */
+.lexigo-play-inner-card .lexigo-play-defi-prompt-translation--incorrect.ant-typography {
+  color: #c71438 !important;
+  font-weight: 600 !important;
+}
+
+/* Défi : apparition du texte après le décor. */
+.lexigo-play-deck-wrap--defi .lexigo-play-wc-prompt--hidden {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+.lexigo-play-deck-wrap--defi .lexigo-play-wc-prompt--visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 220ms ease, transform 220ms ease;
+}
+
+/* Figma WordChest 132:428 — pièces après bonne réponse */
+.lexigo-play-inner-card .lexigo-play-defi-question-coins {
+  display: block;
+  width: min(148px, 40%);
+  max-width: 168px;
+  height: auto;
+  margin-top: 6px;
+  margin-inline: auto;
+  object-fit: contain;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Figma WordChest 133:433 — crâne / état « Faux » (remplace le parchemin) */
+.lexigo-play-inner-card .lexigo-play-defi-question-wrong {
+  display: block;
+  width: min(168px, 44%);
+  max-width: 188px;
+  height: auto;
+  margin-top: 6px;
+  margin-inline: auto;
+  object-fit: contain;
+  user-select: none;
+  pointer-events: none;
+}
+
+.lexigo-play-inner-card .lexigo-play-wc-reveal {
+  color: #323338 !important;
+}
+
+.lexigo-play-inner-card .lexigo-play-summary-stats-divider.ant-divider-horizontal {
+  margin: 20px 0 !important;
+  border-block-start: none !important;
+}
+
+.lexigo-play-inner-card .ant-statistic-title {
+  color: #676879 !important;
+}
+
+.lexigo-play-inner-card .ant-statistic-content,
+.lexigo-play-inner-card .ant-statistic-content-value,
+.lexigo-play-inner-card .ant-statistic-content-value-int {
+  color: #323338 !important;
+}
+
+.lexigo-play-inner-card .ant-statistic-content-suffix {
+  color: #676879 !important;
+}
+
+.lexigo-play-inner-card .ant-statistic.lexigo-pieces-negative .ant-statistic-content-value,
+.lexigo-play-inner-card .ant-statistic.lexigo-pieces-negative .ant-statistic-content-value-int {
+  color: #e2445c !important;
+}
+
+/* Phrase du résumé sur fond blanc : doit l’emporter sur `.lexigo-play-card …--white` (même base, sinon texte blanc illisible). */
+.lexigo-play-card .lexigo-play-inner-card .lexigo-play-perfect-msg-text--white.ant-typography {
+  color: #2d3648 !important;
+}
+
+.lexigo-play-card .lexigo-play-inner-card .lexigo-play-rate-donut .ant-progress-circle .ant-progress-text {
+  color: #2d3648 !important;
+}
+
+.lexigo-play-card .ant-typography:not(.ant-typography-danger):not(.ant-typography-success) {
+  color: inherit;
+}
+
+.lexigo-play-card .ant-typography-secondary {
+  color: rgba(255, 255, 255, 0.68) !important;
+}
+
+/* Résumé : une stat par ligne, alignée au début (colonne ; répartition verticale dans le bloc scores via flex sur la grille). */
+.lexigo-play-card .lexigo-play-summary-stats-grid .ant-statistic {
+  text-align: start;
+}
+
+.lexigo-play-card .lexigo-play-summary-stats-grid .ant-statistic-title {
+  font-size: 12px !important;
+  font-weight: 500;
+  line-height: 1.35;
+  margin-bottom: 6px !important;
+  white-space: normal;
+}
+
+.lexigo-play-card .lexigo-play-summary-stats-grid .ant-statistic-content {
+  justify-content: flex-start;
+}
+
+/* Résumé scores : chiffres un peu plus compacts que le Statistic par défaut */
+.lexigo-play-card .lexigo-play-summary-stats-grid .ant-statistic-content-value,
+.lexigo-play-card .lexigo-play-summary-stats-grid .ant-statistic-content-value-int,
+.lexigo-play-card .lexigo-play-summary-stats-grid .ant-statistic-content-suffix {
+  font-size: 17px !important;
+}
+
+.lexigo-play-card .lexigo-play-summary-stats-grid .ant-statistic-content-prefix img {
+  width: 32px !important;
+  height: 32px !important;
+}
+
+.lexigo-play-card .ant-statistic-title {
+  color: rgba(255, 255, 255, 0.65) !important;
+}
+
+/* Résumé sur carte interne blanche (Défi) : titres stats lisibles (#676879 l’emporte sur la règle claire ci-dessus). */
+.lexigo-play-card .lexigo-play-inner-card .lexigo-play-summary-stats-grid .ant-statistic-title {
+  color: #676879 !important;
+}
+
+.lexigo-play-card .ant-statistic-content {
+  display: flex;
+  align-items: center;
+  color: rgba(255, 255, 255, 0.96) !important;
+}
+
+.lexigo-play-card .ant-statistic-content-prefix {
+  display: inline-flex;
+  align-items: center;
+  line-height: 0;
+}
+
+.lexigo-play-card .ant-statistic-content-value {
+  display: inline-flex;
+  align-items: center;
+  line-height: 1;
+}
+
+.lexigo-play-card .ant-statistic-content-suffix {
+  display: inline-flex;
+  align-items: center;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.75) !important;
+}
+
+.lexigo-play-card .ant-statistic.lexigo-pieces-negative .ant-statistic-content-value,
+.lexigo-play-card .ant-statistic.lexigo-pieces-negative .ant-statistic-content-value-int {
+  color: #e2445c !important;
+}
+
+.lexigo-play-card .lexigo-play-summary-stats-divider.ant-divider-horizontal {
+  margin: 20px 0 !important;
+  border-block-start: none !important;
+}
+
+/* Entre stats et donut : le Divider suit .lexigo-play-summary-stats-wrap (pas la grille) */
+.lexigo-play-card
+  .lexigo-play-game-summary
+  .lexigo-play-summary-stats-wrap
+  + .lexigo-play-summary-stats-divider.ant-divider-horizontal {
+  margin: 16px 0 12px !important;
+}
+
+/* Espace sous la ligne score / série / progression (sans trait) */
+.lexigo-play-card .lexigo-play-progress-row-divider.ant-divider-horizontal {
+  margin: 6px 0 14px !important;
+  border-block-start: none !important;
+}
+
+/* Panneau question blanc ; accent chaud sur la bordure du champ (cohérent avec le bandeau) */
+.lexigo-play-wc-panel {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 20px 24px;
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  flex: 1 1 auto;
+  min-height: 72px;
+  overflow: auto;
+}
+
+.lexigo-play-wc-prompt.ant-typography {
+  margin: 0 !important;
+  width: 100%;
+  text-align: left !important;
+  font-family: "Fredoka", system-ui, sans-serif !important;
+  font-weight: 600 !important;
+  font-size: clamp(26px, 3.6vw, 48px) !important;
+  line-height: 1.35 !important;
+  color: #2d3648 !important;
+  overflow-wrap: anywhere;
+}
+
+/* Défi : prompt plus discret (pas de gros titre Fredoka). */
+.lexigo-play-deck-wrap--defi .lexigo-play-wc-prompt.ant-typography {
+  text-align: center !important;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif !important;
+  font-weight: 500 !important;
+  font-size: clamp(18px, 2.4vw, 26px) !important;
+  line-height: 1.3 !important;
+}
+
+.lexigo-play-wc-panel .lexigo-play-wc-forms {
+  margin: 0 !important;
+  width: 100%;
+  text-align: left;
+  font-size: 14px;
+  line-height: 1.45;
+  color: #676879 !important;
+  white-space: pre-wrap;
+}
+
+.lexigo-play-wc-reveal {
+  margin: 0;
+  width: 100%;
+  min-height: 1.35em;
+  text-align: center;
+  font-size: 18px;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.96);
+  overflow-wrap: anywhere;
+}
+
+.lexigo-play-wc-nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  flex-wrap: wrap;
+}
+
+.lexigo-play-card .lexigo-play-wc-nav .ant-btn.lexigo-play-wc-nav-btn {
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #2d3648 !important;
+  border: 2px solid #2d3648 !important;
+  border-radius: 6px !important;
+  color: #fff !important;
+}
+
+@media (max-width: 560px) {
+  .lexigo-play-card .lexigo-play-wc-nav .ant-btn.lexigo-play-wc-nav-btn {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+  }
+}
+
+.lexigo-play-card .lexigo-play-wc-nav .ant-btn.lexigo-play-wc-nav-btn:hover {
+  background: #3d4860 !important;
+  border-color: #3d4860 !important;
+  color: #fff !important;
+}
+
+.lexigo-play-card .lexigo-play-wc-nav .ant-btn.lexigo-play-wc-nav-btn:disabled {
+  opacity: 0.45;
+  color: rgba(255, 255, 255, 0.85) !important;
+}
+
+.lexigo-play-card.lexigo-play-card--defi-outer .lexigo-play-wc-input.ant-input {
+  width: 100%;
+  box-sizing: border-box;
+  background: #fff !important;
+  border: 4px solid #2563eb !important;
+  border-radius: 12px !important;
+  color: #2d3648 !important;
+  padding: 12px 16px !important;
+  font-size: 16px !important;
+  line-height: 1.5 !important;
+}
+
+.lexigo-play-card .lexigo-play-wc-input.ant-input::placeholder {
+  color: rgba(45, 54, 72, 0.42);
+}
+
+.lexigo-play-card.lexigo-play-card--defi-outer .lexigo-play-wc-input.ant-input:focus,
+.lexigo-play-card.lexigo-play-card--defi-outer .lexigo-play-wc-input.ant-input-focused {
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.22);
+}
+
+/* Espace sous « Sans faute… » (sans trait) */
+.lexigo-play-card .lexigo-play-summary-perfect-divider.ant-divider-horizontal {
+  margin: 20px 0 0 0 !important;
+  border-block-start: none !important;
+}
+
+/* Résumé ligne 2 : même grille 3 col que les stats — donut en col 1 (aligné à gauche avec la 1ʳᵉ stat), zone latérale cols 2–3 */
+.lexigo-play-card .lexigo-play-summary-second-row {
+  border-radius: 12px;
+  padding: 2px 4px 8px;
+  min-height: 0;
+  display: grid;
+  align-items: center;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.lexigo-play-card .lexigo-play-summary-second-col--donut .lexigo-play-rate-donut {
+  width: 168px;
+  max-width: 100%;
+}
+
+/* “Sans faute…” — taille fluide selon la largeur de colonne (container queries) */
+.lexigo-play-card .lexigo-play-perfect-msg {
+  container-type: inline-size;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.lexigo-play-card .lexigo-play-perfect-msg-text.ant-typography {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  hyphens: auto;
+  line-height: 1.25 !important;
+  /* min lisible → suit la colonne (~8 % de la largeur utile) → plafond 30px */
+  font-size: clamp(12px, 8cqi + 2px, 30px) !important;
+}
+
+.lexigo-play-card .lexigo-play-perfect-msg-text--white.ant-typography {
+  color: rgba(255, 255, 255, 0.96) !important;
+}
+
+/* Summary “Réussite” — circular progress (donut) */
+.lexigo-play-card .lexigo-play-rate-donut .ant-progress-circle .ant-progress-text {
+  color: rgba(255, 255, 255, 0.96) !important;
+  font-weight: 600;
+  font-size: 26px;
+}
+
+.lexigo-play-card a {
+  color: #b8e0ff;
+}
+
+.lexigo-play-card a:hover {
+  color: #e8f6ff;
+}
+
+.lexigo-play-card .ant-btn-default {
+  color: rgba(255, 255, 255, 0.92) !important;
+  border-color: rgba(255, 255, 255, 0.42) !important;
+  background: rgba(255, 255, 255, 0.12) !important;
+}
+
+.lexigo-play-card .ant-btn-default:hover {
+  color: #fff !important;
+  border-color: rgba(255, 255, 255, 0.55) !important;
+  background: rgba(255, 255, 255, 0.2) !important;
+}
+
+/* Défi : CTA bleu (aligné bandeau carte interne #2563eb) */
+.lexigo-play-card.lexigo-play-card--defi-outer .ant-btn-primary:not(:disabled):not(.ant-btn-dangerous) {
+  background: #2563eb !important;
+  border: none !important;
+  color: #fff !important;
+  box-shadow: 0 2px 10px rgba(37, 99, 235, 0.45);
+}
+
+.lexigo-play-card.lexigo-play-card--defi-outer .ant-btn-primary:not(:disabled):not(.ant-btn-dangerous):hover {
+  background: #3b82f6 !important;
+  border: none !important;
+  color: #fff !important;
+}
+
+.lexigo-play-card.lexigo-play-card--defi-outer .ant-btn-primary:not(:disabled):not(.ant-btn-dangerous):active {
+  background: #1d4ed8 !important;
+  border: none !important;
+}
+
+.lexigo-play-card .lexigo-play-btn-success.ant-btn-primary:not(:disabled) {
+  background: #52c41a !important;
+  border: none !important;
+  box-shadow: 0 2px 8px rgba(40, 130, 45, 0.4) !important;
+}
+
+.lexigo-play-card .lexigo-play-btn-success.ant-btn-primary:not(:disabled):hover {
+  background: #73d13d !important;
+  border: none !important;
+}
+
+.lexigo-play-card .lexigo-play-btn-success.ant-btn-primary:not(:disabled):active {
+  background: #389e0d !important;
+  border: none !important;
+}
+
+/* Danger (e.g. “Je ne savais pas”): solid, no outline border */
+.lexigo-play-card .ant-btn-dangerous:not(:disabled) {
+  background: #e2445c !important;
+  border: none !important;
+  color: #fff !important;
+  box-shadow: 0 2px 8px rgba(180, 40, 60, 0.35);
+}
+
+.lexigo-play-card .ant-btn-dangerous:not(:disabled):hover {
+  background: #ff4d4f !important;
+  border: none !important;
+  color: #fff !important;
+}
+
+.lexigo-play-card .ant-btn-dangerous:not(:disabled):active {
+  background: #cf1322 !important;
+  border: none !important;
+  color: #fff !important;
+}
+
+/* Résumé 100 % : confettis / serpentins sur tout le viewport (ne bloque pas les clics). */
+.lexigo-perfect-celebration {
+  position: fixed;
+  inset: 0;
+  z-index: 6000;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.lexigo-perfect-celebration__piece {
+  position: absolute;
+  top: -28px;
+  will-change: transform, opacity;
+  animation-name: lexigo-perfect-celebration-fall;
+  animation-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1);
+  animation-fill-mode: forwards;
+  animation-duration: var(--lexigo-cele-dur, 3.8s);
+  animation-delay: var(--lexigo-cele-delay, 0s);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.14);
+}
+
+.lexigo-perfect-celebration__piece--rect {
+  width: 9px;
+  height: 12px;
+  border-radius: 2px;
+}
+
+.lexigo-perfect-celebration__piece--ribbon {
+  width: 5px;
+  height: 24px;
+  border-radius: 1px;
+  opacity: 0.96;
+}
+
+.lexigo-perfect-celebration__piece--dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+@keyframes lexigo-perfect-celebration-fall {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+    opacity: 0;
+  }
+  7% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(var(--lexigo-cele-drift, 0px), calc(100vh + 56px), 0) rotate(var(--lexigo-cele-spin, 540deg))
+      scale(0.9);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lexigo-perfect-celebration {
+    display: none !important;
+  }
+}
+
+/* ——— Swipe (mini-jeu) ——— */
+.lexigo-play-swipe-shell {
+  width: 100%;
+  max-width: min(520px, 100%);
+  margin-inline: auto;
+  padding: 8px 12px 24px;
+  box-sizing: border-box;
+}
+
+/* Barre de progression liste — même largeur que la carte Swipe du phase courant. */
+.lexigo-play-swipe-global-progress {
+  width: 100%;
+  max-width: min(520px, 100%);
+  margin: 0 auto 12px;
+  box-sizing: border-box;
+}
+
+.lexigo-play-swipe-global-progress-meta {
+  margin-bottom: 8px;
+}
+
+.lexigo-play-swipe-shell--title .lexigo-play-swipe-global-progress {
+  max-width: 449px;
+}
+
+.lexigo-play-swipe-shell--playing .lexigo-play-swipe-global-progress {
+  max-width: 420px;
+}
+
+.lexigo-play-card.lexigo-play-card--swipe.ant-card {
+  width: 100%;
+  max-width: 520px;
+  margin-inline: auto;
+  background: #ffffff;
+  color: #323338;
+  border: 1px solid #e6e9ef;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+/* Annule `.lexigo-play-card > .ant-card-body { padding: 12px !important }` (mode sombre Défi). */
+.lexigo-play-card.lexigo-play-card--swipe.ant-card > .ant-card-body {
+  padding: 20px 16px 24px !important;
+  color: #323338 !important;
+  flex: 0 1 auto;
+  overflow: visible;
+  min-height: unset;
+}
+
+/* Swipe : carte blanche — annule le style « play sombre » des boutons default (texte blanc). */
+.lexigo-play-card.lexigo-play-card--swipe .ant-btn-default:not(:disabled) {
+  color: #323338 !important;
+  border-color: #c3c6d4 !important;
+  background: #ffffff !important;
+}
+
+.lexigo-play-card.lexigo-play-card--swipe .ant-btn-default:not(:disabled):hover {
+  color: #323338 !important;
+  border-color: #1668dc !important;
+  background: #f5f6f8 !important;
+}
+
+.lexigo-play-card.lexigo-play-card--swipe.lexigo-play-card--title.ant-card {
+  max-width: 449px;
+  width: 100%;
+  border-color: transparent;
+  background-color: #ffffff;
+  border-radius: 8px;
+  box-shadow:
+    0 9px 28px rgba(0, 0, 0, 0.05),
+    0 6px 16px rgba(0, 0, 0, 0.08),
+    0 3px 6px rgba(0, 0, 0, 0.12);
+}
+
+.lexigo-play-card.lexigo-play-card--swipe.lexigo-play-card--title.ant-card > .ant-card-body {
+  padding: 30px 30px 0 !important;
+}
+
+.lexigo-play-swipe-title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.lexigo-play-swipe-title-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  width: 389px;
+  max-width: 100%;
+  height: 148px;
+}
+
+.lexigo-play-swipe-title .lexigo-play-swipe-logo--title {
+  display: block;
+  margin: 0 auto;
+  width: 275px;
+  max-width: 100%;
+  height: 80px;
+  object-fit: contain;
+}
+
+.lexigo-play-swipe-title-heading {
+  margin: 0 0 9px;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-weight: 700;
+  font-size: 28px;
+  line-height: 31px;
+  letter-spacing: 0.56px;
+  color: #391085;
+  text-align: center;
+}
+
+.lexigo-play-swipe-title-paragraph {
+  margin: 0;
+  width: 389px;
+  max-width: 100%;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-weight: 400;
+  font-size: 21px;
+  line-height: 31px;
+  letter-spacing: 0.42px;
+  color: #391085;
+  text-align: center;
+}
+
+.lexigo-play-swipe-title-paragraph strong {
+  font-weight: 600;
+}
+
+.lexigo-play-swipe-title-note {
+  margin: 0;
+  font-size: 13px;
+  color: #676879;
+  text-align: center;
+}
+
+.lexigo-play-swipe-title-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.lexigo-play-card.lexigo-play-card--swipe.lexigo-play-card--playing.ant-card {
+  width: 420px;
+  max-width: 420px;
+  min-height: 440px;
+  border-color: transparent;
+  background-color: #ffffff;
+  border-radius: 8px;
+  box-shadow:
+    0 9px 28px rgba(0, 0, 0, 0.05),
+    0 6px 16px rgba(0, 0, 0, 0.08),
+    0 3px 6px rgba(0, 0, 0, 0.12);
+}
+
+.lexigo-play-card.lexigo-play-card--swipe.lexigo-play-card--playing.ant-card > .ant-card-body {
+  padding: 15px 50px 35px !important;
+  height: 100%;
+}
+
+.lexigo-play-swipe-title,
+.lexigo-play-swipe-summary,
+.lexigo-play-swipe-between,
+.lexigo-play-swipe-batch-recap {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.lexigo-play-swipe-playing {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 25px;
+}
+
+.lexigo-play-swipe-logo {
+  display: block;
+  margin-inline: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.lexigo-play-swipe-logo--title {
+  max-width: min(70%, 280px);
+}
+
+.lexigo-play-swipe-logo--recap {
+  max-width: min(55%, 200px);
+}
+
+.lexigo-play-swipe-logo--summary {
+  max-width: min(60%, 220px);
+}
+
+.lexigo-play-swipe-logo--playing {
+  display: block;
+  width: 185px;
+  max-width: 100%;
+  height: 54px;
+  object-fit: contain;
+  margin: 0;
+  filter: none;
+}
+
+.lexigo-play-swipe-hud-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 290px;
+  max-width: 100%;
+  height: 44px;
+  padding-bottom: 11px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.15);
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 21px;
+  color: #391085;
+}
+
+.lexigo-play-swipe-hud-strip-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.lexigo-play-swipe-hud-strip-icon {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.25));
+}
+
+.lexigo-play-swipe-hud-xp--negative {
+  color: #e2445c;
+}
+
+/* Figma « streaks-completion » : HUD + barre de progression liste (gap 2px). */
+.lexigo-play-swipe-streaks-completion {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 2px;
+  width: 290px;
+  max-width: 100%;
+}
+
+.lexigo-play-swipe-streaks-completion .lexigo-play-swipe-hud-strip {
+  border-bottom: none;
+  padding-bottom: 0;
+  height: auto;
+  min-height: 44px;
+}
+
+.lexigo-play-swipe-completion-bar {
+  position: relative;
+  width: 100%;
+  height: 7px;
+  flex-shrink: 0;
+}
+
+.lexigo-play-swipe-completion-bar-track {
+  position: absolute;
+  inset: 0;
+  background: #eeeff1;
+  border-radius: 25px;
+}
+
+.lexigo-play-swipe-completion-bar-fill {
+  position: absolute;
+  left: 0;
+  top: 1px;
+  height: 5px;
+  min-width: 0;
+  background: #63b4f7;
+  border-radius: 25px;
+  transition: width 320ms ease;
+}
+
+.lexigo-play-swipe-word-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 13px;
+  width: 320px;
+  max-width: 100%;
+}
+
+.lexigo-play-swipe-word-counter {
+  margin: 0;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-weight: 400;
+  font-size: 12px;
+  color: #391085;
+  text-align: center;
+}
+
+.lexigo-play-swipe-word-counter-set {
+  color: #676879;
+  font-weight: 400;
+}
+
+.lexigo-play-swipe-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  width: 100%;
+}
+
+.lexigo-play-swipe-stage-arrow {
+  font-size: 28px;
+  color: rgba(0, 0, 0, 0.45);
+  flex-shrink: 0;
+  line-height: 1;
+  user-select: none;
+}
+
+.lexigo-play-swipe-card-wrap {
+  display: flex;
+  justify-content: center;
+  padding: 0;
+  touch-action: pan-y;
+  flex: 0 0 auto;
+  width: 320px;
+  max-width: 100%;
+}
+
+.lexigo-play-swipe-card {
+  width: 100%;
+  height: 180px;
+  padding: 32px 30px;
+  border-radius: 8px;
+  background-color: #ffffff;
+  background-image:
+    linear-gradient(to right, rgba(22, 104, 220, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(22, 104, 220, 0.08) 1px, transparent 1px);
+  background-size: 16px 16px;
+  background-position: top left;
+  border: 1px solid transparent;
+  box-shadow:
+    0 9px 28px rgba(0, 0, 0, 0.05),
+    0 6px 16px rgba(0, 0, 0, 0.08),
+    0 3px 6px rgba(0, 0, 0, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  user-select: none;
+  position: relative;
+  overflow: hidden;
+}
+
+.lexigo-play-swipe-card--dragging {
+  cursor: grabbing;
+}
+
+.lexigo-play-swipe-card-word {
+  margin: 0 !important;
+  text-align: center !important;
+  color: #000000 !important;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif !important;
+  font-weight: 700 !important;
+  font-size: 24px !important;
+  line-height: 37px !important;
+  word-break: break-word;
+}
+
+.lexigo-play-swipe-known-celebration {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 320px;
+  max-width: 100%;
+  min-height: 220px;
+  cursor: pointer;
+  user-select: none;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  outline: none;
+}
+
+.lexigo-play-swipe-known-celebration:focus-visible {
+  box-shadow: 0 0 0 2px rgba(22, 104, 220, 0.45);
+  border-radius: 12px;
+}
+
+.lexigo-play-swipe-known-brain-wrap {
+  position: relative;
+  width: 220px;
+  height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lexigo-play-swipe-known-star {
+  position: absolute;
+  top: calc(50% - 15px);
+  left: 50%;
+  width: 285px;
+  height: 285px;
+  object-fit: contain;
+  pointer-events: none;
+  transform-origin: center center;
+  animation: lexigo-swipe-known-swirl 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.lexigo-play-swipe-known-brain {
+  position: relative;
+  width: 220px;
+  height: 200px;
+  object-fit: contain;
+  z-index: 1;
+  pointer-events: none;
+  transform-origin: center center;
+  animation: lexigo-swipe-known-swirl-brain 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.lexigo-play-swipe-known-point {
+  position: absolute;
+  top: -28px;
+  left: 50%;
+  z-index: 2;
+  min-width: 60px;
+  padding: 6px 14px;
+  background-color: #ffffff;
+  border-radius: 40px;
+  box-shadow: 0 4px 2px rgba(0, 0, 0, 0.25);
+  color: #391085;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 24px;
+  text-align: center;
+  white-space: nowrap;
+  transform-origin: center center;
+  animation: lexigo-swipe-known-point-pop 320ms cubic-bezier(0.34, 1.56, 0.64, 1) 650ms both;
+}
+
+@keyframes lexigo-swipe-known-swirl {
+  from {
+    transform: translate(-50%, -50%) rotate(-540deg) scale(0);
+    opacity: 0;
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(0deg) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes lexigo-swipe-known-swirl-brain {
+  from {
+    transform: rotate(-540deg) scale(0);
+    opacity: 0;
+  }
+  to {
+    transform: rotate(0deg) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes lexigo-swipe-known-point-pop {
+  from {
+    transform: translateX(-50%) scale(0);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(-50%) scale(1);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lexigo-play-swipe-known-star,
+  .lexigo-play-swipe-known-brain,
+  .lexigo-play-swipe-known-point {
+    animation: none !important;
+  }
+  .lexigo-play-swipe-known-point {
+    transform: translateX(-50%);
+  }
+}
+
+.lexigo-play-swipe-unknown-reveal {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 320px;
+  max-width: 100%;
+  min-height: 220px;
+  cursor: pointer;
+  user-select: none;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  outline: none;
+}
+
+.lexigo-play-swipe-unknown-reveal:focus-visible {
+  box-shadow: 0 0 0 2px rgba(255, 77, 79, 0.45);
+  border-radius: 12px;
+}
+
+.lexigo-play-swipe-unknown-brain-wrap {
+  position: relative;
+  width: 220px;
+  height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 4px 2px rgba(0, 0, 0, 0.25));
+}
+
+.lexigo-play-swipe-unknown-brain {
+  position: relative;
+  width: 220px;
+  height: 200px;
+  object-fit: contain;
+  z-index: 1;
+  pointer-events: none;
+  transform-origin: center center;
+  animation: lexigo-swipe-unknown-brain-in 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.lexigo-play-swipe-unknown-point {
+  position: absolute;
+  top: -28px;
+  left: 50%;
+  z-index: 2;
+  min-width: 60px;
+  padding: 6px 14px;
+  background-color: #ffffff;
+  border-radius: 40px;
+  box-shadow: 0 4px 2px rgba(0, 0, 0, 0.25);
+  color: #ff4d4f;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 24px;
+  text-align: center;
+  white-space: nowrap;
+  transform-origin: center center;
+  animation: lexigo-swipe-unknown-point-pop 320ms cubic-bezier(0.34, 1.56, 0.64, 1) 380ms both;
+}
+
+@keyframes lexigo-swipe-unknown-brain-in {
+  from {
+    transform: scale(0.7) translateY(8px);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes lexigo-swipe-unknown-point-pop {
+  from {
+    transform: translateX(-50%) scale(0);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(-50%) scale(1);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lexigo-play-swipe-unknown-brain,
+  .lexigo-play-swipe-unknown-point {
+    animation: none !important;
+  }
+  .lexigo-play-swipe-unknown-point {
+    transform: translateX(-50%);
+  }
+}
+
+.lexigo-play-swipe-unknown-answer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 320px;
+  max-width: 100%;
+  cursor: pointer;
+  user-select: none;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  outline: none;
+  animation: lexigo-swipe-unknown-answer-in 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.lexigo-play-swipe-unknown-answer:focus-visible {
+  box-shadow: 0 0 0 2px rgba(22, 104, 220, 0.45);
+  border-radius: 12px;
+}
+
+.lexigo-play-swipe-unknown-answer-brain {
+  width: 174px;
+  height: 157px;
+  object-fit: contain;
+  margin-bottom: -28px;
+  filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.25));
+  position: relative;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.lexigo-play-swipe-known-reply-brain {
+  width: 190px;
+  height: 172px;
+  object-fit: contain;
+  margin-bottom: -32px;
+  filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.25));
+  position: relative;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.lexigo-play-swipe-unknown-answer-card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 180px;
+  padding: 32px 30px;
+  border-radius: 8px;
+  background-color: #ffffff;
+  background-image:
+    linear-gradient(to right, rgba(22, 104, 220, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(22, 104, 220, 0.08) 1px, transparent 1px);
+  background-size: 16px 16px;
+  background-position: top left;
+  border: 1px solid transparent;
+  box-shadow:
+    0 9px 28px rgba(0, 0, 0, 0.05),
+    0 6px 16px rgba(0, 0, 0, 0.08),
+    0 3px 6px rgba(0, 0, 0, 0.12);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  box-sizing: border-box;
+}
+
+.lexigo-play-swipe-unknown-answer-word {
+  margin: 0;
+  color: #000000;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 37px;
+  text-align: center;
+  word-break: break-word;
+}
+
+.lexigo-play-swipe-unknown-answer-translation {
+  margin: 0;
+  color: #391085;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 24px;
+  text-align: center;
+  word-break: break-word;
+}
+
+.lexigo-play-swipe-unknown-answer-next {
+  margin-top: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 70px;
+  height: 40px;
+  padding: 0;
+  background-color: #2d3648;
+  color: #ffffff;
+  border: 2px solid #2d3648;
+  border-radius: 6px;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  transition: filter 0.15s ease, transform 0.15s ease;
+}
+
+.lexigo-play-swipe-unknown-answer-next:hover {
+  filter: brightness(1.12);
+}
+
+.lexigo-play-swipe-unknown-answer-next:active {
+  transform: translateY(1px);
+}
+
+.lexigo-play-swipe-unknown-answer-next:focus-visible {
+  outline: 2px solid rgba(22, 104, 220, 0.55);
+  outline-offset: 2px;
+}
+
+@keyframes lexigo-swipe-unknown-answer-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lexigo-play-swipe-unknown-answer {
+    animation: none !important;
+  }
+}
+
+.lexigo-play-swipe-hud-icon {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  vertical-align: -3px;
+  object-fit: contain;
+}
+
+.lexigo-play-swipe-stat-icon {
+  display: inline-block;
+  width: 22px;
+  height: 22px;
+  vertical-align: -4px;
+  object-fit: contain;
+  margin-right: 4px;
+}
+
+.lexigo-play-swipe-hud {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 8px;
+  background: #f6f7fb;
+  border: 1px solid #e6e9ef;
+}
+
+.lexigo-play-swipe-hud-stat {
+  color: #323338 !important;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.lexigo-play-swipe-hud-day {
+  display: block;
+  font-size: 12px !important;
+  color: #676879 !important;
+  text-align: center;
+}
+
+.lexigo-play-swipe-hud-goals {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.lexigo-play-swipe-hud-goal-label,
+.lexigo-play-swipe-hud-goal-value {
+  font-size: 12px !important;
+  color: #676879 !important;
+}
+
+.lexigo-play-swipe-card-wrap--legacy-removed {
+  display: none;
+}
+
+.lexigo-play-swipe-batch-recap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.lexigo-play-swipe-batch-recap-mascot {
+  text-align: center;
+  line-height: 0;
+}
+
+.lexigo-play-swipe-batch-recap-brain {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+  display: inline-block;
+}
+
+.lexigo-play-swipe-batch-recap-panel {
+  width: 100%;
+  background: #fcf5e5;
+  border: 1px solid #f1e6cf;
+  border-radius: 16px;
+  padding: 24px 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+.lexigo-play-swipe-batch-recap-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.lexigo-play-swipe-batch-recap-row {
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-weight: 700;
+  font-size: clamp(18px, 4.5vw, 22px);
+  line-height: 1.25;
+}
+
+.lexigo-play-swipe-batch-recap-source {
+  color: #1f1f1f;
+}
+
+.lexigo-play-swipe-batch-recap-eq {
+  color: #1f1f1f;
+}
+
+.lexigo-play-swipe-batch-recap-translation {
+  color: #f39c12;
+}
+
+.lexigo-play-swipe-batch-recap-caption {
+  font-size: 12px !important;
+  text-align: center;
+}
+
+.lexigo-play-swipe-between {
+  text-align: center;
+}
+
+.lexigo-play-swipe-set-results {
+  width: 100%;
+  max-width: 320px;
+  margin: 16px auto 0;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: #ffffff;
+  border: 1px solid #e6e9ef;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.lexigo-play-swipe-set-results-heading {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 13px;
+  color: #323338;
+  text-align: center;
+}
+
+.lexigo-play-swipe-set-results-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lexigo-play-swipe-set-results-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid #f0f1f5;
+}
+
+.lexigo-play-swipe-set-results-row:last-child {
+  border-bottom: none;
+}
+
+.lexigo-play-swipe-set-results-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #323338;
+}
+
+.lexigo-play-swipe-set-results-counts {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.lexigo-play-swipe-set-results-known {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #00c875;
+}
+
+.lexigo-play-swipe-set-results-missed {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #e2445c;
+}
+
+.lexigo-play-swipe-set-results-total {
+  display: block;
+  margin-top: 10px;
+  font-size: 12px;
+  text-align: center;
+}
+
+.lexigo-play-swipe-set-results-retry {
+  display: block;
+  width: 100%;
+  margin-top: 12px;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 8px;
+  background: #1668dc;
+  color: #ffffff;
+  font-family: "Figtree", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: filter 0.15s ease;
+}
+
+.lexigo-play-swipe-set-results-retry:hover {
+  filter: brightness(1.08);
+}
+
+.lexigo-play-swipe-set-results-retry:focus-visible {
+  outline: 2px solid rgba(22, 104, 220, 0.45);
+  outline-offset: 2px;
+}
+
+.lexigo-play-swipe-summary .lexigo-play-swipe-set-results {
+  max-width: 100%;
+  margin-top: 12px;
+}
+
+.lexigo-play-swipe-actions {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+.lexigo-play-swipe-actions .ant-btn {
+  min-height: 44px;
+}
+
+.lexigo-play-swipe-summary-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.lexigo-play-swipe-summary-stats .ant-statistic-title {
+  font-size: 12px;
+  color: #676879;
+}
+
+.lexigo-play-swipe-summary-stats .ant-statistic-content {
+  font-size: 22px;
+  color: #323338;
+}
+
+.lexigo-play-swipe-summary-actions {
+  padding-top: 8px;
+  padding-bottom: 4px;
+}
+
+.lexigo-play-swipe-results {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 25px;
+}
+
+.lexigo-play-swipe-results-metrics {
+  width: 290px;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 4px 0;
+}
+
+.lexigo-play-swipe-results-metric {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.lexigo-play-swipe-results-metric-label {
+  color: #676879;
+}
+
+.lexigo-play-swipe-results-metric-value {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.lexigo-play-swipe-results-metric-sub {
+  font-weight: 500;
+  font-size: 12px;
+  color: #676879;
+}
+
+.lexigo-play-swipe-results-brains {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 46px;
+  margin-top: 4px;
+}
+
+.lexigo-play-swipe-results-brains--signed .lexigo-play-swipe-results-point {
+  min-width: 60px;
+  height: 36px;
+  padding: 0 4px;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.lexigo-play-swipe-results-brains--signed .lexigo-play-swipe-results-brain {
+  width: 110px;
+  height: 101px;
+}
+
+.lexigo-play-swipe-results-brain-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 17px;
+  min-width: 120px;
+}
+
+.lexigo-play-swipe-results-point {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 75px;
+  height: 45px;
+  padding: 0 14px;
+  background-color: #ffffff;
+  border-radius: 40px;
+  filter: drop-shadow(0 4px 2px rgba(0, 0, 0, 0.25));
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 24px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.lexigo-play-swipe-results-point--unknown {
+  color: #ff4d4f;
+}
+
+.lexigo-play-swipe-results-point--known {
+  color: #391085;
+}
+
+.lexigo-play-swipe-results-point--hidden {
+  visibility: hidden;
+}
+
+.lexigo-play-swipe-results-brain {
+  width: 147px;
+  height: 136px;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.25));
+}
+
+.lexigo-play-swipe-results-brain--muted {
+  filter: grayscale(1) drop-shadow(0 4px 4px rgba(0, 0, 0, 0.25));
+  opacity: 0.6;
+}
+
+@media (max-width: 420px) {
+  .lexigo-play-swipe-results-brains {
+    gap: 24px;
+  }
+  .lexigo-play-swipe-results-brain-col {
+    min-width: 0;
+  }
+  .lexigo-play-swipe-results-brain {
+    width: 120px;
+    height: 110px;
+  }
+}
+
+.lexigo-play-swipe-results-gate {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  padding: 8px 0 4px;
+}
+
+/* === brain-state (jauge verticale précision globale) — Figma 16793:740 === */
+/* Résumé détaillé : barre globale alignée sur la colonne carte (grille 2 col.). */
+.lexigo-play-swipe-summary-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 560px) max-content;
+  justify-content: center;
+  column-gap: 20px;
+  row-gap: 12px;
+  width: 100%;
+}
+
+.lexigo-play-swipe-summary-layout > .lexigo-play-swipe-global-progress--summary {
+  grid-column: 1;
+  grid-row: 1;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+}
+
+/* Fin de set : colonne carte 420px (Figma) + jauge à droite — barre alignée sur la carte. */
+.lexigo-play-swipe-intermediary-layout.lexigo-play-swipe-summary-layout {
+  grid-template-columns: minmax(0, 420px) max-content;
+  width: 100%;
+  max-width: min(100%, calc(420px + 20px + 46px));
+  margin-inline: auto;
+}
+
+.lexigo-play-swipe-summary-layout > .lexigo-play-card {
+  grid-column: 1;
+  grid-row: 2;
+  width: 100%;
+  max-width: none;
+  margin-inline: 0;
+}
+
+.lexigo-play-swipe-summary-layout > .lexigo-play-swipe-brain-state {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: stretch;
+}
+
+/* Résultats intermédiaires entre sets — Figma 16808:913 */
+.lexigo-play-swipe-intermediary-layout > .lexigo-play-swipe-brain-state {
+  grid-row: 2;
+  align-self: stretch;
+  min-height: 0;
+  height: 100%;
+}
+
+.lexigo-play-card.lexigo-play-card--swipe.lexigo-play-card--continuePrompt.ant-card > .ant-card-body {
+  padding-block: 20px !important;
+  padding-inline: 25px !important;
+}
+
+.lexigo-play-swipe-intermediary {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 35px;
+  width: 100%;
+  text-align: center;
+}
+
+.lexigo-play-swipe-intermediary-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+}
+
+.lexigo-play-swipe-intermediary-title {
+  margin: 0;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #323338;
+}
+
+.lexigo-play-swipe-intermediary-retention {
+  margin: 0;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 13px;
+  line-height: 1.35;
+  color: #323338;
+}
+
+.lexigo-play-swipe-intermediary-retention-pct {
+  font-weight: 700;
+  color: #52c41a;
+}
+
+.lexigo-play-swipe-intermediary-retention-sub {
+  font-weight: 400;
+  color: #323338;
+}
+
+.lexigo-play-swipe-intermediary-hint {
+  margin: 0;
+  max-width: 100%;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 14px;
+  line-height: 1.45;
+  color: #323338;
+}
+
+.lexigo-play-swipe-intermediary-hint strong {
+  font-weight: 700;
+}
+
+.lexigo-play-swipe-intermediary-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  max-width: 377px;
+}
+
+/* legacy row (non utilisé si layout grille) */
+.lexigo-play-swipe-summary-row {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  gap: 20px;
+}
+
+.lexigo-play-swipe-summary-row > .lexigo-play-card {
+  flex: 0 1 560px;
+  min-width: 0;
+}
+
+.lexigo-play-swipe-brain-state {
+  position: relative;
+  width: max-content;
+  min-width: 46px;
+  flex: 0 0 auto;
+  min-height: 320px;
+  align-self: stretch;
+}
+
+.lexigo-play-swipe-brain-state-bar {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 20px;
+  border-radius: 25px;
+  overflow: hidden;
+}
+
+.lexigo-play-swipe-brain-state-bar-fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 5px;
+  width: 10px;
+  background: linear-gradient(
+    to bottom,
+    #7cb305 0%,
+    #9fc41e 16.666%,
+    #c5cd32 33.333%,
+    #ffc53d 50%,
+    #f5a03d 66.666%,
+    #ee6b52 83.333%,
+    #f5222d 100%
+  );
+  border-radius: 25px;
+  z-index: 1;
+}
+
+/* Couche « verre dépoli » par-dessus la jauge dégradée — reproduit le brain-container Figma.
+ * Le backdrop-filter floute ce qu'il y a derrière (le dégradé) pour un vrai effet frosted glass.
+ * Le léger ring + reflet renforce la lecture vitrée même quand le navigateur n'a pas de backdrop-filter. */
+.lexigo-play-swipe-brain-state-bar-glass {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: 25px;
+  background:
+    linear-gradient(
+      to right,
+      rgba(255, 255, 255, 0.1) 0%,
+      rgba(255, 255, 255, 0.02) 40%,
+      rgba(255, 255, 255, 0.02) 60%,
+      rgba(255, 255, 255, 0.1) 100%
+    ),
+    rgba(240, 250, 255, 0.1);
+  -webkit-backdrop-filter: blur(0.5px) saturate(102%);
+  backdrop-filter: blur(0.5px) saturate(102%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+.lexigo-play-swipe-brain-state-marker {
+  position: absolute;
+  left: 22px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 24px;
+  transition: top 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lexigo-play-swipe-brain-state-arrow-icon {
+  flex-shrink: 0;
+  display: block;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.2));
+}
+
+.lexigo-play-swipe-brain-state-bubble {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 10px;
+  background: #ffffff;
+  border: 1px solid #e6e9ef;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+/* Pointe de la bulle vers la flèche (gauche). */
+.lexigo-play-swipe-brain-state-bubble::before,
+.lexigo-play-swipe-brain-state-bubble::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 0;
+  height: 0;
+  border-style: solid;
+}
+
+.lexigo-play-swipe-brain-state-bubble::before {
+  left: -7px;
+  border-width: 7px 7px 7px 0;
+  border-color: transparent #e6e9ef transparent transparent;
+}
+
+.lexigo-play-swipe-brain-state-bubble::after {
+  left: -6px;
+  border-width: 6px 6px 6px 0;
+  border-color: transparent #ffffff transparent transparent;
+}
+
+.lexigo-play-swipe-brain-state-label {
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #323338;
+  white-space: nowrap;
+}
+
+@media (max-width: 599px) {
+  .lexigo-play-swipe-brain-state {
+    display: none;
+  }
+  .lexigo-play-swipe-summary-row {
+    gap: 0;
+  }
+}
+
+.lexigo-play-swipe-list-finished {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  padding: 8px 0 4px;
+}
+
+.lexigo-play-swipe-list-finished-brain {
+  width: 180px;
+  height: 165px;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.25));
+  animation: lexigo-swipe-list-finished-brain-in 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.lexigo-play-swipe-list-finished-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  max-width: 360px;
+}
+
+@keyframes lexigo-swipe-list-finished-brain-in {
+  from {
+    transform: scale(0.7) translateY(8px);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lexigo-play-swipe-list-finished-brain {
+    animation: none !important;
+  }
+}
+
+@media (min-width: 561px) {
+  .lexigo-play-swipe-shell {
+    max-width: 560px;
+  }
+}
+
+@media (min-width: 626px) {
+  .lexigo-play-swipe-shell--summary-revealed {
+    max-width: 626px;
+  }
+}
+
+/* Shell assez large pour carte 420px + brain-state (évite barre 520px décalée). */
+.lexigo-play-swipe-shell--continuePrompt {
+  max-width: min(100%, calc(420px + 20px + 46px + 24px));
+}
+
+@media (max-width: 560px) {
+  .lexigo-play-swipe-intermediary-layout.lexigo-play-swipe-summary-layout {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: min(520px, 100%);
+  }
+
+  .lexigo-play-swipe-intermediary-layout > .lexigo-play-swipe-brain-state {
+    grid-column: 1;
+    grid-row: 3;
+    justify-self: center;
+    min-height: 240px;
+  }
+}
+

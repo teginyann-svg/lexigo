@@ -1,0 +1,33 @@
+---
+description: Engineering guardrails for all Lexilogo work
+alwaysApply: true
+---
+
+# Lexilogo engineering behavior
+
+## General
+- Don’t assume; if uncertain, surface it explicitly and pick the safest path.
+- Write the minimum code that solves the problem (avoid speculative features).
+- Touch only what you must; only clean up what you changed.
+- Define success criteria and loop until verified.
+
+## Structure
+- Prefer small functions over large scripts/components.
+- Avoid duplication; reuse existing modules/patterns when possible.
+  - **Before implementing** anything that would **break** this rule (new parallel implementation, copy-paste of an existing pattern, ignoring a shared hook/component when one fits), **tell the user first**: briefly name the duplication or missed reuse, point to the existing module/pattern, and propose the aligned approach—**do not apply the breaking change until the user confirms** (unless they already explicitly asked for that tradeoff).
+- Keep I/O (fetch, file access, UI wiring) separate from business logic.
+
+## Error handling
+- Handle expected errors; don’t silently suppress exceptions.
+- Return/throw meaningful errors that help the caller recover or debug.
+
+## Guardrails
+- Keep changes small and fix root causes.
+- Don’t overwrite user edits you didn’t just make.
+- Don’t restore deleted code without understanding why it was removed.
+
+## Testing & verification
+- Write simple, testable units (pure functions when possible).
+- Avoid hardcoded values when it would block reuse.
+- Ensure code runs without syntax/type errors; verify behavior before expanding scope.
+

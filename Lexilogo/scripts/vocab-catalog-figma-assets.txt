@@ -1,0 +1,11 @@
+# Figma MCP asset IDs for vocab catalog covers (file LCjqIl0gPa1kVPw5iPvGML, node 12689:481)
+# curl -o cover-N.jpg "https://www.figma.com/api/mcp/asset/<uuid>"
+cover-0 1d9b7cda-8943-40ee-95c3-cda49ba3bc3b  Die neue Schule
+cover-1 60b7a009-e3f6-492e-a24d-541f61c04f0a  Meine Stadt
+cover-2 3ee78ce5-f9f5-4b4b-a48e-9eb362cb5892  Meine Familie
+cover-3 055a65d4-1175-4674-9d56-a3acd4587d2c  Alles Gute !
+cover-4 6b6014b1-7775-46f4-be8a-af4023165b1b  Wir fahren weg
+cover-5 03f124ae-3bc1-4b89-915f-c0dc033de5fc  Klassenfahrt nach Basel
+cover-6 421bd091-9b71-45f0-8d9a-8a879da69897  Freunde haben
+cover-7 b2e623f7-96b6-45fc-8b95-d5a458cc05f0  Bei uns zu Hause
+cover-8 315c3674-78ca-4082-8bab-e0aa1f351434  TEST récapitulatif

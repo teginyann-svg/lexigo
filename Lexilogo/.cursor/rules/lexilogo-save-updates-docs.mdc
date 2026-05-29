@@ -1,0 +1,15 @@
+---
+description: When user asks to save, update README + CHANGELOG if features changed
+alwaysApply: true
+---
+
+# “Sauvegarde” = docs up to date
+
+When the user asks for **“sauvegarde”**, interpret it as a checkpoint request.
+
+- If there were **feature/behavior changes** since the last checkpoint, **update both**:
+  - `README.md` (usage/config/features overview)
+  - `CHANGELOG.md` (add/adjust the relevant version entry)
+- If changes are **only minor copy/UI tweaks**, do not touch docs unless the user asks.
+- Never edit the plan files unless explicitly requested.
+

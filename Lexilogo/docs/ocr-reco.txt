@@ -1,0 +1,8 @@
+OCR — Reco rapide (archive)
+
+Note: l’app Lexilogo n’intègre plus d’endpoint Vision / OpenAI. Pour les images, utiliser un flux externe puis importer du texte (paste ou fichier).
+
+Options possibles hors app:
+1) OCR « classique » cloud (Google Vision, AWS Textract, Azure) — très bon sur texte imprimé, mise en page.
+2) OCR local (Tesseract) — gratuit, mais souvent moins performant sur photos difficiles.
+3) Vision LLM (fournisseur au choix) — utile pour structurer / interpréter une page « vocabulaire = traduction », puis export texte ou JSON à importer.

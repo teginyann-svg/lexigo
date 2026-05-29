@@ -1,0 +1,48 @@
+---
+description: UI style reference (monday/Vibe-inspired) for Lexilogo
+alwaysApply: true
+---
+
+# Lexilogo UI style (monday/Vibe-inspired)
+
+Use this as the default visual reference when adding or changing UI.
+
+## Component library
+- Prefer **Ant Design (antd)** components for UI building blocks (buttons, forms, tables, modals, etc.).
+- Don’t hand-roll components that Ant already provides unless there’s a strong reason.
+- Use `type` imports/helpers from `antd` when useful (e.g. `GetProps`, `GetRef`, `GetProp`).
+- Keep custom styling minimal; align overrides with the tokens below.
+
+## Typography
+- Primary UI font: **Figtree** (fallback to system sans)
+- Titles: sentence case, low visual noise, semi-bold labels
+- Typical sizes: H1 32–40, H2 24–30, H3 18–24, body 14–16, labels 12–13
+
+## Core colors (tokens)
+- Brand / primary: `#6161FF`
+- Text: `#323338` (dark text), secondary `#676879`
+- Background: `#F6F7FB`, surface/cards: `#FFFFFF`
+- Border: `#E6E9EF`, hover surface: `#F5F6F8`
+
+## Semantic/status colors
+- Success/done: `#00C875`
+- Warning/working: `#FDAB3D`
+- Danger/stuck: `#E2445C`
+- Info: `#579BFC`
+- Accent purple: `#A25DDC`
+
+## Layout & components
+- Rounded corners: 6–10px (default 8px)
+- Subtle shadows over heavy borders:
+  - `0 4px 12px rgba(0,0,0,0.06)`
+- White cards on light gray background; thin separators; spacious padding.
+- Buttons: primary = brand blue + white text; secondary = white + border `#C3C6D4`.
+- Icons: simple line style; default color `#676879`.
+
+## Card body layout (play / dense cards)
+- Prefer **section `div`s** inside `Card` bodies over one long vertical `Space` with a single gap for everything.
+- **Related** content (same task: e.g. question + hint + answer) → one wrapper with **tight** vertical rhythm (`flex` column + small `gap`, or small `Space` size).
+- **Different** concerns (e.g. progress strip vs. card face vs. primary actions) → **sibling sections** with **clearly larger** spacing or a `Divider` between them so groups read at a glance.
+- Put spacing at **section boundaries**; avoid nudging many individual leaf nodes unless there is no cleaner group.
+- **Last section (e.g. primary actions)** in a card body: give it the **same vertical inset below** as above the controls — e.g. if that band uses `padding-top` to separate it from the content above, use a matching **`padding-bottom`** on that section so the bottom of the card does not feel tighter than the top of the action strip (card `body` padding still wraps the whole; mirror **inside** the action band).
+
