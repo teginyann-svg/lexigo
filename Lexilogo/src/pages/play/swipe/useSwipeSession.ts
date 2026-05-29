@@ -17,10 +17,14 @@ import {
 } from "./swipeSetPlan";
 import {
   advanceListProgress,
+  appendSetFirstAttemptStats,
+  getListFirstAttemptKnown,
+  getListFirstAttemptMissed,
   getListWordsCompleted,
   loadSwipeProgress,
   resetListProgress,
   retreatListProgress,
+  retreatSetFirstAttemptStats,
   xpGainForKnown,
   xpLossForUnknown,
   type SwipeProgress,
@@ -78,10 +82,12 @@ export type SwipeSessionSummary = {
   stoppedByUser: boolean;
   /** True si la liste entière a été terminée à l'issue de la session. */
   listFinished: boolean;
-  /** Mots uniques rencontrés dans la session (= nb de clés de firstAttempt). */
+  /** Mots uniques rencontrés (= session ou liste entière si `listFinished`). */
   firstAttemptSeen: number;
-  /** Parmi ces mots uniques, combien ont été connus DÈS leur première présentation. */
+  /** Connus dès la 1ʳᵉ tentative (= session ou liste entière si `listFinished`). */
   firstAttemptKnown: number;
+  /** Ratés à la 1ʳᵉ tentative (liste entière uniquement si `listFinished`). */
+  firstAttemptMissed?: number;
   /** Résultats (1ʳᵉ tentative) pour chaque set terminé dans la session. */
   setResults: SwipeSetResult[];
 };
@@ -201,7 +207,8 @@ export function useSwipeSession(options: {
       const ids = nextSetWordIds(entries, offset);
       if (ids.length === 0) {
         // Plus de mots à jouer : la liste vient d'être terminée.
-        const faValues = Object.values(firstAttempt);
+        const listKnown = listDataId ? getListFirstAttemptKnown(currentProgress, listDataId) : 0;
+        const listMissed = listDataId ? getListFirstAttemptMissed(currentProgress, listDataId) : 0;
         setSummary({
           wordsSeen,
           wordsMastered,
@@ -210,8 +217,9 @@ export function useSwipeSession(options: {
           setsCompleted,
           stoppedByUser: false,
           listFinished: true,
-          firstAttemptSeen: faValues.length,
-          firstAttemptKnown: faValues.filter(Boolean).length,
+          firstAttemptSeen: playableCount,
+          firstAttemptKnown: listKnown,
+          firstAttemptMissed: listMissed,
           setResults: sessionSetResults,
         });
         setPhase("summary");
@@ -232,7 +240,7 @@ export function useSwipeSession(options: {
       setStreak(0);
       setPhase("playing");
     },
-    [entries, listDataId, wordsSeen, wordsMastered, bestStreak, sessionXp, setsCompleted, sessionSetResults, firstAttempt],
+    [entries, listDataId, wordsSeen, wordsMastered, bestStreak, sessionXp, setsCompleted, sessionSetResults, playableCount],
   );
 
   const startFromTitle = useCallback(() => {
@@ -305,10 +313,17 @@ export function useSwipeSession(options: {
       // Set entièrement maîtrisé.
       const nextSetsCompleted = setsCompleted + 1;
       setSetsCompleted(nextSetsCompleted);
+      const setResult = buildSetResult(nextSetsCompleted, setBaseWordIds, snap.firstAttempt);
       const advanceBy = setBaseWordIds.length;
       let nextProgress = progress;
       if (listDataId && advanceBy > 0) {
         nextProgress = advanceListProgress(progress, listDataId, advanceBy);
+        nextProgress = appendSetFirstAttemptStats(
+          nextProgress,
+          listDataId,
+          setResult.knownCount,
+          setResult.missedCount,
+        );
         setProgress(nextProgress);
       }
       const newWordsCompleted = listDataId
@@ -316,7 +331,8 @@ export function useSwipeSession(options: {
         : 0;
       const listNowFinished = playableCount > 0 && newWordsCompleted >= playableCount;
       if (listNowFinished) {
-        const faValues = Object.values(snap.firstAttempt);
+        const listKnown = listDataId ? getListFirstAttemptKnown(nextProgress, listDataId) : 0;
+        const listMissed = listDataId ? getListFirstAttemptMissed(nextProgress, listDataId) : 0;
         setSummary({
           wordsSeen: snap.wordsSeen,
           wordsMastered: snap.wordsMastered,
@@ -325,20 +341,15 @@ export function useSwipeSession(options: {
           setsCompleted: nextSetsCompleted,
           stoppedByUser: false,
           listFinished: true,
-          firstAttemptSeen: faValues.length,
-          firstAttemptKnown: faValues.filter(Boolean).length,
-          setResults: [
-            ...sessionSetResults,
-            buildSetResult(nextSetsCompleted, setBaseWordIds, snap.firstAttempt),
-          ],
+          firstAttemptSeen: playableCount,
+          firstAttemptKnown: listKnown,
+          firstAttemptMissed: listMissed,
+          setResults: [...sessionSetResults, setResult],
         });
         setPhase("summary");
         return;
       }
-      setSessionSetResults((prev) => [
-        ...prev,
-        buildSetResult(nextSetsCompleted, setBaseWordIds, snap.firstAttempt),
-      ]);
+      setSessionSetResults((prev) => [...prev, setResult]);
       setPhase("continuePrompt");
     },
     [
@@ -483,8 +494,20 @@ export function useSwipeSession(options: {
     setBestStreak(snap.bestStreak);
     setSetsCompleted(snap.setsCompleted);
 
+    const lastSetResult = sessionSetResults[sessionSetResults.length - 1];
     if (listDataId) {
-      setProgress((p) => retreatListProgress(p, listDataId, ids.length));
+      setProgress((p) => {
+        let next = retreatListProgress(p, listDataId, ids.length);
+        if (lastSetResult) {
+          next = retreatSetFirstAttemptStats(
+            next,
+            listDataId,
+            lastSetResult.knownCount,
+            lastSetResult.missedCount,
+          );
+        }
+        return next;
+      });
     }
 
     setFirstAttempt((fa) => {
@@ -500,7 +523,7 @@ export function useSwipeSession(options: {
     setBatchQueue(initBatchQueue(ids));
     setStreak(0);
     setPhase("playing");
-  }, [setBaseWordIds, phase, listDataId]);
+  }, [setBaseWordIds, phase, listDataId, sessionSetResults]);
 
   const retryAllSessionMissed = useCallback(() => {
     startSessionMissedRetry(allMissedIdsFromSets(sessionSetResults));

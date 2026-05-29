@@ -16,6 +16,10 @@ const LEGACY_STORAGE_KEY = "lexigo-apword-progress";
 export type SwipeListProgress = {
   /** Nombre de mots déjà validés dans la liste (avance par sets de SWIPE_SET_SIZE). */
   wordsCompleted: number;
+  /** Mots connus dès la 1ʳᵉ tentative (cumul, tous sets terminés). */
+  firstAttemptKnown?: number;
+  /** Mots ratés à la 1ʳᵉ tentative avant retry du set (cumul). */
+  firstAttemptMissed?: number;
 };
 
 export type SwipeProgress = {
@@ -26,13 +30,22 @@ function defaultProgress(): SwipeProgress {
   return { lists: {} };
 }
 
+function nonNegativeInt(value: unknown): number {
+  return typeof value === "number" && value >= 0 ? value : 0;
+}
+
 function sanitizeListProgress(raw: unknown): SwipeListProgress {
-  if (!raw || typeof raw !== "object") return { wordsCompleted: 0 };
+  if (!raw || typeof raw !== "object") return { wordsCompleted: 0, firstAttemptKnown: 0, firstAttemptMissed: 0 };
   const o = raw as Partial<SwipeListProgress>;
   return {
-    wordsCompleted:
-      typeof o.wordsCompleted === "number" && o.wordsCompleted >= 0 ? o.wordsCompleted : 0,
+    wordsCompleted: nonNegativeInt(o.wordsCompleted),
+    firstAttemptKnown: nonNegativeInt(o.firstAttemptKnown),
+    firstAttemptMissed: nonNegativeInt(o.firstAttemptMissed),
   };
+}
+
+function listEntry(progress: SwipeProgress, listId: string): SwipeListProgress {
+  return sanitizeListProgress(progress.lists[listId]);
 }
 
 function sanitizeProgress(raw: unknown): SwipeProgress {
@@ -65,7 +78,15 @@ export function loadSwipeProgress(): SwipeProgress {
 }
 
 export function getListWordsCompleted(progress: SwipeProgress, listId: string): number {
-  return progress.lists[listId]?.wordsCompleted ?? 0;
+  return listEntry(progress, listId).wordsCompleted;
+}
+
+export function getListFirstAttemptKnown(progress: SwipeProgress, listId: string): number {
+  return listEntry(progress, listId).firstAttemptKnown ?? 0;
+}
+
+export function getListFirstAttemptMissed(progress: SwipeProgress, listId: string): number {
+  return listEntry(progress, listId).firstAttemptMissed ?? 0;
 }
 
 export function saveSwipeProgress(progress: SwipeProgress): void {
@@ -83,12 +104,60 @@ export function advanceListProgress(
   wordsAdded: number,
 ): SwipeProgress {
   if (wordsAdded <= 0) return progress;
-  const prev = getListWordsCompleted(progress, listId);
+  const prev = listEntry(progress, listId);
   const next: SwipeProgress = {
     ...progress,
     lists: {
       ...progress.lists,
-      [listId]: { wordsCompleted: prev + wordsAdded },
+      [listId]: { ...prev, wordsCompleted: prev.wordsCompleted + wordsAdded },
+    },
+  };
+  saveSwipeProgress(next);
+  return next;
+}
+
+/** Enregistre les stats 1ʳᵉ tentative d'un set terminé (persisté par liste). */
+export function appendSetFirstAttemptStats(
+  progress: SwipeProgress,
+  listId: string,
+  knownAdded: number,
+  missedAdded: number,
+): SwipeProgress {
+  if (knownAdded <= 0 && missedAdded <= 0) return progress;
+  const prev = listEntry(progress, listId);
+  const next: SwipeProgress = {
+    ...progress,
+    lists: {
+      ...progress.lists,
+      [listId]: {
+        ...prev,
+        firstAttemptKnown: (prev.firstAttemptKnown ?? 0) + knownAdded,
+        firstAttemptMissed: (prev.firstAttemptMissed ?? 0) + missedAdded,
+      },
+    },
+  };
+  saveSwipeProgress(next);
+  return next;
+}
+
+/** Annule les stats 1ʳᵉ tentative d'un set (ex. « Recommencer ce set »). */
+export function retreatSetFirstAttemptStats(
+  progress: SwipeProgress,
+  listId: string,
+  knownToRetreat: number,
+  missedToRetreat: number,
+): SwipeProgress {
+  if (knownToRetreat <= 0 && missedToRetreat <= 0) return progress;
+  const prev = listEntry(progress, listId);
+  const next: SwipeProgress = {
+    ...progress,
+    lists: {
+      ...progress.lists,
+      [listId]: {
+        ...prev,
+        firstAttemptKnown: Math.max(0, (prev.firstAttemptKnown ?? 0) - knownToRetreat),
+        firstAttemptMissed: Math.max(0, (prev.firstAttemptMissed ?? 0) - missedToRetreat),
+      },
     },
   };
   saveSwipeProgress(next);
@@ -102,12 +171,12 @@ export function retreatListProgress(
   wordsToRetreat: number,
 ): SwipeProgress {
   if (wordsToRetreat <= 0) return progress;
-  const prev = getListWordsCompleted(progress, listId);
+  const prev = listEntry(progress, listId);
   const next: SwipeProgress = {
     ...progress,
     lists: {
       ...progress.lists,
-      [listId]: { wordsCompleted: Math.max(0, prev - wordsToRetreat) },
+      [listId]: { ...prev, wordsCompleted: Math.max(0, prev.wordsCompleted - wordsToRetreat) },
     },
   };
   saveSwipeProgress(next);
@@ -120,7 +189,7 @@ export function resetListProgress(progress: SwipeProgress, listId: string): Swip
     ...progress,
     lists: {
       ...progress.lists,
-      [listId]: { wordsCompleted: 0 },
+      [listId]: { wordsCompleted: 0, firstAttemptKnown: 0, firstAttemptMissed: 0 },
     },
   };
   saveSwipeProgress(next);

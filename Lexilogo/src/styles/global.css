@@ -3312,107 +3312,8 @@ body {
   text-align: center;
 }
 
-.lexigo-play-swipe-set-results {
-  width: 100%;
-  max-width: 320px;
-  margin: 16px auto 0;
-  padding: 12px 14px;
-  border-radius: 8px;
-  background: #ffffff;
-  border: 1px solid #e6e9ef;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
-}
-
-.lexigo-play-swipe-set-results-heading {
-  display: block;
-  margin-bottom: 10px;
-  font-size: 13px;
-  color: #323338;
-  text-align: center;
-}
-
-.lexigo-play-swipe-set-results-list {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.lexigo-play-swipe-set-results-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 8px 0;
-  border-bottom: 1px solid #f0f1f5;
-}
-
-.lexigo-play-swipe-set-results-row:last-child {
-  border-bottom: none;
-}
-
-.lexigo-play-swipe-set-results-label {
-  font-size: 14px;
-  font-weight: 600;
-  color: #323338;
-}
-
-.lexigo-play-swipe-set-results-counts {
-  display: inline-flex;
-  align-items: center;
-  gap: 14px;
-  font-size: 14px;
-  font-weight: 600;
-}
-
-.lexigo-play-swipe-set-results-known {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  color: #00c875;
-}
-
-.lexigo-play-swipe-set-results-missed {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  color: #e2445c;
-}
-
-.lexigo-play-swipe-set-results-total {
-  display: block;
-  margin-top: 10px;
-  font-size: 12px;
-  text-align: center;
-}
-
-.lexigo-play-swipe-set-results-retry {
-  display: block;
-  width: 100%;
-  margin-top: 12px;
-  padding: 10px 14px;
-  border: 0;
-  border-radius: 8px;
-  background: #1668dc;
-  color: #ffffff;
-  font-family: "Figtree", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: filter 0.15s ease;
-}
-
-.lexigo-play-swipe-set-results-retry:hover {
-  filter: brightness(1.08);
-}
-
-.lexigo-play-swipe-set-results-retry:focus-visible {
-  outline: 2px solid rgba(22, 104, 220, 0.45);
-  outline-offset: 2px;
-}
-
-.lexigo-play-swipe-summary .lexigo-play-swipe-set-results {
-  max-width: 100%;
-  margin-top: 12px;
+.lexigo-play-swipe-retry-missed-btn {
+  margin-top: 4px;
 }
 
 .lexigo-play-swipe-actions {
@@ -3597,8 +3498,14 @@ body {
   grid-column: 1;
   grid-row: 1;
   width: 100%;
-  max-width: none;
+  max-width: 520px;
   margin: 0;
+  box-sizing: border-box;
+}
+
+.lexigo-play-swipe-intermediary-layout.lexigo-play-swipe-summary-layout
+  > .lexigo-play-swipe-global-progress--summary {
+  max-width: 420px;
 }
 
 /* Fin de set : colonne carte 420px (Figma) + jauge à droite — barre alignée sur la carte. */
@@ -3621,6 +3528,22 @@ body {
   grid-column: 2;
   grid-row: 1 / span 2;
   align-self: stretch;
+}
+
+/* Résumé révélé : colonne carte = 520px (barre + carte alignées). */
+.lexigo-play-swipe-shell--summary-revealed
+  .lexigo-play-swipe-summary-layout:not(.lexigo-play-swipe-intermediary-layout) {
+  grid-template-columns: minmax(0, 520px) max-content;
+}
+
+/* Résumé révélé : jauge = hauteur du corps de carte uniquement (pas la barre globale). */
+.lexigo-play-swipe-shell--summary-revealed
+  .lexigo-play-swipe-summary-layout:not(.lexigo-play-swipe-intermediary-layout)
+  > .lexigo-play-swipe-brain-state {
+  grid-row: 2;
+  align-self: stretch;
+  min-height: 0;
+  height: 100%;
 }
 
 /* Résultats intermédiaires entre sets — Figma 16808:913 */

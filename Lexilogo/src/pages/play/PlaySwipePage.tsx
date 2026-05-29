@@ -21,7 +21,6 @@ import { SwipeKnownReply } from "./swipe/SwipeKnownReply";
 import { SwipeListFinished } from "./swipe/SwipeListFinished";
 import { SwipePassRecap } from "./swipe/SwipePassRecap";
 import { SwipeResults } from "./swipe/SwipeResults";
-import { SwipeSessionSetsResults } from "./swipe/SwipeSessionSetsResults";
 import { SwipeSetIntermediaryResults } from "./swipe/SwipeSetIntermediaryResults";
 import { SwipeUnknownReveal } from "./swipe/SwipeUnknownReveal";
 import { SwipeUnknownAnswer } from "./swipe/SwipeUnknownAnswer";
@@ -211,8 +210,14 @@ export function PlaySwipePage() {
   const remainingInList = Math.max(0, playableCount - wordsCompleted);
   const upcomingSetSize = Math.min(setSize, remainingInList);
   const setRetentionPct = pctOrZero(currentSetFirstAttemptKnown, currentSetFirstAttemptSeen);
+  const listWideSummary = Boolean(summary?.listFinished);
+  const summaryListMissed =
+    summary?.firstAttemptMissed ??
+    Math.max(0, (summary?.firstAttemptSeen ?? 0) - (summary?.firstAttemptKnown ?? 0));
   const summaryRetentionPct = summary
-    ? pctOrZero(summary.firstAttemptKnown, summary.firstAttemptSeen)
+    ? listWideSummary
+      ? pctOrZero(summary.firstAttemptKnown, playableCount)
+      : pctOrZero(summary.firstAttemptKnown, summary.firstAttemptSeen)
     : 0;
   const isSummaryRevealed = phase === "summary" && Boolean(summary) && resultsRevealed;
   const shellModifier = isSummaryRevealed ? " lexigo-play-swipe-shell--summary-revealed" : "";
@@ -303,20 +308,36 @@ export function PlaySwipePage() {
             <Card className={`lexigo-card lexigo-play-card ${cardClass}`}>
               <div className="lexigo-play-swipe-summary">
                 <SwipeResults
-                  knownCount={summary!.wordsMastered}
-                  unknownCount={Math.max(0, summary!.wordsSeen - summary!.wordsMastered)}
+                  knownCount={
+                    listWideSummary ? summary!.firstAttemptKnown : summary!.wordsMastered
+                  }
+                  unknownCount={
+                    listWideSummary
+                      ? summaryListMissed
+                      : Math.max(0, summary!.wordsSeen - summary!.wordsMastered)
+                  }
+                  brainsKnownCount={listWideSummary ? playableCount : wordsCompleted}
+                  brainsUnknownCount={listWideSummary ? summaryListMissed : undefined}
                   streak={summary!.bestStreak}
                   xp={summary!.sessionXp}
-                  firstAttemptSeen={summary!.firstAttemptSeen}
+                  firstAttemptSeen={
+                    listWideSummary ? playableCount : summary!.firstAttemptSeen
+                  }
                   firstAttemptKnown={summary!.firstAttemptKnown}
                 />
-                <SwipeSessionSetsResults
-                  sets={summary!.setResults}
-                  onRetryAllMissed={retryAllSessionMissed}
-                />
+                {summary!.setResults.reduce((n, s) => n + s.missedCount, 0) > 0 ? (
+                  <Button
+                    type="primary"
+                    block
+                    className="lexigo-play-swipe-retry-missed-btn"
+                    onClick={retryAllSessionMissed}
+                  >
+                    Refaire tous les mots manqués
+                  </Button>
+                ) : null}
                 <Flex gap={12} wrap justify="center" className="lexigo-play-swipe-summary-actions">
                   <PlayPrimaryButton autoFocus icon={<ReloadOutlined />} onClick={handleReplayAll}>
-                    Recommencer
+                    Tout recommencer
                   </PlayPrimaryButton>
                   <Link to={homePath}>
                     <Button>Accueil</Button>

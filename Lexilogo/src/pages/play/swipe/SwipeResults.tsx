@@ -11,6 +11,10 @@ type SwipeResultsProps = {
   firstAttemptSeen: number;
   /** Mots connus dès leur première présentation. */
   firstAttemptKnown: number;
+  /** Cerveau « connu » : swipes droite sur toute la liste (sinon = knownCount). */
+  brainsKnownCount?: number;
+  /** Cerveau « raté » (sinon = unknownCount). */
+  brainsUnknownCount?: number;
 };
 
 export function SwipeResults({
@@ -20,6 +24,8 @@ export function SwipeResults({
   xp,
   firstAttemptSeen,
   firstAttemptKnown,
+  brainsKnownCount,
+  brainsUnknownCount,
 }: SwipeResultsProps) {
   const totalSwipes = knownCount + unknownCount;
   const retentionPct = pctOrZero(firstAttemptKnown, firstAttemptSeen);
@@ -88,7 +94,10 @@ export function SwipeResults({
         </div>
       </div>
 
-      <SwipeResultsBrains knownCount={knownCount} unknownCount={unknownCount} />
+      <SwipeResultsBrains
+        knownCount={brainsKnownCount ?? knownCount}
+        unknownCount={brainsUnknownCount ?? unknownCount}
+      />
     </div>
   );
 }

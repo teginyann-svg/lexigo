@@ -8,6 +8,7 @@ Format: `MAJOR.MINOR.PATCH` (SemVer).
 
 ### Added
 
+- **Swipe — résumé** : bouton **Refaire tous les mots manqués** ; progression persistée **`firstAttemptKnown` / `firstAttemptMissed`** par liste (cumul sur tous les sets).
 - **Swipe — fin de set** : écran intermédiaire (Figma) — `SwipeSetIntermediaryResults`, cerveaux **+ / −**, rétention **% (n/n)** ; grille **barre + carte + brain-state** (jauge = hauteur de la carte).
 - **Swipe — HUD** : **Set X/Y** et **mots vus** au-dessus de la barre de progression sur toutes les phases (`SwipeHudStatsRow`).
 - **Swipe** (mini-jeu) : route **`/swipe/:id`** — sets de **10 mots** ; retry des ratés ; récap pass ; enchaînement « 10 mots de plus » ; résumé avec jauge **brain-state** (7 paliers, libellé en bulle, **Perfect !!!** à 100 % seulement) ; barre de **progression globale** (alignée sur la carte) sur tous les écrans ; compteur **« X/Y dans ce set »** ; **Entrée** sur boutons primaires (`PlayPrimaryButton`) ; confirmation **Tout refaire** en liste terminée. Progression **`localStorage`** (`lexigo-swipe-progress`) : `wordsCompleted` par liste ; XP de **session** (non persistée). Menu play : **Flashcards | Défi | Swipe**. Styles **`.lexigo-play-swipe-*`**. Redirection **`/apword/:id`** → **`/swipe/:id`**.
@@ -36,6 +37,7 @@ Format: `MAJOR.MINOR.PATCH` (SemVer).
 ### Changed
 
 - **Fonds jeu** (ciel Swipe, nuit Défi) : `background-position: top center` sur toutes les routes play.
+- **Swipe — résumé révélé** : si le **vocabulaire est terminé**, rétention / précision / cerveaux et jauge **brain-state** portent sur **toute la liste** (pas seulement la session) ; retrait du bloc **Résultats par set** ; **Tout recommencer** (reset liste + nouvelle partie) ; barre de progression et jauge alignées sur la carte (**520px** ; hauteur jauge = carte).
 - **Swipe — continuePrompt** : barre globale alignée sur la carte (**420px**) ; padding corps carte **20px** vertical ; retrait du lien **Voir les résultats** (progression déjà sauvegardée).
 - **Routes** : **`/play/:id`** et **`/apword/:id`** redirigent vers **`/swipe/:id`** ; menu play **Défi | Swipe** (plus de Flashcards).
 - **Admin** : espace **`/admin`** (listes, édition) séparé de l’accueil utilisateur ; navigation avatar admin/utilisateur.

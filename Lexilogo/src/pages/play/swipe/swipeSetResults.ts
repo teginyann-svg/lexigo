@@ -42,3 +42,21 @@ export function mergeSetResultsAfterPass(
 export function allMissedIdsFromSets(sets: readonly SwipeSetResult[]): string[] {
   return [...new Set(sets.flatMap((s) => s.missedIds))];
 }
+
+export type SwipeSetResultsAggregate = {
+  knownCount: number;
+  missedCount: number;
+  wordCount: number;
+};
+
+/** Totaux 1ʳᵉ tentative agrégés sur plusieurs sets. */
+export function aggregateSwipeSetResults(sets: readonly SwipeSetResult[]): SwipeSetResultsAggregate {
+  return sets.reduce(
+    (acc, set) => ({
+      knownCount: acc.knownCount + set.knownCount,
+      missedCount: acc.missedCount + set.missedCount,
+      wordCount: acc.wordCount + set.wordIds.length,
+    }),
+    { knownCount: 0, missedCount: 0, wordCount: 0 },
+  );
+}
