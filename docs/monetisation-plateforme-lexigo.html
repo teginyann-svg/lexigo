@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Lexigo — Monétisation et MVP parents</title>
+  <style>
+    @page { margin: 2cm; }
+    body {
+      font-family: "Figtree", system-ui, -apple-system, sans-serif;
+      color: #323338;
+      line-height: 1.5;
+      font-size: 11pt;
+      max-width: 100%;
+    }
+    h1 { font-size: 22pt; color: #1668DC; margin-top: 0; border-bottom: 2px solid #E6E9EF; padding-bottom: 8px; }
+    h2 { font-size: 14pt; color: #323338; margin-top: 1.4em; page-break-after: avoid; }
+    h3 { font-size: 12pt; color: #676879; page-break-after: avoid; }
+    .meta { color: #676879; font-size: 10pt; margin-bottom: 2em; }
+    table { border-collapse: collapse; width: 100%; margin: 1em 0; font-size: 10pt; page-break-inside: avoid; }
+    th, td { border: 1px solid #E6E9EF; padding: 8px 10px; text-align: left; vertical-align: top; }
+    th { background: #F6F7FB; font-weight: 600; }
+    blockquote {
+      margin: 1em 0;
+      padding: 12px 16px;
+      background: #F6F7FB;
+      border-left: 4px solid #1668DC;
+      color: #323338;
+      font-style: italic;
+    }
+    pre {
+      background: #F6F7FB;
+      border: 1px solid #E6E9EF;
+      padding: 12px;
+      font-size: 9pt;
+      overflow-x: auto;
+      page-break-inside: avoid;
+    }
+    ul { margin: 0.5em 0; padding-left: 1.4em; }
+    li { margin: 0.25em 0; }
+    .page-break { page-break-before: always; }
+    footer { margin-top: 3em; font-size: 9pt; color: #676879; border-top: 1px solid #E6E9EF; padding-top: 1em; }
+  </style>
+</head>
+<body>
+
+<h1>Lexigo — Plateforme de soutien scolaire</h1>
+<p class="meta"><strong>Document de cadrage :</strong> monétisation, comptes et MVP parents<br>
+<strong>Version :</strong> 1.0 &nbsp;|&nbsp; <strong>Date :</strong> 29 mai 2026 &nbsp;|&nbsp; <strong>Statut :</strong> Décisions produit validées (phase 1)</p>
+
+<h2>1. Vision produit</h2>
+
+<h3>1.1 Plateforme multi-modules</h3>
+<p>Lexigo est le <strong>premier module</strong> d’une plateforme de soutien scolaire. Chaque module couvre une discipline ; Lexigo traite la <strong>création et la révision de vocabulaire</strong> dans le domaine des <strong>langues</strong>.</p>
+
+<table>
+  <tr><th>Couche</th><th>Rôle</th></tr>
+  <tr><td><strong>Plateforme</strong></td><td>Comptes, connexion, abonnements, écoles/classes, navigation entre modules</td></tr>
+  <tr><td><strong>Lexigo</strong> (module langues)</td><td>Listes, Défi, Swipe, progression vocabulaire</td></tr>
+  <tr><td><strong>Futurs modules</strong></td><td>Autres disciplines — même compte, mêmes classes (plus tard)</td></tr>
+</table>
+
+<p>L’identité utilisateur, la facturation et les classes vivent au <strong>niveau plateforme</strong>. Lexigo reste une application de jeu/révision branchée sur ce socle.</p>
+
+<h3>1.2 Cible</h3>
+<ul>
+  <li><strong>Élèves</strong> : classes 6 à 11 Harmos (environ 11–17 ans), Suisse</li>
+  <li><strong>Enseignants</strong> : création de listes, classes, suivi (phases ultérieures)</li>
+  <li><strong>Parents</strong> : révision à la maison, abonnement (phase 1)</li>
+</ul>
+
+<h3>1.3 État actuel de Lexigo (technique)</h3>
+<ul>
+  <li>Pas d’authentification ni de paiement intégrés</li>
+  <li>Données listes en JSON ; vue publique via snapshot</li>
+  <li>Modes de jeu : <strong>Défi</strong> et <strong>Swipe</strong></li>
+  <li>Métadonnées : année Harmos (6–11), niveau, matière, published</li>
+  <li>Progression en grande partie locale (navigateur)</li>
+</ul>
+
+<h2>2. Stratégie de marché (ordre validé)</h2>
+<table>
+  <tr><th>Phase</th><th>Cible</th><th>Modèle</th></tr>
+  <tr><td><strong>1</strong></td><td>Parents d’élèves</td><td>B2C — abonnement famille</td></tr>
+  <tr><td><strong>2</strong></td><td>Enseignants solo</td><td>B2B léger — abonnement pro + classes</td></tr>
+  <tr><td><strong>3</strong></td><td>Établissements scolaires</td><td>B2B — licence annuelle, facturation institutionnelle</td></tr>
+</table>
+<p><strong>Logique :</strong> les parents paient rapidement (MVP) ; les enseignants apportent volume et crédibilité ; les écoles verrouillent le revenu récurrent.</p>
+
+<h2>3. Décisions produit — Phase 1 (parents)</h2>
+<table>
+  <tr><th>#</th><th>Sujet</th><th>Décision</th></tr>
+  <tr><td>1</td><td><strong>Contenu</strong></td><td><strong>Fourni par l’éditeur</strong> — catalogue publié (Harmos), pas de création parent au lancement</td></tr>
+  <tr><td>2</td><td><strong>Accès enfant</strong></td><td><strong>Profil enfant avec PIN</strong> (4–6 chiffres), sans email obligatoire</td></tr>
+  <tr><td>3</td><td><strong>Monétisation</strong></td><td><strong>Option C</strong> — 14 jours tout débloqué, puis paywall strict</td></tr>
+</table>
+
+<h3>3.1 Positionnement</h3>
+<blockquote>« Aide ton enfant à réviser le vocabulaire des langues à la maison »</blockquote>
+<p>Pas encore « plateforme scolaire institutionnelle » — focus B2C parents.</p>
+
+<h2>4. Parcours utilisateur</h2>
+
+<h3>4.1 Parent (payeur)</h3>
+<ol>
+  <li>Inscription (email + mot de passe, ou Google)</li>
+  <li>Souscription essai / abonnement (Stripe)</li>
+  <li>Ajouter un enfant : prénom, année Harmos, langue(s)</li>
+  <li>Définir un PIN pour l’enfant</li>
+  <li>Sélectionner les listes du catalogue officiel</li>
+  <li>Tableau de bord (progression, stats)</li>
+</ol>
+
+<h3>4.2 Enfant (sans email)</h3>
+<ol>
+  <li>« Je suis un élève » → choix du prénom</li>
+  <li>Saisie du PIN</li>
+  <li>Catalogue → Défi / Swipe</li>
+  <li>Progression sur le profil enfant (serveur)</li>
+</ol>
+
+<h3>4.3 Parent — suivi</h3>
+<p>Temps de révision, listes, mots manqués ; réinitialisation PIN ; gestion abonnement Stripe.</p>
+
+<div class="page-break"></div>
+
+<h2>5. Modèle de monétisation — Option C</h2>
+
+<h3>5.1 Règles</h3>
+<table>
+  <tr><th>Période</th><th>Accès</th></tr>
+  <tr><td><strong>Jours 1 à 14</strong></td><td>Catalogue complet, jusqu’à 3 enfants, Défi + Swipe, stats — comme Famille</td></tr>
+  <tr><td><strong>Jour 15+ sans paiement</strong></td><td><strong>Blocage total</strong> ; écran « Essai terminé »</td></tr>
+  <tr><td><strong>Après paiement</strong></td><td>Reprise immédiate ; données conservées</td></tr>
+</table>
+<ul>
+  <li><strong>Début essai :</strong> création du premier enfant</li>
+  <li><strong>Pendant essai :</strong> bandeau « X jours restants » ; rappels J-3 / J-1</li>
+  <li><strong>Pas de freemium permanent</strong></li>
+</ul>
+
+<h3>5.2 Tarifs indicatifs (Suisse)</h3>
+<table>
+  <tr><th>Offre</th><th>Prix</th><th>Contenu</th></tr>
+  <tr><td>Essai</td><td>14 jours gratuits</td><td>Comme Famille</td></tr>
+  <tr><td>Famille</td><td>12 CHF / mois</td><td>3 enfants max, catalogue, stats</td></tr>
+  <tr><td>Famille annuel</td><td>120 CHF / an</td><td>~2 mois offerts</td></tr>
+</table>
+<p>Facturation <strong>uniquement parent</strong>. Carte à l’inscription recommandée.</p>
+
+<h2>6. Contenu et catalogue</h2>
+<ul>
+  <li>L’éditeur crée et publie les listes (admin → base de données)</li>
+  <li>Parents : listes <code>published</code> uniquement</li>
+  <li>Filtres : année Harmos, langue/matière</li>
+  <li>Hors scope MVP : listes parent, classes, autres modules</li>
+</ul>
+
+<h2>7. Sécurité du PIN enfant</h2>
+<table>
+  <tr><th>Règle</th><th>Détail</th></tr>
+  <tr><td>Stockage</td><td>Hash bcrypt/argon2 + salt</td></tr>
+  <tr><td>Format</td><td>4 à 6 chiffres</td></tr>
+  <tr><td>Brute force</td><td>5 échecs → cooldown 15 min</td></tr>
+  <tr><td>Récupération</td><td>Parent uniquement</td></tr>
+</table>
+
+<h2>8. Modèle de données (socle multi-phases)</h2>
+<pre>users          → parent, stripe, subscription_status
+children       → parent_id, display_name, harmos_year, pin_hash
+student_profiles → pivot apprenant (parent / enseignant / école)
+lexigo_lists   → catalogue plateforme
+lexigo_progress → par student_profile + list_id
+child_list_assignments</pre>
+<p><strong>Règle d’or :</strong> un seul <code>student_profile</code> par apprenant.</p>
+<p><strong>Accès jeu :</strong> <code>canPlay</code> si statut trialing/active ou essai non expiré ; sinon paywall.</p>
+
+<h2>9. Architecture technique</h2>
+<pre>React (plateforme + Lexigo) → JWT
+Fastify API → PostgreSQL
+Supabase/Clerk + Stripe Billing</pre>
+<ol>
+  <li>Migrer listes JSON → PostgreSQL</li>
+  <li>Progression serveur</li>
+  <li>Auth parent + enfants + PIN</li>
+  <li>Stripe + paywall</li>
+  <li>Brancher Défi/Swipe sur student_profile_id</li>
+</ol>
+
+<div class="page-break"></div>
+
+<h2>10. Écrans MVP</h2>
+<table>
+  <tr><th>#</th><th>Écran</th><th>Rôle</th></tr>
+  <tr><td>1</td><td>Landing + inscription</td><td>Parent</td></tr>
+  <tr><td>2</td><td>Checkout Stripe</td><td>Parent</td></tr>
+  <tr><td>3</td><td>Enfant + PIN</td><td>Parent</td></tr>
+  <tr><td>4</td><td>Choisir listes</td><td>Parent</td></tr>
+  <tr><td>5</td><td>Tableau de bord</td><td>Parent</td></tr>
+  <tr><td>6</td><td>Je suis un élève → PIN</td><td>Enfant</td></tr>
+  <tr><td>7</td><td>Catalogue jeu</td><td>Enfant</td></tr>
+  <tr><td>8</td><td>Paywall fin d’essai</td><td>Parent + enfant</td></tr>
+  <tr><td>9</td><td>Gestion abonnement</td><td>Parent</td></tr>
+</table>
+
+<h2>11. Conformité Suisse (nLPD)</h2>
+<ul>
+  <li>Consentement et inscription par le <strong>parent</strong></li>
+  <li>Enfant : prénom + PIN ; pas d’email obligatoire</li>
+  <li>Hébergement <strong>Suisse ou UE</strong></li>
+  <li>Politique de confidentialité claire</li>
+  <li>Phase 3 : DPA pour les écoles</li>
+</ul>
+
+<h2>12. Phase 2 — Enseignants solo (aperçu)</h2>
+<p>Classes, codes, admin listes, dashboard. Gratuit limité ; Pro 12–25 CHF/mois. Pont élève classe ↔ profil enfant parent.</p>
+
+<h2>13. Phase 3 — Écoles (aperçu)</h2>
+<p>Devis, bon de commande, organisation multi-enseignants. Licence annuelle par élève ou enseignant. Pilotes trimestriels.</p>
+
+<h2>14. Roadmap indicative</h2>
+<table>
+  <tr><th>Période</th><th>Livrable</th></tr>
+  <tr><td>M1</td><td>Auth parent, enfants + PIN, catalogue en base</td></tr>
+  <tr><td>M2</td><td>Progression serveur, parcours enfant, Défi/Swipe</td></tr>
+  <tr><td>M3</td><td>Stripe essai 14 j + paywall Famille</td></tr>
+  <tr><td>M4</td><td>Stats parent, bêta 10–20 familles</td></tr>
+  <tr><td>M3–M6</td><td>Phase 2 enseignants</td></tr>
+  <tr><td>M6–M12</td><td>Phase 3 écoles</td></tr>
+</table>
+
+<h2>15. Risques et atténuations</h2>
+<table>
+  <tr><th>Risque</th><th>Atténuation</th></tr>
+  <tr><td>Abandon jour 14</td><td>Rappels, compte à rebours</td></tr>
+  <tr><td>Refus carte</td><td>Réassurance, annulation simple</td></tr>
+  <tr><td>Enfant bloqué</td><td>Message « Demande à ton parent »</td></tr>
+  <tr><td>Double progression (phase 2)</td><td>student_profile unique dès phase 1</td></tr>
+</table>
+
+<h2>16. Synthèse des décisions</h2>
+<table>
+  <tr><th>Domaine</th><th>Choix retenu</th></tr>
+  <tr><td>Vision</td><td>Plateforme multi-modules ; Lexigo = langues</td></tr>
+  <tr><td>Marché</td><td>Parents → enseignants → écoles</td></tr>
+  <tr><td>Contenu MVP</td><td>Catalogue éditeur</td></tr>
+  <tr><td>Enfant</td><td>Profil + PIN</td></tr>
+  <tr><td>Monétisation</td><td>14 j débloqués → paywall strict</td></tr>
+  <tr><td>Payeur</td><td>Parent (Stripe)</td></tr>
+  <tr><td>Stack</td><td>Supabase/Clerk + Postgres + Stripe + Fastify + React</td></tr>
+</table>
+
+<footer>Document Lexigo — usage interne / partage partenaires — 29 mai 2026</footer>
+
+</body>
+</html>

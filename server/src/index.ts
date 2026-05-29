@@ -8,6 +8,8 @@ import { listsRoutes } from "./routes/lists";
 import { playListsRoutes } from "./routes/playLists";
 import { pdfExtractRoutes } from "./routes/pdfExtract";
 import { exportDesktopRoutes } from "./routes/exportDesktop";
+import { meRoutes } from "./routes/me";
+import { listStoreMode } from "./store/listStore";
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 dotenv.config({ path: path.join(__dirname, "../../.env"), override: true });
@@ -27,8 +29,12 @@ await app.register(listsRoutes);
 await app.register(playListsRoutes);
 await app.register(pdfExtractRoutes);
 await app.register(exportDesktopRoutes);
+await app.register(meRoutes);
 
 const host = process.env.HOST ?? "127.0.0.1";
 const port = Number(process.env.PORT ?? "3001");
+
+const storeMode = listStoreMode();
+app.log.info({ storeMode }, "List store backend");
 
 await app.listen({ host, port });

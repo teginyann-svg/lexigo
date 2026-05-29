@@ -1,5 +1,6 @@
 import type { FastifyInstance } from "fastify";
 import { z } from "zod";
+import type { VocabList } from "../domain/vocab";
 import { listStore } from "../store/listStore";
 
 export async function listsRoutes(app: FastifyInstance) {
@@ -8,8 +9,8 @@ export async function listsRoutes(app: FastifyInstance) {
   });
 
   app.get("/api/lists/:id", async (req, reply) => {
-    const id = (req.params as any).id as string;
-    const list = listStore.get(id);
+    const id = (req.params as { id: string }).id;
+    const list = await listStore.get(id);
     if (!list) return reply.code(404).send({ error: "NOT_FOUND" });
     return list;
   });
@@ -52,18 +53,17 @@ export async function listsRoutes(app: FastifyInstance) {
     .strict();
 
   app.patch("/api/lists/:id", async (req, reply) => {
-    const id = (req.params as any).id as string;
+    const id = (req.params as { id: string }).id;
     const patch = patchSchema.parse(req.body ?? {});
-    const updated = listStore.patch(id, patch as any);
+    const updated = await listStore.patch(id, patch as Partial<VocabList>);
     if (!updated) return reply.code(404).send({ error: "NOT_FOUND" });
     return updated;
   });
 
   app.delete("/api/lists/:id", async (req, reply) => {
-    const id = (req.params as any).id as string;
-    const ok = listStore.delete(id);
+    const id = (req.params as { id: string }).id;
+    const ok = await listStore.delete(id);
     if (!ok) return reply.code(404).send({ error: "NOT_FOUND" });
     return reply.code(204).send();
   });
 }
-

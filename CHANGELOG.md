@@ -8,6 +8,11 @@ Format: `MAJOR.MINOR.PATCH` (SemVer).
 
 ### Added
 
+- **Plateforme parents (MVP, étapes 0–4)** : schéma PostgreSQL Supabase (`profiles`, `children`, `student_profiles`, `lexigo_lists`, `child_list_assignments`, `lexigo_progress`) — migration `supabase/migrations/001_lexigo_platform_schema.sql` ; scripts **`npm run verify:supabase`**, **`npm run migrate:lists-to-db`**.
+- **Store listes (Supabase)** : backend Supabase par défaut si `SUPABASE_SERVICE_ROLE_KEY` (`supabaseListStore.ts`), fallback JSON (`LEXIGO_USE_JSON_STORE=1`) ; log `storeMode: supabase|json` au démarrage API.
+- **Auth parent** : client Supabase (`src/lib/supabaseClient.ts`) ; pages **`/login`**, **`/signup`**, espace protégé **`/app`** ; middleware JWT serveur (`requireAuth`) ; API **`GET /api/me`**.
+- **Profils enfants** : pages **`/app/children`**, **`/app/children/new`** ; API **`POST` / `GET` / `PATCH /api/me/children`** ; PIN hashé côté serveur (scrypt + sel, jamais en clair en DB) ; max **3 enfants actifs** ; démarrage essai 14 j (`trial_started_at`, statut **`trialing`**) au premier enfant créé.
+- **Docs MVP parents** : `docs/guide-implementation-mvp-parents.md`, `docs/etape-0-comptes-et-outils.md`, `docs/monetisation-plateforme-lexigo.md` (+ export HTML/PDF).
 - **Swipe — résumé** : bouton **Refaire tous les mots manqués** ; progression persistée **`firstAttemptKnown` / `firstAttemptMissed`** par liste (cumul sur tous les sets).
 - **Swipe — fin de set** : écran intermédiaire (Figma) — `SwipeSetIntermediaryResults`, cerveaux **+ / −**, rétention **% (n/n)** ; grille **barre + carte + brain-state** (jauge = hauteur de la carte).
 - **Swipe — HUD** : **Set X/Y** et **mots vus** au-dessus de la barre de progression sur toutes les phases (`SwipeHudStatsRow`).
@@ -36,6 +41,8 @@ Format: `MAJOR.MINOR.PATCH` (SemVer).
 
 ### Changed
 
+- **Backend listes** : routes `lists` / `playLists` async via facade `listStore.ts` (JSON ou Supabase).
+- **`.env.example`** : variables Supabase (`VITE_SUPABASE_*`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`).
 - **Fonds jeu** (ciel Swipe, nuit Défi) : `background-position: top center` sur toutes les routes play.
 - **Swipe — résumé révélé** : si le **vocabulaire est terminé**, rétention / précision / cerveaux et jauge **brain-state** portent sur **toute la liste** (pas seulement la session) ; retrait du bloc **Résultats par set** ; **Tout recommencer** (reset liste + nouvelle partie) ; barre de progression et jauge alignées sur la carte (**520px** ; hauteur jauge = carte).
 - **Swipe — continuePrompt** : barre globale alignée sur la carte (**420px**) ; padding corps carte **20px** vertical ; retrait du lien **Voir les résultats** (progression déjà sauvegardée).
