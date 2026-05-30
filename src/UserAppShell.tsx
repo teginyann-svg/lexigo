@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { Link, Outlet, useNavigate, useSearchParams } from "react-router-dom";
 import { Button, Dropdown, Layout } from "antd";
 import type { MenuProps } from "antd";
-import { DownOutlined, HomeOutlined } from "@ant-design/icons";
+import { DownOutlined, HomeOutlined, PlayCircleOutlined } from "@ant-design/icons";
 import { UserCourseSelectionProvider } from "./userCourseSelectionContext";
 import { AdminNavAvatar } from "./components/AdminNavAvatar";
 import {
@@ -11,8 +11,11 @@ import {
   courseSelectionToSearchParams,
   formatCourseSelectionLabel,
   parseCoursMenuKey,
-  VOCABULAIRE_VIEW,
+  viewForMenuKey,
 } from "./userCourseNav";
+import { SkoliaLogoLink } from "./components/SkoliaLogoLink";
+import { SKOLIA_SITE_DOMAIN } from "./brand";
+import { CHILD_SELECT_PATH } from "./routes/appPaths";
 
 const coursMenuItems = buildCoursMenuItems();
 
@@ -33,11 +36,8 @@ export function UserAppShell() {
     const picked = parseCoursMenuKey(key);
     if (!picked) return;
     setMenuOpen(false);
-    const isVocabulaire = key.startsWith("vocabulaire-");
-    const next = courseSelectionToSearchParams(
-      picked,
-      isVocabulaire ? { view: VOCABULAIRE_VIEW } : undefined,
-    );
+    const view = viewForMenuKey(key);
+    const next = courseSelectionToSearchParams(picked, view ? { view } : undefined);
     navigate({ pathname: "/", search: `?${next.toString()}` });
   };
 
@@ -50,9 +50,7 @@ export function UserAppShell() {
       <Layout.Header className="lexigo-user-shell-header">
         <div className="lexigo-user-shell-header-inner">
           <div className="lexigo-user-shell-header-start">
-            <div className="lexigo-user-shell-logo" aria-hidden>
-              <span className="lexigo-user-shell-logo-placeholder" />
-            </div>
+            <SkoliaLogoLink onClick={clearSelection} />
             <Link to="/" className="lexigo-user-shell-home" aria-label="Accueil" onClick={clearSelection}>
               <HomeOutlined />
             </Link>
@@ -80,7 +78,14 @@ export function UserAppShell() {
               </Button>
             </Dropdown>
           </div>
-          <AdminNavAvatar variant="user" />
+          <div className="lexigo-user-shell-header-end" style={{ display: "flex", alignItems: "center", gap: 8 }}>
+            <Link to={CHILD_SELECT_PATH}>
+              <Button type="primary" icon={<PlayCircleOutlined />} size="middle">
+                Je suis un élève
+              </Button>
+            </Link>
+            <AdminNavAvatar variant="user" />
+          </div>
         </div>
       </Layout.Header>
 
@@ -91,7 +96,7 @@ export function UserAppShell() {
       </Layout.Content>
 
       <Layout.Footer className="lexigo-user-shell-footer">
-        <span className="lexigo-user-shell-footer-text">kod200.com · {year}</span>
+        <span className="lexigo-user-shell-footer-text">{SKOLIA_SITE_DOMAIN} · {year}</span>
       </Layout.Footer>
     </Layout>
   );

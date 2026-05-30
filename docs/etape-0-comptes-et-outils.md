@@ -4,7 +4,8 @@
 
 **Durée :** 2 à 4 heures la première fois (vérifications Stripe CH incluses).
 
-**Ensuite :** étape 1 du guide → créer les tables SQL dans Supabase.
+**Ensuite :** étape 1 du guide → créer les tables SQL dans Supabase.  
+**Mise en ligne skolia.ch :** [`guide-pas-a-pas-skolia-ch.md`](guide-pas-a-pas-skolia-ch.md).
 
 ---
 
@@ -127,7 +128,14 @@ http://127.0.0.1:5173
 http://127.0.0.1:5173/**
 ```
 
-4. Quand tu auras un domaine de prod (ex. `https://app.lexigo.ch`), tu ajouteras la même chose avec `https://`.
+4. **Production** ([skolia.ch](https://skolia.ch)) — ajoute aussi :
+
+```
+https://skolia.ch
+https://skolia.ch/**
+```
+
+5. **Site URL** en production : `https://skolia.ch` (tu peux laisser localhost pour le dev et basculer au déploiement, ou utiliser deux environnements Supabase).
 
 Sans ces URLs, la connexion après inscription peut échouer avec une erreur de redirect.
 
@@ -250,7 +258,7 @@ En étape 0 tu peux **noter** l’URL future ; le webhook réel viendra à l’*
 ### URL cible (production)
 
 ```
-https://TON-API.example.com/api/webhooks/stripe
+https://skolia.ch/api/webhooks/stripe
 ```
 
 ### En local (étape 8)
@@ -318,8 +326,11 @@ STRIPE_PRICE_YEARLY="price_..."
 VITE_STRIPE_PUBLISHABLE_KEY="pk_test_..."
 
 # --- URLs app (étape 0) ---
+# Dev :
 APP_URL="http://localhost:5173"
 API_URL="http://127.0.0.1:3001"
+# Prod (skolia.ch) :
+# APP_URL="https://skolia.ch"
 ```
 
 **Note :** `SUPABASE_URL` et `VITE_SUPABASE_URL` sont identiques ; `ANON_KEY` idem. Le duplicata évite de mélanger variables serveur et Vite.
@@ -341,8 +352,8 @@ Coche quand c’est fait :
 - [ ] Projet **Active**, région **EU**
 - [ ] `SUPABASE_URL` + `anon` + `service_role` copiés dans `.env`
 - [ ] Provider **Email** activé
-- [ ] **Site URL** = `http://localhost:5173`
-- [ ] **Redirect URLs** localhost ajoutées
+- [ ] **Site URL** dev = `http://localhost:5173` (prod = `https://skolia.ch`)
+- [ ] **Redirect URLs** localhost + `https://skolia.ch` + `https://skolia.ch/**`
 
 ### Stripe (mode Test)
 

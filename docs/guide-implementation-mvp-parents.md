@@ -2,7 +2,8 @@
 
 Ce guide t’accompagne pour **implémenter** la plateforme décrite dans `monetisation-plateforme-lexigo.pdf` :
 
-- **Contenu** : tu fournis le catalogue (listes publiées)
+- **Contenu** : tu fournis le catalogue (listes publiées) ; l’**enfant** choisit quoi réviser
+- **Parent** : paie, configure l’enfant (PIN), **observe** la progression — pas d’assignation de listes
 - **Enfant** : profil + PIN
 - **Monétisation** : 14 jours tout débloqué → paywall strict (option C)
 - **Marché** : parents d’abord, puis enseignants, puis écoles
@@ -23,7 +24,7 @@ Ce guide t’accompagne pour **implémenter** la plateforme décrite dans `monet
 | **2** | Migrer les listes vers la DB | 2–4 j |
 | **3** | Auth parent (inscription / connexion) | 3–5 j |
 | **4** | Profils enfants + PIN | 3–4 j |
-| **5** | Catalogue parent + assignation listes | 2–3 j |
+| **5** | Catalogue auto-filtré (profil enfant) + API listes jouables | 1–2 j |
 | **6** | Parcours enfant (PIN → jeu) | 2–3 j |
 | **7** | Progression serveur (Défi / Swipe) | 5–7 j |
 | **8** | Stripe (essai 14 j + abonnement) | 4–6 j |
@@ -85,13 +86,13 @@ Résumé :
 | `children` | Profils enfants + PIN hash ; trigger → `student_profiles` |
 | `student_profiles` | Pivot apprenant (parent / enseignant / école plus tard) |
 | `lexigo_lists` | Listes vocabulaire (champs alignés sur `vocab.ts`) |
-| `child_list_assignments` | Listes assignées par le parent |
+| `child_list_assignments` | Réservé **phase enseignant** (assignation par le prof) — **non utilisé** au MVP parents |
 | `lexigo_progress` | Progression Défi / Swipe par enfant |
 
 ### 1.3 RLS (inclus dans le SQL)
 
-- Parent authentifié : ses `children`, assignations, progression
-- Catalogue : lecture des listes `published` + `is_platform_catalog`
+- Parent authentifié : ses `children`, progression (`lexigo_progress`)
+- Catalogue enfant : listes `published` + `is_platform_catalog`, filtrées par **année Harmos + langues** du profil enfant (pas de table d’assignation au MVP)
 - Écriture listes : **service_role** uniquement (API admin Fastify, étape 2)
 - Vérification PIN enfant : API serveur (étape 4), pas RLS direct
 
@@ -216,34 +217,57 @@ Page `/app/children` : cartes Ant Design, bouton « Ajouter », max **3 enfants*
 
 ---
 
-## Étape 5 — Catalogue + assignation listes (2–3 jours)
+## Étape 5 — Catalogue auto-filtré (1–2 jours)
 
-### 5.1 Catalogue (contenu que tu fournis)
+> **Décision produit (MVP parents)** : le parent **ne choisit pas** les listes. Il paie et observe.  
+> L’**enfant**, après son PIN, voit un catalogue **automatiquement filtré** selon son profil (`harmos_year`, `languages[]`).
 
-Page `/app/catalog` :
+### 5.1 Règle d’accès aux listes (enfant)
 
-- Filtres : année Harmos, matière (comme `subject` / langue).
-- Affiche uniquement `lexigo_lists` où `published = true` et `is_platform_catalog = true`.
-- Bouton « Assigner à [prénom enfant] ».
+Une liste est **jouable** si **toutes** ces conditions sont vraies :
 
-### 5.2 Assignation
+| Condition | Champ DB |
+|-----------|----------|
+| Publiée par l’éditeur | `lexigo_lists.published = true` |
+| Catalogue plateforme | `lexigo_lists.is_platform_catalog = true` |
+| Même année Harmos | `lexigo_lists.annee = String(child.harmos_year)` (ex. `"8"`) |
+| Matière dans les langues de l’enfant | `lexigo_lists.subject IN child.languages` (ex. `Allemand`) |
+
+Pas de `POST` parent « assigner une liste » au MVP.
+
+### 5.2 API listes jouables
 
 ```
-POST /api/me/children/:childId/lists   { listId }
-GET  /api/me/children/:childId/lists
-DELETE ...
+GET /api/child/:childId/play-lists     (session parent ou JWT enfant — étape 6)
 ```
 
-Table `child_list_assignments`.
+- Vérifie que l’enfant appartient au parent (ou JWT enfant valide).
+- Retourne un **résumé** par liste : `id`, `title`, `description`, `subject`, `annee`, `entryCount` — **sans** le corps `entries` (chargé au lancement Défi/Swipe via `/api/play/lists/:id` existant).
+- Optionnel côté parent (lecture seule, dashboard étape 10) :
 
-### 5.3 Admin (toi)
+```
+GET /api/me/children/:childId/available-lists
+```
 
-Garde `/admin` pour créer/publier les listes. À terme, seules les listes `published` apparaissent dans le catalogue parent.
+Même filtre ; sert à afficher « X listes disponibles pour Léa » sans action du parent.
+
+### 5.3 Admin (toi — éditeur)
+
+Garde **`/admin`** pour créer, remplir **Année** / **Matière** (`subject`), cocher **Publié**.
+
+Sans listes `published` + métadonnées correctes, le catalogue enfant sera vide.
+
+### 5.4 Table `child_list_assignments`
+
+**Hors scope MVP parents.** Conservée dans le schéma pour la **phase enseignant** (le prof assigne des devoirs à sa classe). Ne pas implémenter d’UI ni de routes CRUD parent dessus.
 
 ### ✅ C’est bon si…
 
-- Un parent assigne 2 listes à un enfant.
-- L’enfant (étape 6) ne verra que ces listes (ou toutes du niveau — tranche une règle et tiens-toi y).
+- Un enfant 8e Harmos, langue Allemand, voit **uniquement** les listes publiées `annee = "8"` et `subject = "Allemand"`.
+- Le parent **n’a pas** de bouton « Assigner » ; son dashboard (étape 10) montre les listes **effectivement jouées** (via `lexigo_progress`), pas une sélection manuelle.
+- `GET /api/child/:childId/play-lists` sans droits → **401/403**.
+
+**Implémenté (v1)** — `GET /api/child/:childId/play-lists`, `GET /api/me/children/:childId/available-lists` ; filtre auto `published` + `annee` + `subject` ; aperçu lecture seule sur `/app` et `/app/children` (`ChildAvailableListsSection`).
 
 ---
 
@@ -255,15 +279,21 @@ Garde `/admin` pour créer/publier les listes. À terme, seules les listes `publ
 |-------|-------------|
 | `/child` | Choix du prénom (enfants du parent sur cet appareil — ou session parent préalable) |
 | `/child/:childId/pin` | Saisie PIN |
-| `/child/:childId/play` | Catalogue jeu (réutilise `GameHomePage` filtré) |
+| `/child/:childId/play` | Catalogue jeu filtré (**année + langues** du profil enfant) |
 
-**Flux recommandé** : le parent est connecté → bouton « Réviser » → choix enfant → PIN → jeu.  
-Alternative : session « foyer » mémorisée 24 h après login parent.
+**Flux (Option A — foyer mémorisé)** :
+
+1. Parent se connecte **une fois** sur l’appareil → sync foyer local (`localStorage`, **sans expiration**).
+2. Enfant : **« Je suis un élève »** (`/child`) → prénom → PIN → **sans** session parent.
+3. `POST /api/child/:id/verify-pin` : **PIN seul** + lockout DB (5 essais / 15 min).
+4. Session enfant 24 h (`sessionStorage`) pour le catalogue et le jeu.
+
+Le bouton **Réviser** (espace parent) mène aussi à `/child` — pratique si le parent est encore connecté.
 
 ### 6.2 Vérification PIN
 
 ```
-POST /api/child/:childId/verify-pin   { pin }
+POST /api/child/:childId/verify-pin   { pin }    ← pas de JWT parent
 ```
 
 - Compare hash, compte les échecs (table ou Redis ; au MVP un compteur en DB suffit).
@@ -272,13 +302,27 @@ POST /api/child/:childId/verify-pin   { pin }
 ### 6.3 Réutiliser le jeu existant
 
 - `PlayDefiPage`, `PlaySwipePage` : inchangés visuellement.
+- Catalogue enfant : appelle `GET /api/child/:childId/play-lists` (pas `GET /api/lists` admin).
 - Passe `studentProfileId` dans le contexte React (`ChildSessionContext`).
 - Ne pas exposer l’admin.
 
 ### ✅ C’est bon si…
 
-- Enfant entre le bon PIN → catalogue → lance Défi sur une liste assignée.
+- Enfant entre le bon PIN → catalogue **auto-filtré** → lance Défi sur une liste de son niveau / langue.
 - Mauvais PIN 5 fois → message cooldown.
+
+**Implémenté (v1)** — Option A : foyer `localStorage` persistant (pas de reconnexion parent périodique) ; `/child` public si foyer configuré ; `verify-pin` sans parent ; session enfant 24 h. Seul le **paywall** (essai / abonnement, étape 8) interrompt l’accès jeu.
+
+### Règle — rétention des données locales (validée produit)
+
+| Principe | Détail |
+|----------|--------|
+| **Pas d’expiration automatique** | Foyer + progression locale restent sur l’appareil en usage normal |
+| **Enfant** | PIN ~24 h (`sessionStorage`) — sans action parent |
+| **Purge volontaire** | Fermeture de compte parent → `clearAllLocalPlayData()` (`src/auth/localPlayData.ts`) + blocage serveur |
+| **Progression enfant** | Clé `(student_profile_id, list_id)` en base — étape 7 ; plus de mélange entre frères/sœurs |
+
+Le navigateur peut toujours effacer les données (réglages utilisateur) ; ce n’est pas géré par Lexigo.
 
 ---
 
@@ -325,6 +369,8 @@ Logique serveur (option C) :
 - Tu révises sur un navigateur, te reconnectes sur un autre : la progression est la même.
 - Après 14 jours simulés (modifier `trial_started_at` en DB), le jeu est bloqué.
 
+**Implémenté (v1)** — `GET/PUT /api/play/progress?listId=` (JWT enfant, `lexigo_progress.swipe`) ; migration one-shot depuis `localStorage` ; debounce 500 ms ; `GET /api/play/access` + `GET /api/me/access` (essai 14 j / `active`). Défi : champ `defi` prêt, pas encore branché (pas de persistance locale Défi).
+
 ---
 
 ## Étape 8 — Stripe essai 14 j + abonnement (4–6 jours)
@@ -358,6 +404,8 @@ Lien « Gérer mon abonnement » → Stripe Customer Portal (`billingPortal.sess
 - Carte test Stripe `4242…` → essai actif dans Supabase.
 - En mode test, tu peux terminer l’essai depuis le dashboard Stripe → statut `expired_trial` → paywall.
 
+**Implémenté (v1)** — `POST /api/me/billing/checkout` (mensuel/annuel, essai 14 j si jamais commencé) ; `POST /api/me/billing/portal` ; `POST /api/webhooks/stripe` (checkout, subscription updated/deleted, payment failed) ; section **Abonnement** sur `/app` ; bannière jours restants (shell parent). Webhook local : `stripe listen --forward-to localhost:3001/api/webhooks/stripe`.
+
 ---
 
 ## Étape 9 — Paywall strict (2–3 jours)
@@ -381,19 +429,26 @@ Lien « Gérer mon abonnement » → Stripe Customer Portal (`billingPortal.sess
 
 - Impossible de tricher en modifiant l’URL : l’API refuse sans abonnement actif.
 
+**Implémenté (v1)** — `/app/subscribe` ; `TrialBanner` (shell parent) ; `PlayPaywallScreen` (enfant + parent) ; garde `RequirePlayAccess` sur `/defi` et `/swipe` ; catalogue enfant bloqué ; middleware `enforcePlayAccess` sur `/api/play/lists/:id`, listes enfant, progression Fusée ; pas de repli snapshot si 403.
+
 ---
 
 ## Étape 10 — Dashboard parent + rappels (3–4 jours)
 
 ### 10.1 Dashboard `/app`
 
-- Par enfant : listes assignées, dernière activité, % mots maîtrisés (données Swipe/Défi déjà en base).
+- Par enfant : **listes jouées** (depuis `lexigo_progress`), dernière activité, % mots maîtrisés (données Swipe/Défi).
+- Aperçu optionnel : « N listes disponibles » (filtre profil enfant, **lecture seule**).
 - Réutilise la logique métier existante (`firstAttemptKnown`, etc.) côté serveur si possible.
+
+**Implémenté (v1)** — `GET /api/me/dashboard` ; cartes par enfant sur `/app` (`ChildDashboardCard`) : listes jouées, dernière activité, badge « A révisé cette semaine », maîtrise Swipe (% rétention 1ʳᵉ tentative), listes disponibles ; service `parentDashboardService` + `swipeListMasteryPct` côté serveur.
 
 ### 10.2 Emails (optionnel MVP)
 
 - Supabase Auth emails OU Resend/SendGrid.
 - J-3 et J-1 avant fin d’essai (cron Supabase Edge ou job manuel au début).
+
+**Partiel (v1)** — rappels **in-app** via `TrialBanner` (J-3/J-1 : alerte warning + lien abonnement) ; emails automatiques non branchés.
 
 ### ✅ C’est bon si…
 
@@ -411,12 +466,16 @@ Lien « Gérer mon abonnement » → Stripe Customer Portal (`billingPortal.sess
 
 ### 11.2 Déploiement
 
+**Site production :** [https://skolia.ch](https://skolia.ch) — guides : [`guide-pas-a-pas-skolia-ch.md`](guide-pas-a-pas-skolia-ch.md) (pas à pas) · [`deploiement-infomaniak.md`](deploiement-infomaniak.md) (référence).
+
 | Composant | Où |
 |-----------|-----|
-| Frontend React | Netlify / Infomaniak / VPS + nginx |
-| API Fastify | Même serveur ou Railway/Fly.io |
+| Frontend React | Infomaniak (nginx → `dist/`) |
+| API Fastify | Même serveur (proxy `/api`) |
 | DB + Auth | Supabase EU |
-| Webhooks Stripe | URL publique HTTPS vers `/api/webhooks/stripe` |
+| Webhooks Stripe | `https://skolia.ch/api/webhooks/stripe` |
+
+Variables prod : `APP_URL=https://skolia.ch` ; Supabase redirect `https://skolia.ch/**`.
 
 ### 11.3 Bêta
 
@@ -440,14 +499,14 @@ src/
   pages/parent/ParentSignupPage.tsx
   pages/parent/ParentLoginPage.tsx
   pages/parent/ParentDashboardPage.tsx
-  pages/parent/ChildrenPage.tsx
-  pages/parent/CatalogPage.tsx
+  pages/parent/ParentChildrenListPage.tsx
   pages/parent/SubscribePage.tsx
   pages/child/ChildSelectPage.tsx
   pages/child/ChildPinPage.tsx
+  pages/child/ChildPlayCatalogPage.tsx
 server/src/
-  routes/me.ts          # children, access, lists assignées
-  routes/child.ts       # verify-pin
+  routes/me.ts          # children, access
+  routes/child.ts       # verify-pin, play-lists (catalogue filtré)
   routes/progress.ts
   routes/webhooks/stripe.ts
   middleware/auth.ts
@@ -461,6 +520,7 @@ scripts/
 ## Ce que tu ne fais PAS dans ce MVP
 
 - Comptes enseignant / école
+- **Assignation manuelle de listes par le parent** (l’enfant choisit dans le catalogue filtré)
 - Création de listes par le parent
 - Multi-modules hors Lexigo
 - SSO cantonal
@@ -488,4 +548,4 @@ Quand l’étape 0–1 est faite, repasse en mode Agent et demande : *« Implém
 
 ---
 
-*Guide v1.0 — 29 mai 2026 — aligné sur Lexigo 1.0.1*
+*Guide v1.1 — 29 mai 2026 — catalogue auto-filtré (sans assignation parent)*

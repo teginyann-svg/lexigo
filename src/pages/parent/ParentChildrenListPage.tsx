@@ -16,16 +16,18 @@ import {
 import { PlusOutlined } from "@ant-design/icons";
 import { fetchMyChildren, patchChild, type ChildSummary } from "../../api/me";
 import { useParentAuth } from "../../auth/ParentAuthContext";
+import { syncHouseholdFromSession } from "../../auth/syncHousehold";
 import {
   MAX_ACTIVE_CHILDREN,
   formatHarmosYear,
 } from "./childConstants";
 import { PARENT_CHILDREN_NEW_PATH } from "../../routes/appPaths";
+import { ChildAvailableListsSection } from "./ChildAvailableListsSection";
 
 type PinForm = { pin: string; pin_confirm: string };
 
 export function ParentChildrenListPage() {
-  const { session } = useParentAuth();
+  const { session, user } = useParentAuth();
   const { message } = App.useApp();
   const [children, setChildren] = React.useState<ChildSummary[] | null>(null);
   const [loadError, setLoadError] = React.useState<string | null>(null);
@@ -38,12 +40,13 @@ export function ParentChildrenListPage() {
     if (!session) return;
     try {
       setChildren(await fetchMyChildren(session));
+      if (user) await syncHouseholdFromSession(session, user.id);
       setLoadError(null);
     } catch (e) {
       setLoadError(e instanceof Error ? e.message : String(e));
       setChildren([]);
     }
-  }, [session]);
+  }, [session, user]);
 
   React.useEffect(() => {
     void reload();
@@ -155,6 +158,13 @@ export function ParentChildrenListPage() {
                     <Tag key={lang}>{lang}</Tag>
                   ))}
                 </div>
+
+                <ChildAvailableListsSection
+                  session={session}
+                  childId={child.id}
+                  displayName={child.display_name}
+                  harmosYear={child.harmos_year}
+                />
 
                 <section style={{ paddingTop: 8, paddingBottom: 8 }}>
                   <Button onClick={() => setPinModalChild(child)}>Modifier le PIN</Button>

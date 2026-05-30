@@ -1,14 +1,20 @@
 import React from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { App, Button, Card, Form, Input, Typography } from "antd";
+import { App, Button, Card, Checkbox, Form, Input, Typography } from "antd";
 import { useParentAuth } from "../../auth/ParentAuthContext";
 import { authErrorMessage } from "../../auth/authErrors";
+import {
+  clearStoredParentLogin,
+  readStoredParentLogin,
+  writeStoredParentLogin,
+} from "../../auth/parentLoginStorage";
 import { PARENT_APP_PATH, PARENT_SIGNUP_PATH } from "../../routes/appPaths";
 import { isSupabaseConfigured } from "../../lib/supabaseClient";
 
 type LoginForm = {
   email: string;
   password: string;
+  remember: boolean;
 };
 
 export function ParentLoginPage() {
@@ -16,6 +22,8 @@ export function ParentLoginPage() {
   const navigate = useNavigate();
   const location = useLocation();
   const { message } = App.useApp();
+  const storedLogin = React.useMemo(() => readStoredParentLogin(), []);
+  const [hasStoredLogin, setHasStoredLogin] = React.useState(Boolean(storedLogin));
   const [form] = Form.useForm<LoginForm>();
   const [submitting, setSubmitting] = React.useState(false);
 
@@ -34,10 +42,18 @@ export function ParentLoginPage() {
   async function onFinish(values: LoginForm) {
     setSubmitting(true);
     try {
-      const { error } = await signIn(values.email.trim(), values.password);
+      const email = values.email.trim();
+      const { error } = await signIn(email, values.password);
       if (error) {
         message.error(authErrorMessage(error));
         return;
+      }
+      if (values.remember) {
+        writeStoredParentLogin(email, values.password);
+        setHasStoredLogin(true);
+      } else {
+        clearStoredParentLogin();
+        setHasStoredLogin(false);
       }
       message.success("Connecté");
       navigate(from, { replace: true });
@@ -46,12 +62,29 @@ export function ParentLoginPage() {
     }
   }
 
+  function forgetStoredLogin() {
+    clearStoredParentLogin();
+    form.setFieldsValue({ email: "", password: "", remember: false });
+    setHasStoredLogin(false);
+    message.info("Identifiants oubliés sur cet appareil");
+  }
+
   return (
     <Card
       title="Connexion"
       style={{ width: "100%", maxWidth: 420, borderRadius: 10, boxShadow: "0 4px 12px rgba(0,0,0,0.06)" }}
     >
-      <Form form={form} layout="vertical" onFinish={onFinish} requiredMark={false}>
+      <Form
+        form={form}
+        layout="vertical"
+        onFinish={onFinish}
+        requiredMark={false}
+        initialValues={{
+          email: storedLogin?.email ?? "",
+          password: storedLogin?.password ?? "",
+          remember: Boolean(storedLogin),
+        }}
+      >
         <Form.Item
           name="email"
           label="Email"
@@ -69,12 +102,22 @@ export function ParentLoginPage() {
         >
           <Input.Password autoComplete="current-password" size="large" />
         </Form.Item>
+        <Form.Item name="remember" valuePropName="checked" style={{ marginBottom: 12 }}>
+          <Checkbox>Mémoriser sur cet appareil</Checkbox>
+        </Form.Item>
         <Form.Item style={{ marginBottom: 8 }}>
           <Button type="primary" htmlType="submit" block size="large" loading={submitting}>
             Se connecter
           </Button>
         </Form.Item>
       </Form>
+      {hasStoredLogin ? (
+        <Typography.Text type="secondary" style={{ display: "block", marginBottom: 8, fontSize: 13 }}>
+          <Button type="link" style={{ padding: 0, height: "auto" }} onClick={forgetStoredLogin}>
+            Oublier les identifiants enregistrés
+          </Button>
+        </Typography.Text>
+      ) : null}
       <Typography.Text type="secondary">
         Pas encore de compte ? <Link to={PARENT_SIGNUP_PATH}>Créer un compte</Link>
       </Typography.Text>

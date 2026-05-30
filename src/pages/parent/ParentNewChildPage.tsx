@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { App, Button, Card, Checkbox, Form, Input, Select, Typography } from "antd";
 import { createChild } from "../../api/me";
 import { useParentAuth } from "../../auth/ParentAuthContext";
+import { syncHouseholdFromSession } from "../../auth/syncHousehold";
 import {
   CHILD_LANGUAGE_OPTIONS,
   HARMOS_YEAR_OPTIONS,
@@ -20,7 +21,7 @@ type NewChildForm = {
 };
 
 export function ParentNewChildPage() {
-  const { session, refreshProfile } = useParentAuth();
+  const { session, refreshProfile, user } = useParentAuth();
   const navigate = useNavigate();
   const { message } = App.useApp();
   const [form] = Form.useForm<NewChildForm>();
@@ -41,6 +42,9 @@ export function ParentNewChildPage() {
         pin: values.pin,
       });
       await refreshProfile();
+      if (session && user) {
+        await syncHouseholdFromSession(session, user.id);
+      }
       message.success("Enfant ajouté");
       navigate(PARENT_CHILDREN_PATH, { replace: true });
     } catch (e) {

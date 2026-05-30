@@ -31,7 +31,9 @@ export const USER_GROUPES: readonly UserGroupe[] = [
 /** Matières disponibles par groupe (vide = entrée désactivée dans le menu). */
 export const USER_MATIERES_BY_GROUPE: Readonly<Record<string, readonly UserMatiere[]>> = {
   langues: [{ key: "allemand", label: "Allemand", subject: "Allemand" }],
-  "math-sciences": [],
+  "math-sciences": [
+    { key: "mathematiques", label: "Mathématiques", subject: "Mathématiques" },
+  ],
   "sciences-humaines": [],
 };
 
@@ -40,9 +42,37 @@ const MENU_KEY_PREFIX = {
   groupe: "groupe",
   matiere: "matiere",
   vocabulaire: "vocabulaire",
+  fusee: "fusee",
 } as const;
 
 export const VOCABULAIRE_VIEW = "vocabulaire";
+export const FUSEE_VIEW = "fusee";
+
+export type CourseView = typeof VOCABULAIRE_VIEW | typeof FUSEE_VIEW;
+
+function gameLeavesForMatiere(
+  classeKey: string,
+  groupeKey: string,
+  matiere: UserMatiere,
+): MenuProps["items"] {
+  if (matiere.key === "allemand") {
+    return [
+      {
+        key: `${MENU_KEY_PREFIX.vocabulaire}-${classeKey}-${groupeKey}-${matiere.key}`,
+        label: "Vocabulaire",
+      },
+    ];
+  }
+  if (matiere.key === "mathematiques") {
+    return [
+      {
+        key: `${MENU_KEY_PREFIX.fusee}-${classeKey}-${groupeKey}-${matiere.key}`,
+        label: "Fusée Multiplication",
+      },
+    ];
+  }
+  return [];
+}
 
 export function buildCoursMenuItems(): MenuProps["items"] {
   return USER_CLASSES.map((classe) => ({
@@ -58,12 +88,7 @@ export function buildCoursMenuItems(): MenuProps["items"] {
             ? matieres.map((matiere) => ({
                 key: `${MENU_KEY_PREFIX.matiere}-${classe.key}-${groupe.key}-${matiere.key}`,
                 label: matiere.label,
-                children: [
-                  {
-                    key: `${MENU_KEY_PREFIX.vocabulaire}-${classe.key}-${groupe.key}-${matiere.key}`,
-                    label: "Vocabulaire",
-                  },
-                ],
+                children: gameLeavesForMatiere(classe.key, groupe.key, matiere),
               }))
             : [
                 {
@@ -100,6 +125,9 @@ export function parseCoursMenuKey(key: string): UserCourseSelection | null {
   if (key.startsWith(`${MENU_KEY_PREFIX.vocabulaire}-`)) {
     return parseCoursLeafKey(key.slice(`${MENU_KEY_PREFIX.vocabulaire}-`.length));
   }
+  if (key.startsWith(`${MENU_KEY_PREFIX.fusee}-`)) {
+    return parseCoursLeafKey(key.slice(`${MENU_KEY_PREFIX.fusee}-`.length));
+  }
   if (key.startsWith(`${MENU_KEY_PREFIX.matiere}-`)) {
     return parseCoursLeafKey(key.slice(`${MENU_KEY_PREFIX.matiere}-`.length));
   }
@@ -110,9 +138,13 @@ export function isVocabulaireView(searchParams: URLSearchParams): boolean {
   return searchParams.get("view")?.trim() === VOCABULAIRE_VIEW;
 }
 
+export function isFuseeView(searchParams: URLSearchParams): boolean {
+  return searchParams.get("view")?.trim() === FUSEE_VIEW;
+}
+
 export function courseSelectionToSearchParams(
   selection: UserCourseSelection,
-  options?: { view?: typeof VOCABULAIRE_VIEW },
+  options?: { view?: CourseView },
 ): URLSearchParams {
   const params = new URLSearchParams();
   params.set("annee", selection.classe.key);
@@ -140,4 +172,10 @@ export function courseSelectionFromSearchParams(params: URLSearchParams): UserCo
 
 export function formatCourseSelectionLabel(selection: UserCourseSelection): string {
   return `${selection.classe.label} · ${selection.matiere.label}`;
+}
+
+export function viewForMenuKey(key: string): CourseView | undefined {
+  if (key.startsWith(`${MENU_KEY_PREFIX.vocabulaire}-`)) return VOCABULAIRE_VIEW;
+  if (key.startsWith(`${MENU_KEY_PREFIX.fusee}-`)) return FUSEE_VIEW;
+  return undefined;
 }

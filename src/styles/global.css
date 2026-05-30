@@ -160,20 +160,22 @@ body {
   background: #f5f6f8;
 }
 
+.lexigo-brand-logo,
 .lexigo-user-shell-logo {
   display: inline-flex;
   align-items: center;
   flex-shrink: 0;
   line-height: 0;
+  text-decoration: none;
 }
 
-.lexigo-user-shell-logo-placeholder {
+.lexigo-brand-logo-img,
+.lexigo-user-shell-logo-img {
   display: block;
-  width: 128px;
   height: 36px;
-  border-radius: 8px;
-  background: #e6e9ef;
-  border: 1px dashed #c3c6d4;
+  width: auto;
+  max-width: 160px;
+  object-fit: contain;
 }
 
 .lexigo-user-shell-cours-trigger.ant-btn {
@@ -2485,6 +2487,32 @@ body {
   margin-bottom: 8px;
 }
 
+.lexigo-play-swipe-exit-footer {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  max-width: 420px;
+  margin: 16px auto 0;
+  padding-bottom: 16px;
+  box-sizing: border-box;
+}
+
+.lexigo-play-swipe-exit-btn.ant-btn {
+  min-width: 120px;
+  color: #323338;
+  border-color: #c3c6d4;
+  background: #ffffff;
+  font-weight: 600;
+  font-size: 14px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.lexigo-play-swipe-exit-btn.ant-btn:hover {
+  color: #323338;
+  border-color: #1668dc;
+  background: #ffffff;
+}
+
 .lexigo-play-swipe-shell--title .lexigo-play-swipe-global-progress {
   max-width: 449px;
 }
@@ -3839,6 +3867,180 @@ body {
     grid-row: 3;
     justify-self: center;
     min-height: 240px;
+  }
+}
+
+/* --- Fusée Multiplication (math Skolia) --- */
+.lexigo-math-catalog {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+.lexigo-math-catalog-breadcrumb {
+  margin-bottom: 16px;
+}
+
+.lexigo-math-catalog-header {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 20px;
+}
+
+.lexigo-math-catalog-loading {
+  display: flex;
+  justify-content: center;
+  padding: 48px 0;
+}
+
+.lexigo-math-catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.lexigo-math-catalog-card {
+  border-radius: 10px !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.lexigo-math-catalog-card-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  justify-content: space-between;
+  min-height: 100%;
+}
+
+.lexigo-fusee-page {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+.lexigo-fusee-page--loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40vh;
+}
+
+.lexigo-fusee-card {
+  border-radius: 10px !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.lexigo-fusee-card .ant-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.lexigo-fusee-hud {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.lexigo-fusee-hud-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.lexigo-fusee-stage {
+  position: relative;
+  height: 200px;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #0a1628 0%, #1a3a6b 55%, #2d5a87 100%);
+  overflow: hidden;
+}
+
+.lexigo-fusee-rocket-wrap {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  transition: bottom 0.45s ease-out;
+}
+
+.lexigo-fusee-rocket-wrap--rise {
+  animation: lexigo-fusee-rise 0.45s ease-out;
+}
+
+.lexigo-fusee-rocket-wrap--shake {
+  animation: lexigo-fusee-shake 0.4s ease-in-out;
+}
+
+.lexigo-fusee-rocket {
+  font-size: 40px;
+  line-height: 1;
+  display: block;
+}
+
+.lexigo-fusee-planet {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  font-size: 36px;
+}
+
+.lexigo-fusee-question-block {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.lexigo-fusee-question {
+  margin: 0 !important;
+  text-align: center;
+}
+
+.lexigo-fusee-choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.lexigo-fusee-choice-btn {
+  height: 48px !important;
+  font-size: 18px !important;
+  font-weight: 600;
+}
+
+.lexigo-fusee-end {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: center;
+}
+
+.lexigo-fusee-level-label {
+  display: block;
+  text-align: center;
+  margin-top: 12px;
+  font-size: 13px;
+}
+
+@keyframes lexigo-fusee-rise {
+  0% {
+    transform: translateX(-50%) translateY(8px);
+  }
+  100% {
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+@keyframes lexigo-fusee-shake {
+  0%,
+  100% {
+    transform: translateX(-50%);
+  }
+  25% {
+    transform: translateX(calc(-50% - 6px));
+  }
+  75% {
+    transform: translateX(calc(-50% + 6px));
   }
 }
 

@@ -3,6 +3,7 @@ import { Link, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { Breadcrumb, Button, Dropdown, Layout, Menu, Tooltip, Typography } from "antd";
 import type { MenuProps } from "antd";
 import { HomeOutlined, MenuOutlined } from "@ant-design/icons";
+import { SKOLIA_NAME, SKOLIA_SITE_DOMAIN } from "./brand";
 import { useBreadcrumbOverride } from "./breadcrumbContext";
 import { AdminNavAvatar } from "./components/AdminNavAvatar";
 import {
@@ -130,8 +131,8 @@ export function AppLayout() {
             }}
           >
             {!isPlayRoute && isAdminRoute ? (
-              <Link to={ADMIN_HOME_PATH} className="lexigo-app-header-brand" aria-label="LexiGo — administration">
-                LexiGo
+              <Link to={ADMIN_HOME_PATH} className="lexigo-app-header-brand" aria-label={`${SKOLIA_NAME} — administration`}>
+                {SKOLIA_NAME}
               </Link>
             ) : null}
             <div style={{ flex: 1, minWidth: 0 }}>
@@ -257,8 +258,8 @@ export function AppLayout() {
             color: isPlayRoute ? "rgba(255, 255, 255, 0.65)" : "#676879",
           }}
         >
-          LexiGo {version ? `v${version}` : ""}
-          • © Kod200.com by Y. Tegin. All rights reserved. {year}
+          {SKOLIA_NAME} {version ? `v${version}` : ""}
+          • © {SKOLIA_SITE_DOMAIN} by Y. Tegin. All rights reserved. {year}
         </Typography.Text>
       </Layout.Footer>
     </Layout>

@@ -1,9 +1,9 @@
 # Lexigo — Plateforme de soutien scolaire
 ## Document de cadrage : monétisation, comptes et MVP parents
 
-**Version :** 1.0  
+**Version :** 1.1  
 **Date :** 29 mai 2026  
-**Statut :** Décisions produit validées (phase 1)
+**Statut :** Décisions produit validées (phase 1) — *v1.1 : pas d’assignation parent*
 
 ---
 
@@ -58,6 +58,7 @@ Les choix suivants sont **figés** pour le MVP parents :
 | 1 | **Contenu** | **Fourni par l’éditeur** — catalogue de listes publiées (curriculum Harmos), pas de création de listes par le parent au lancement |
 | 2 | **Accès enfant** | **Profil enfant avec PIN** (4–6 chiffres), sans email obligatoire pour l’enfant |
 | 3 | **Monétisation** | **Option C** — 14 jours tout débloqué, puis **paywall strict** (pas de freemium permanent) |
+| 4 | **Rôle parent sur le contenu** | **Pas d’assignation manuelle** — l’enfant choisit dans le catalogue **auto-filtré** (année Harmos + langues) ; le parent **paie et observe** |
 
 ### 3.1 Positionnement phase 1
 
@@ -69,25 +70,28 @@ Pas encore « plateforme scolaire institutionnelle » — focus B2C parents.
 
 ## 4. Parcours utilisateur
 
-### 4.1 Parent (payeur)
+### 4.1 Parent (payeur + observateur)
 
 1. Inscription (email + mot de passe, ou connexion Google)
 2. Souscription à l’essai / abonnement (Stripe — voir § 6)
 3. **Ajouter un enfant** : prénom, année Harmos (6–11), langue(s)
 4. **Définir un PIN** pour cet enfant (4–6 chiffres ; modifiable par le parent)
-5. Sélectionner les listes du **catalogue officiel** (filtrées par année et matière)
-6. Consulter le tableau de bord (progression, listes, mots manqués)
+5. Consulter le **tableau de bord** : progression, listes jouées, mots manqués, gestion abonnement
+
+Le parent **ne sélectionne pas** les listes à réviser — c’est l’**enfant** qui choisit dans le catalogue filtré sur son profil.
 
 ### 4.2 Enfant (sans email)
 
 1. Écran **« Je suis un élève »** → choix du prénom sur l’appareil du foyer
 2. Saisie du **PIN**
-3. Accès au catalogue et aux modes **Défi** / **Swipe**
-4. Progression enregistrée sur le **profil enfant** (serveur)
+3. Accès au **catalogue auto-filtré** (année Harmos + langues du profil) et aux modes **Défi** / **Swipe**
+4. **Choix libre** d’une liste à réviser
+5. Progression enregistrée sur le **profil enfant** (serveur)
 
-### 4.3 Parent — suivi
+### 4.3 Parent — suivi (sans curatelle du contenu)
 
-- Temps de révision, listes en cours, résultats Défi/Swipe
+- Temps de révision, **listes effectivement jouées**, résultats Défi/Swipe
+- Aperçu optionnel du catalogue disponible pour l’enfant (lecture seule)
 - Réinitialisation du PIN, activation/désactivation d’un profil enfant
 - Gestion de l’abonnement (portail Stripe)
 
@@ -137,15 +141,24 @@ Pour les **écoles** (phase 3) : facture PDF, bon de commande — hors scope MVP
 
 - L’**éditeur** crée et publie les listes (outil admin Lexigo actuel, migré vers base de données)
 - Champs existants réutilisés : `title`, `subject`, `annee`, `niveau`, `published`
-- Les parents voient uniquement les listes **`published`** du catalogue plateforme
+- Les listes **`published`** du catalogue plateforme sont visibles par l’**enfant**, filtrées automatiquement
 
-### 6.2 Filtres parent
+### 6.2 Filtre catalogue enfant (automatique)
 
-- Année Harmos (6–11)
-- Langue / matière (allemand, anglais, français, italien, etc.)
-- Assignation d’une ou plusieurs listes par enfant
+| Critère | Source |
+|---------|--------|
+| Année Harmos | `lexigo_lists.annee` = année du profil enfant (`harmos_year`) |
+| Langue / matière | `lexigo_lists.subject` ∈ `child.languages[]` (ex. Allemand, Anglais) |
+| Visibilité | `published = true` et `is_platform_catalog = true` |
 
-### 6.3 Hors scope MVP parents
+**Pas d’assignation parent au MVP.** L’enfant parcourt et choisit une liste ; le parent voit ensuite ce qui a été joué (progression).
+
+### 6.3 Assignation manuelle — hors scope MVP parents
+
+- **Parent** : ne assigne pas de listes (rôle payeur + observateur)
+- **Enseignant (phase 2)** : assignera des listes à une classe via `child_list_assignments` ou équivalent classe
+
+### 6.4 Hors scope MVP parents
 
 - Création de listes par le parent (possible en V2 light)
 - Classes, codes enseignant, partage entre élèves
@@ -191,7 +204,7 @@ lexigo_lists              -- migration depuis lists.json
 lexigo_progress
   student_profile_id, list_id, swipe_data, defi_data, ...
 
-child_list_assignments    -- listes assignées par le parent
+child_list_assignments    -- phase 2 enseignant (devoirs) ; inutilisé au MVP parents
   child_id, list_id
 
 -- Phase 2–3 (prévu, pas implémenté au MVP)
@@ -250,10 +263,10 @@ Après essai sans paiement → expired_trial → canPlay = false
 | 1 | Landing + inscription | Parent |
 | 2 | Checkout Stripe (essai 14 j) | Parent |
 | 3 | Ajouter enfant + PIN | Parent |
-| 4 | Choisir listes (catalogue) | Parent |
-| 5 | Tableau de bord | Parent |
-| 6 | « Je suis un élève » → PIN | Enfant |
-| 7 | Catalogue jeu (existant) | Enfant |
+| 4 | Tableau de bord (progression, listes jouées) | Parent |
+| 5 | « Je suis un élève » → PIN | Enfant |
+| 6 | Catalogue jeu filtré (choix liste) | Enfant |
+| 7 | Défi / Swipe (existant) | Enfant |
 | 8 | Paywall fin d’essai | Parent + enfant |
 | 9 | Gestion abonnement | Parent |
 
@@ -329,7 +342,8 @@ Les enseignants deviennent un **canal d’acquisition** vers les abonnements par
 |---------|----------------|
 | Vision | Plateforme multi-modules ; Lexigo = module langues |
 | Marché (ordre) | Parents → enseignants solo → écoles |
-| Contenu MVP | **Catalogue fourni par l’éditeur** |
+| Contenu MVP | **Catalogue fourni par l’éditeur** ; enfant choisit dans le filtre profil |
+| Rôle parent contenu | **Paie + observe** — pas d’assignation manuelle |
 | Enfant | **Profil + PIN**, pas d’email |
 | Monétisation MVP | **14 jours tout débloqué → paywall strict** |
 | Payeur | Parent (Stripe) |

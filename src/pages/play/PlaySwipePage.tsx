@@ -1,8 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Link, useParams } from "react-router-dom";
-import { Button, Card, Flex, Typography } from "antd";
-import { ReloadOutlined } from "@ant-design/icons";
-import { USER_HOME_PATH } from "../../routes/appPaths";
+import { Link, useNavigate, useParams } from "react-router-dom";
+import { App, Button, Card, Flex, Typography } from "antd";
+import { LogoutOutlined, ReloadOutlined } from "@ant-design/icons";
 import type { VocabEntry } from "../../api/types";
 import {
   PlayMissingListIdCard,
@@ -10,6 +9,7 @@ import {
   PlayPrimaryButton,
   PlayVocabLoadState,
 } from "./playShared";
+import { useChildSession } from "../../auth/ChildSessionContext";
 import { usePlayVocabList } from "./usePlayVocabList";
 import { resampleRecapBeforeReplay } from "../user/recapTest";
 import { SwipeCard, type SwipeCardHandle } from "./swipe/SwipeCard";
@@ -22,9 +22,11 @@ import { SwipeListFinished } from "./swipe/SwipeListFinished";
 import { SwipePassRecap } from "./swipe/SwipePassRecap";
 import { SwipeResults } from "./swipe/SwipeResults";
 import { SwipeSetIntermediaryResults } from "./swipe/SwipeSetIntermediaryResults";
+import { PlaySwipeExitButton } from "./swipe/PlaySwipeExitButton";
 import { SwipeUnknownReveal } from "./swipe/SwipeUnknownReveal";
 import { SwipeUnknownAnswer } from "./swipe/SwipeUnknownAnswer";
 import { useSwipeSession } from "./swipe/useSwipeSession";
+import { usePlayExitPath } from "./usePlayExitPath";
 import { SWIPE_LOGO_IMG, SWIPE_LIGHTNING_IMG, SWIPE_STAR_IMG } from "./swipe/swipeAssets";
 import { pctOrZero } from "./swipe/swipeMetrics";
 import { PLAY_CARD_MODE_CLASS } from "./playModes";
@@ -39,6 +41,10 @@ function entryWord(entry: VocabEntry | undefined, askSide: "source" | "translati
 export function PlaySwipePage() {
   const { id } = useParams<{ id: string }>();
   const listId = useMemo(() => id ?? "", [id]);
+  const navigate = useNavigate();
+  const exitPath = usePlayExitPath();
+  const { modal, message } = App.useApp();
+  const { session: childSession } = useChildSession();
   const { data, loadError, reload } = usePlayVocabList(listId);
   const [askSide, setAskSide] = useState<"source" | "translation">("source");
 
@@ -47,6 +53,8 @@ export function PlaySwipePage() {
 
   const {
     phase,
+    progressReady,
+    progressStatus,
     streak,
     sessionXp,
     summary,
@@ -77,18 +85,49 @@ export function PlaySwipePage() {
     restartCurrentSet,
     retryAllSessionMissed,
     endSession,
+    saveAndExitMidSet,
     replayAll,
     resetListAndRestart,
   } = useSwipeSession({
     listDataId: data?.id,
     dataPresent: Boolean(data),
     entries,
+    childSessionToken: childSession?.childSessionToken,
   });
 
   const handleReplayAll = useCallback(() => {
     resampleRecapBeforeReplay(listId, reload);
     replayAll();
   }, [listId, reload, replayAll]);
+
+  const leaveGame = useCallback(() => {
+    message.success("Progression sauvegardée");
+    navigate(exitPath);
+  }, [exitPath, message, navigate]);
+
+  const confirmLeaveGame = useCallback(
+    (onConfirm: () => void) => {
+      modal.confirm({
+        title: "Quitter la partie ?",
+        content: "Ta progression sera sauvegardée.",
+        okText: "Quitter",
+        cancelText: "Continuer",
+        onOk: onConfirm,
+      });
+    },
+    [modal],
+  );
+
+  const handleExitDuringPlay = useCallback(() => {
+    confirmLeaveGame(() => {
+      saveAndExitMidSet();
+      leaveGame();
+    });
+  }, [confirmLeaveGame, leaveGame, saveAndExitMidSet]);
+
+  const handleStopAfterSet = useCallback(() => {
+    confirmLeaveGame(leaveGame);
+  }, [confirmLeaveGame, leaveGame]);
 
   const handleResetListAndRestart = useCallback(() => {
     resampleRecapBeforeReplay(listId, reload);
@@ -171,7 +210,7 @@ export function PlaySwipePage() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [phase, currentEntryId, knownStep, unknownStep]);
 
-  const homePath = USER_HOME_PATH;
+  const homePath = exitPath;
   const currentEntry = currentEntryId ? entryById.get(currentEntryId) : undefined;
   const currentWord = entryWord(currentEntry, askSide);
   const currentAnswer = entryWord(
@@ -206,6 +245,32 @@ export function PlaySwipePage() {
     );
   }
 
+  if (!progressReady) {
+    if (progressStatus.kind === "forbidden") {
+      return (
+        <PlayPageShell>
+          <Card className="lexigo-card" style={{ maxWidth: 480, margin: "0 auto", borderRadius: 10 }}>
+            <Typography.Title level={4} style={{ marginTop: 0 }}>
+              Accès suspendu
+            </Typography.Title>
+            <Typography.Paragraph type="secondary">
+              L&apos;essai gratuit est terminé. Un parent doit activer l&apos;abonnement pour continuer
+              à réviser.
+            </Typography.Paragraph>
+            <Link to={exitPath}>
+              <Button type="primary">Retour</Button>
+            </Link>
+          </Card>
+        </PlayPageShell>
+      );
+    }
+    return (
+      <PlayPageShell>
+        <PlayVocabLoadState listId={listId} loadError={null} onRetry={reload} />
+      </PlayPageShell>
+    );
+  }
+
   const cardClass = `${PLAY_CARD_MODE_CLASS.swipe} lexigo-play-card--${phase}`;
   const remainingInList = Math.max(0, playableCount - wordsCompleted);
   const upcomingSetSize = Math.min(setSize, remainingInList);
@@ -227,7 +292,7 @@ export function PlaySwipePage() {
   const swipeHudStatsProps: SwipeHudProps = {
     setIndex,
     setCount,
-    wordsCompleted,
+    progressWords: listProgressWords,
     playableCount,
     ...(phase === "continuePrompt" || isSummaryRevealed
       ? { completedSetCount: setsCompleted }
@@ -340,7 +405,7 @@ export function PlaySwipePage() {
                     Tout recommencer
                   </PlayPrimaryButton>
                   <Link to={homePath}>
-                    <Button>Accueil</Button>
+                    <Button icon={<LogoutOutlined />}>Sortir</Button>
                   </Link>
                 </Flex>
               </div>
@@ -371,9 +436,13 @@ export function PlaySwipePage() {
                 onEndSession={endSession}
               />
             </Card>
+            <div className="lexigo-play-swipe-exit-footer">
+              <PlaySwipeExitButton onClick={handleStopAfterSet} />
+            </div>
             <SwipeBrainState precisionPct={setRetentionPct} />
           </div>
         ) : (
+          <>
           <Card className={`lexigo-card lexigo-play-card ${cardClass}`}>
 
           {phase === "playing" ? (
@@ -505,6 +574,12 @@ export function PlaySwipePage() {
             ) : null
           ) : null}
           </Card>
+          {phase === "playing" || phase === "passRecap" ? (
+            <div className="lexigo-play-swipe-exit-footer">
+              <PlaySwipeExitButton onClick={handleExitDuringPlay} />
+            </div>
+          ) : null}
+          </>
         )}
       </div>
     </PlayPageShell>

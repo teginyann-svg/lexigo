@@ -23,6 +23,31 @@ export class ChildNotFoundError extends Error {
   }
 }
 
+export type ChildPlayProfile = {
+  id: string;
+  display_name: string;
+  harmos_year: number;
+  languages: string[];
+  is_active: boolean;
+};
+
+export async function getChildOwnedByParent(
+  sb: SupabaseClient,
+  parentId: string,
+  childId: string,
+): Promise<ChildPlayProfile> {
+  const { data, error } = await sb
+    .from("children")
+    .select("id, display_name, harmos_year, languages, is_active")
+    .eq("id", childId)
+    .eq("parent_id", parentId)
+    .maybeSingle();
+
+  if (error) throw error;
+  if (!data) throw new ChildNotFoundError();
+  return data as ChildPlayProfile;
+}
+
 async function countActiveChildren(sb: SupabaseClient, parentId: string): Promise<number> {
   const { count, error } = await sb
     .from("children")

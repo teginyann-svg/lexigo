@@ -1,13 +1,30 @@
 import { Link, Outlet, useLocation, useNavigate } from "react-router-dom";
+import React from "react";
 import { Button, Layout, Space, Typography } from "antd";
-import { LogoutOutlined } from "@ant-design/icons";
+import { LogoutOutlined, PlayCircleOutlined } from "@ant-design/icons";
+import { SkoliaLogoLink } from "../../components/SkoliaLogoLink";
+import { SKOLIA_NAME } from "../../brand";
 import { useParentAuth } from "../../auth/ParentAuthContext";
-import { PARENT_APP_PATH, PARENT_CHILDREN_PATH } from "../../routes/appPaths";
+import { CHILD_SELECT_PATH, PARENT_APP_PATH, PARENT_CHILDREN_PATH } from "../../routes/appPaths";
+import { TrialBanner } from "./TrialBanner";
 
 export function ParentAppLayout() {
-  const { user, profile, signOut } = useParentAuth();
+  const { user, profile, signOut, refreshProfile } = useParentAuth();
   const navigate = useNavigate();
   const location = useLocation();
+
+  React.useEffect(() => {
+    const params = new URLSearchParams(location.search);
+    if (params.get("checkout") === "success") {
+      void refreshProfile();
+      params.delete("checkout");
+      const next = params.toString();
+      navigate(
+        { pathname: location.pathname, search: next ? `?${next}` : "" },
+        { replace: true },
+      );
+    }
+  }, [location.pathname, location.search, navigate, refreshProfile]);
 
   async function handleSignOut() {
     await signOut();
@@ -42,10 +59,8 @@ export function ParentAppLayout() {
           justifyContent: "space-between",
         }}
       >
-        <Space size="middle">
-          <Typography.Text strong style={{ fontSize: 16, color: "#323338" }}>
-            Lexigo
-          </Typography.Text>
+        <Space size="middle" align="center">
+          <SkoliaLogoLink to={PARENT_APP_PATH} />
           {navLink(PARENT_APP_PATH, "Tableau de bord")}
           {navLink(PARENT_CHILDREN_PATH, "Enfants")}
         </Space>
@@ -53,21 +68,22 @@ export function ParentAppLayout() {
           <Typography.Text type="secondary" style={{ fontSize: 13 }}>
             {user?.email}
           </Typography.Text>
+          <Link to={CHILD_SELECT_PATH}>
+            <Button type="primary" icon={<PlayCircleOutlined />}>
+              Réviser
+            </Button>
+          </Link>
           <Button icon={<LogoutOutlined />} onClick={() => void handleSignOut()}>
             Déconnexion
           </Button>
         </Space>
       </Layout.Header>
       <Layout.Content style={{ padding: "24px 16px", maxWidth: 960, margin: "0 auto", width: "100%" }}>
-        {profile && profile.subscription_status === "trialing" && profile.trial_started_at && (
-          <Typography.Paragraph type="secondary" style={{ marginBottom: 16 }}>
-            Essai gratuit · depuis le {new Date(profile.trial_started_at).toLocaleDateString("fr-CH")}
-          </Typography.Paragraph>
-        )}
+        {profile ? <TrialBanner profile={profile} /> : null}
         <Outlet />
         <div style={{ marginTop: 32, paddingTop: 16, borderTop: "1px solid #E6E9EF" }}>
           <Typography.Text type="secondary" style={{ fontSize: 13 }}>
-            <Link to="/">Accueil jeu</Link>
+            <Link to="/">Accueil {SKOLIA_NAME}</Link>
             {" · "}
             <Link to="/admin">Administration listes</Link>
           </Typography.Text>

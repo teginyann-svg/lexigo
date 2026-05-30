@@ -8,6 +8,21 @@ Format: `MAJOR.MINOR.PATCH` (SemVer).
 
 ### Added
 
+- **Skolia / skolia.ch** : marque (`src/brand.ts`), logo, footers ; docs déploiement [`docs/deploiement-infomaniak.md`](docs/deploiement-infomaniak.md) et pas-à-pas [`docs/guide-pas-a-pas-skolia-ch.md`](docs/guide-pas-a-pas-skolia-ch.md).
+- **Parcours enfant** : sélection profil + PIN (`/child/select`, `/child/pin`) ; session enfant signée (`childSessionToken`) ; catalogue jouable filtré par année / matières ; sync foyer parent (`householdStorage`, `HouseholdSync`).
+- **Progression serveur** : API **`GET` / `PUT /api/progress`** (Swipe + Défi) ; table `lexigo_progress` ; repli `localStorage` si hors session enfant.
+- **Stripe (étape 8)** : checkout + portail client ; webhook `POST /api/webhooks/stripe` ; section facturation parent (`ParentBillingSection`) ; essai 14 j.
+- **Paywall strict (étape 9)** : garde `RequirePlayAccess` sur `/defi` et `/swipe` ; middleware `enforcePlayAccess` ; pages `/app/subscribe` et `PlayPaywallScreen` ; bannière essai `TrialBanner`.
+- **Dashboard parent (étape 10)** : **`GET /api/me/dashboard`** — listes jouées, dernière activité, badge « A révisé cette semaine », % maîtrise Swipe ; cartes `ChildDashboardCard` sur `/app`.
+- **Fusée Multiplication** : jeu maths (`/math/fusee`), logique `src/math/fusee/`, progression serveur (`skolia_game_progress`, migration `002_skolia_game_progress.sql`).
+- **Connexion parent** : case « Mémoriser sur cet appareil » — email + mot de passe en `localStorage` pour préremplir `/login` (dev / usage perso).
+- **Catalogue parent** : **`GET /api/me/children/:id/available-lists`** ; aperçu lecture seule (`ChildAvailableListsSection`).
+
+### Changed
+
+- **README** : recentré Skolia / skolia.ch, scripts prod, lien guides déploiement.
+- **TrialBanner** : rappels in-app J-3 / J-1 (alerte + lien abonnement) ; emails automatiques non branchés (optionnel MVP).
+
 - **Plateforme parents (MVP, étapes 0–4)** : schéma PostgreSQL Supabase (`profiles`, `children`, `student_profiles`, `lexigo_lists`, `child_list_assignments`, `lexigo_progress`) — migration `supabase/migrations/001_lexigo_platform_schema.sql` ; scripts **`npm run verify:supabase`**, **`npm run migrate:lists-to-db`**.
 - **Store listes (Supabase)** : backend Supabase par défaut si `SUPABASE_SERVICE_ROLE_KEY` (`supabaseListStore.ts`), fallback JSON (`LEXIGO_USE_JSON_STORE=1`) ; log `storeMode: supabase|json` au démarrage API.
 - **Auth parent** : client Supabase (`src/lib/supabaseClient.ts`) ; pages **`/login`**, **`/signup`**, espace protégé **`/app`** ; middleware JWT serveur (`requireAuth`) ; API **`GET /api/me`**.

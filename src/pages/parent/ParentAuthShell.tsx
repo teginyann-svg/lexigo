@@ -1,5 +1,6 @@
 import { Link, Outlet } from "react-router-dom";
 import { Layout, Typography } from "antd";
+import { LEXIGO_NAME, SKOLIA_NAME } from "../../brand";
 import { PARENT_LOGIN_PATH } from "../../routes/appPaths";
 
 export function ParentAuthShell() {
@@ -21,16 +22,16 @@ export function ParentAuthShell() {
       >
         <div style={{ width: "100%", maxWidth: 420, marginBottom: 24 }}>
           <Typography.Title level={3} style={{ margin: 0, textAlign: "center", color: "#323338" }}>
-            Lexigo
+            {SKOLIA_NAME}
           </Typography.Title>
           <Typography.Text type="secondary" style={{ display: "block", textAlign: "center", marginTop: 4 }}>
-            Espace parent
+            Espace parent · {LEXIGO_NAME}
           </Typography.Text>
         </div>
         <Outlet />
         <Typography.Text type="secondary" style={{ marginTop: 32, fontSize: 13 }}>
           <Link to="/" style={{ color: "#676879" }}>
-            Retour à l&apos;accueil jeu
+            Retour à {SKOLIA_NAME}
           </Link>
           {" · "}
           <Link to={PARENT_LOGIN_PATH} style={{ color: "#676879" }}>

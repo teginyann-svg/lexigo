@@ -8,7 +8,7 @@ const apiProxy = {
 } as const;
 
 export default defineConfig({
-  /** Chemins relatifs dans `dist/index.html` → déploiement sous-dossier / WordPress sans réécrire `/assets`. */
+  /** Chemins relatifs dans `dist/index.html` → déploiement flexible (sous-répertoire ou racine). */
   base: "./",
   plugins: [react()],
   define: {

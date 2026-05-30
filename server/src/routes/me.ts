@@ -10,6 +10,8 @@ import {
   listChildren,
   patchChild,
 } from "../services/childrenService";
+import { listPlayableListsForChild } from "../services/childPlayListsService";
+import { getParentDashboard } from "../services/parentDashboardService";
 
 function validationReply(reply: FastifyReply, err: z.ZodError) {
   return reply.code(400).send({
@@ -88,6 +90,36 @@ export async function meRoutes(app: FastifyInstance) {
       }
       const message = error instanceof Error ? error.message : String(error);
       return reply.code(500).send({ error: "CHILD_UPDATE_FAILED", message });
+    }
+  });
+
+  /** Synthèse progression par enfant (listes jouées, dernière activité, maîtrise Swipe). */
+  app.get("/api/me/dashboard", { preHandler: requireAuth }, async (request, reply) => {
+    const user = request.authUser!;
+    const sb = requireSupabaseAdmin();
+
+    try {
+      return await getParentDashboard(sb, user.id);
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      return reply.code(500).send({ error: "DASHBOARD_FETCH_FAILED", message });
+    }
+  });
+
+  /** Catalogue auto-filtré (lecture seule) — « X listes disponibles pour Léa ». */
+  app.get("/api/me/children/:childId/available-lists", { preHandler: requireAuth }, async (request, reply) => {
+    const user = request.authUser!;
+    const childId = (request.params as { childId: string }).childId;
+    const sb = requireSupabaseAdmin();
+
+    try {
+      return await listPlayableListsForChild(sb, user.id, childId);
+    } catch (error) {
+      if (error instanceof ChildNotFoundError) {
+        return reply.code(404).send({ error: "NOT_FOUND", message: error.message });
+      }
+      const message = error instanceof Error ? error.message : String(error);
+      return reply.code(500).send({ error: "AVAILABLE_LISTS_FETCH_FAILED", message });
     }
   });
 }

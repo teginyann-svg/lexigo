@@ -22,13 +22,20 @@ import {
   getListFirstAttemptMissed,
   getListWordsCompleted,
   loadSwipeProgress,
+  parseSwipeListProgress,
+  persistPartialSetProgress,
   resetListProgress,
   retreatListProgress,
   retreatSetFirstAttemptStats,
   xpGainForKnown,
   xpLossForUnknown,
+  type SwipeListProgress,
   type SwipeProgress,
 } from "./swipeProgress";
+import {
+  useSwipeServerProgress,
+  type SwipeServerProgressStatus,
+} from "./useSwipeServerProgress";
 import {
   allMissedIdsFromSets,
   buildSetResult,
@@ -96,13 +103,58 @@ export function useSwipeSession(options: {
   listDataId: string | undefined;
   dataPresent: boolean;
   entries: readonly VocabEntry[];
+  /** Session enfant — progression serveur (étape 7). */
+  childSessionToken?: string;
 }) {
-  const { listDataId, dataPresent, entries } = options;
+  const { listDataId, dataPresent, entries, childSessionToken } = options;
 
   const entryIdsKey = useMemo(() => entries.map((e) => e.id).join("\0"), [entries]);
 
   const [phase, setPhase] = useState<SwipeSessionPhase>("title");
-  const [progress, setProgress] = useState<SwipeProgress>(() => loadSwipeProgress());
+  const [progress, setProgress] = useState<SwipeProgress>(() => ({ lists: {} }));
+  const [progressReady, setProgressReady] = useState(() => !childSessionToken);
+  const [progressStatus, setProgressStatus] = useState<SwipeServerProgressStatus>({
+    kind: childSessionToken ? "loading" : "idle",
+  });
+
+  const applyListProgress = useCallback((listProgress: SwipeListProgress) => {
+    if (!listDataId) return;
+    setProgress((prev) => ({
+      ...prev,
+      lists: { ...prev.lists, [listDataId]: listProgress },
+    }));
+  }, [listDataId]);
+
+  useSwipeServerProgress({
+    listDataId,
+    dataPresent,
+    childSessionToken,
+    onLoaded: applyListProgress,
+    onStatus: (status) => {
+      setProgressStatus(status);
+      if (status.kind === "ready") setProgressReady(true);
+      if (status.kind === "forbidden") setProgressReady(false);
+      if (status.kind === "error") {
+        if (listDataId) {
+          setProgress((prev) => ({
+            ...prev,
+            lists: {
+              ...prev.lists,
+              [listDataId]: loadSwipeProgress().lists[listDataId] ?? parseSwipeListProgress(null),
+            },
+          }));
+        }
+        setProgressReady(true);
+      }
+    },
+  });
+
+  useEffect(() => {
+    if (childSessionToken || !dataPresent) return;
+    setProgress(loadSwipeProgress());
+    setProgressReady(true);
+    setProgressStatus({ kind: "ready" });
+  }, [childSessionToken, dataPresent, listDataId]);
 
   // Set en cours
   /** Mots du set en cours (taille = SWIPE_SET_SIZE max). Sert de référence pour l'avancée du progrès. */
@@ -179,8 +231,6 @@ export function useSwipeSession(options: {
       setSummary(null);
       if (opts?.resetPersistedProgress && listDataId) {
         setProgress((p) => resetListProgress(p, listDataId));
-      } else {
-        setProgress(loadSwipeProgress());
       }
     },
     [listDataId],
@@ -529,6 +579,19 @@ export function useSwipeSession(options: {
     startSessionMissedRetry(allMissedIdsFromSets(sessionSetResults));
   }, [sessionSetResults, startSessionMissedRetry]);
 
+  /**
+   * Sortie volontaire en cours de set (playing / passRecap) : persiste les mots déjà vus
+   * du set en cours puis retourne true si une écriture a eu lieu.
+   */
+  const saveAndExitMidSet = useCallback((): boolean => {
+    if (phase !== "playing" && phase !== "passRecap") return false;
+    if (!listDataId || setBaseWordIds.length === 0) return false;
+    const hasSeen = setBaseWordIds.some((id) => id in firstAttempt);
+    if (!hasSeen) return false;
+    setProgress((p) => persistPartialSetProgress(p, listDataId, setBaseWordIds, firstAttempt));
+    return true;
+  }, [phase, listDataId, setBaseWordIds, firstAttempt]);
+
   /** Le joueur répond NON : la progression est déjà persistée, on termine la session. */
   const endSession = useCallback(() => {
     const faValues = Object.values(firstAttempt);
@@ -605,17 +668,13 @@ export function useSwipeSession(options: {
     if (listTotalWords <= 0) return 0;
 
     if (phase === "playing" && setBaseWordIds.length > 0) {
-      const liveInSet = liveWordIndexInSet(
-        setBaseWordIds.length,
-        currentPassIds.length,
-        passWordIndex,
-      );
+      const liveInSet = setBaseWordIds.filter((id) => id in firstAttempt).length;
       return Math.min(listTotalWords, wordsCompleted + liveInSet);
     }
 
     if (phase === "passRecap" && setBaseWordIds.length > 0) {
-      const knownInSet = setBaseWordIds.filter((id) => passResults[id] === true).length;
-      return Math.min(listTotalWords, wordsCompleted + knownInSet);
+      const seenInPass = setBaseWordIds.filter((id) => id in passResults).length;
+      return Math.min(listTotalWords, wordsCompleted + seenInPass);
     }
 
     return Math.min(listTotalWords, wordsCompleted);
@@ -624,13 +683,14 @@ export function useSwipeSession(options: {
     wordsCompleted,
     phase,
     setBaseWordIds,
-    currentPassIds.length,
-    passWordIndex,
+    firstAttempt,
     passResults,
   ]);
 
   return {
     phase,
+    progressReady,
+    progressStatus,
     streak,
     bestStreak,
     sessionXp,
@@ -668,6 +728,7 @@ export function useSwipeSession(options: {
     continueMoreWords,
     restartCurrentSet,
     endSession,
+    saveAndExitMidSet,
     replayAll: () => resetToTitle({ resetPersistedProgress: true }),
     resetListAndRestart,
   };
