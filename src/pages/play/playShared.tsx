@@ -556,7 +556,7 @@ export function PlayGameTitleScreen(props: {
 
   useEnterPrimaryAction(props.entryCount > 0, props.onStart);
 
-  const modeLabel = "Défi";
+  const modeLabel = "WordChest";
   const metaInHeader = props.metaInCardHeader === true;
   const titleColor = "#2d3648";
   const subColor = "#676879";

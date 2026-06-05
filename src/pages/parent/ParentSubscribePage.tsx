@@ -1,5 +1,6 @@
 import { Navigate } from "react-router-dom";
 import { Card, Typography } from "antd";
+import { LEXIGO_NAME, SKOLIA_NAME } from "../../brand";
 import { useParentAuth } from "../../auth/ParentAuthContext";
 import { PARENT_APP_PATH } from "../../routes/appPaths";
 import { ParentBillingSection } from "./ParentBillingSection";
@@ -23,8 +24,8 @@ export function ParentSubscribePage() {
           Essai terminé
         </Typography.Title>
         <Typography.Paragraph type="secondary" style={{ marginBottom: 0, marginTop: 8 }}>
-          Abonne-toi pour que ton enfant continue à réviser le vocabulaire avec Lexigo. Tes
-          données et la progression sont conservées.
+          Abonne-toi à {SKOLIA_NAME} pour que ton enfant continue à réviser le vocabulaire avec{" "}
+          {LEXIGO_NAME}. Tes données et la progression sont conservées.
         </Typography.Paragraph>
       </section>
 

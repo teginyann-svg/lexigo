@@ -19,6 +19,8 @@ import {
   playModeKeyFromPath,
   playVocabListIdFromPath,
 } from "./pages/play/playModes";
+import { vocabGamesByCategory } from "./gameCatalog";
+import { DevScreensFooterLink } from "./dev/DevScreensFooterLink";
 
 export function AppLayout() {
   const navigate = useNavigate();
@@ -60,10 +62,15 @@ export function AppLayout() {
   const breadcrumbSeparator = <span className="lexigo-app-breadcrumb-separator-dot" aria-hidden />;
 
   const playNavMenuItems = React.useMemo<MenuProps["items"]>(
-    () => [
-      { key: "defi", label: "Défi" },
-      { key: "swipe", label: "Swipe" },
-    ],
+    () =>
+      vocabGamesByCategory().map((section) => ({
+        type: "group" as const,
+        label: section.label,
+        children: section.games.map((game) => ({
+          key: game.key,
+          label: game.label,
+        })),
+      })),
     [],
   );
 
@@ -260,6 +267,7 @@ export function AppLayout() {
         >
           {SKOLIA_NAME} {version ? `v${version}` : ""}
           • © {SKOLIA_SITE_DOMAIN} by Y. Tegin. All rights reserved. {year}
+          <DevScreensFooterLink />
         </Typography.Text>
       </Layout.Footer>
     </Layout>

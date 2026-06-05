@@ -11,6 +11,19 @@ export type ListProgressSummary = {
   playedModes: ("swipe" | "defi")[];
 };
 
+export type CalculyGameActivity = {
+  gameId: string;
+  label: string;
+  detail: string;
+  updatedAt: string | null;
+};
+
+export type CalculyActivitySummary = {
+  lastActivityAt: string | null;
+  activeThisWeek: boolean;
+  games: CalculyGameActivity[];
+};
+
 export type ChildDashboardSummary = {
   childId: string;
   displayName: string;
@@ -22,6 +35,7 @@ export type ChildDashboardSummary = {
   revisedThisWeek: boolean;
   averageMasteryPct: number | null;
   lists: ListProgressSummary[];
+  calculy: CalculyActivitySummary;
 };
 
 export type ParentDashboardResponse = {

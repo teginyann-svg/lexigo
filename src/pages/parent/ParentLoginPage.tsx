@@ -8,8 +8,14 @@ import {
   readStoredParentLogin,
   writeStoredParentLogin,
 } from "../../auth/parentLoginStorage";
-import { PARENT_APP_PATH, PARENT_SIGNUP_PATH } from "../../routes/appPaths";
+import { PARENT_APP_PATH, PARENT_FORGOT_PASSWORD_PATH, PARENT_SIGNUP_PATH } from "../../routes/appPaths";
 import { isSupabaseConfigured } from "../../lib/supabaseClient";
+import {
+  parentAuthEmailPrefix,
+  parentAuthInputClassName,
+  parentAuthPasswordPrefix,
+} from "./parentAuthFieldIcons";
+import { parentAuthCardStyle } from "./parentAuthCardStyle";
 
 type LoginForm = {
   email: string;
@@ -29,7 +35,7 @@ export function ParentLoginPage() {
 
   if (!isSupabaseConfigured()) {
     return (
-      <Card style={{ width: "100%", maxWidth: 420, borderRadius: 10 }}>
+      <Card style={parentAuthCardStyle}>
         <Typography.Text type="danger">
           Supabase non configuré. Vérifie VITE_SUPABASE_URL et VITE_SUPABASE_PUBLISHABLE_KEY dans .env.
         </Typography.Text>
@@ -70,10 +76,7 @@ export function ParentLoginPage() {
   }
 
   return (
-    <Card
-      title="Connexion"
-      style={{ width: "100%", maxWidth: 420, borderRadius: 10, boxShadow: "0 4px 12px rgba(0,0,0,0.06)" }}
-    >
+    <Card title="Connexion" style={parentAuthCardStyle}>
       <Form
         form={form}
         layout="vertical"
@@ -93,14 +96,31 @@ export function ParentLoginPage() {
             { type: "email", message: "Email invalide" },
           ]}
         >
-          <Input autoComplete="email" size="large" />
+          <Input
+            autoComplete="email"
+            size="large"
+            prefix={parentAuthEmailPrefix}
+            className={parentAuthInputClassName}
+          />
         </Form.Item>
         <Form.Item
           name="password"
-          label="Mot de passe"
+          label={
+            <span className="lexigo-parent-auth-password-label">
+              <span>Mot de passe</span>
+              <Link to={PARENT_FORGOT_PASSWORD_PATH} className="lexigo-parent-auth-forgot-link">
+                Mot de passe oublié ?
+              </Link>
+            </span>
+          }
           rules={[{ required: true, message: "Mot de passe requis" }]}
         >
-          <Input.Password autoComplete="current-password" size="large" />
+          <Input.Password
+            autoComplete="current-password"
+            size="large"
+            prefix={parentAuthPasswordPrefix}
+            className={parentAuthInputClassName}
+          />
         </Form.Item>
         <Form.Item name="remember" valuePropName="checked" style={{ marginBottom: 12 }}>
           <Checkbox>Mémoriser sur cet appareil</Checkbox>

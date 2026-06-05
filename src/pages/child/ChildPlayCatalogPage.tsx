@@ -1,6 +1,6 @@
 import React from "react";
 import { Link, useParams } from "react-router-dom";
-import { Button, Card, Empty, Modal, Spin, Tag, Typography } from "antd";
+import { Card, Empty, Modal, Spin, Tag, Typography } from "antd";
 import { fetchChildPlayListsWithChildToken } from "../../api/child";
 import { useChildSession } from "../../auth/ChildSessionContext";
 import type { PlayListSummary } from "../../api/catalog";
@@ -8,6 +8,7 @@ import { formatHarmosYear } from "../parent/childConstants";
 import { CHILD_SELECT_PATH } from "../../routes/appPaths";
 import { usePlayAccess } from "../../hooks/usePlayAccess";
 import { PlayPaywallScreen } from "../play/PlayPaywallScreen";
+import { VocabGameModePicker } from "../../components/VocabGameModePicker";
 
 export function ChildPlayCatalogPage() {
   const { childId } = useParams<{ childId: string }>();
@@ -112,18 +113,7 @@ export function ChildPlayCatalogPage() {
         destroyOnClose
       >
         {pickList ? (
-          <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-            <Link to={`/defi/${encodeURIComponent(pickList.id)}`} onClick={() => setPickList(null)}>
-              <Button type="primary" block size="large">
-                Défi
-              </Button>
-            </Link>
-            <Link to={`/swipe/${encodeURIComponent(pickList.id)}`} onClick={() => setPickList(null)}>
-              <Button block size="large">
-                Swipe
-              </Button>
-            </Link>
-          </div>
+          <VocabGameModePicker listId={pickList.id} onNavigate={() => setPickList(null)} />
         ) : null}
       </Modal>
     </div>

@@ -1,5 +1,5 @@
 /**
- * Données locales Lexigo (navigateur).
+ * Données locales de jeu (navigateur) — module Lexigo et autres.
  *
  * Règle produit : aucune expiration automatique en usage normal.
  * Purge uniquement à la fermeture de compte (ou déconnexion explicite « oublier cet appareil »).

@@ -1,6 +1,7 @@
 import { Link, Outlet, useNavigate } from "react-router-dom";
 import { Button, Layout, Typography } from "antd";
 import { useChildSession } from "../../auth/ChildSessionContext";
+import { SkoliaLogoLink } from "../../components/SkoliaLogoLink";
 import { LEXIGO_REVISION_LABEL } from "../../brand";
 import { CHILD_SELECT_PATH, USER_HOME_PATH } from "../../routes/appPaths";
 
@@ -15,26 +16,22 @@ export function ChildFlowShell() {
 
   return (
     <Layout style={{ minHeight: "100vh", background: "#F6F7FB" }}>
-      <Layout.Header
-        style={{
-          background: "#ffffff",
-          borderBottom: "1px solid #E6E9EF",
-          padding: "0 24px",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-        }}
-      >
-        <Typography.Text strong style={{ fontSize: 16, color: "#323338" }}>
-          {LEXIGO_REVISION_LABEL}
-        </Typography.Text>
-        <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
+      <Layout.Header className="lexigo-account-shell-header">
+        <div className="lexigo-account-shell-header-inner">
+          <div className="lexigo-child-shell-header-brand">
+            <SkoliaLogoLink to={CHILD_SELECT_PATH} className="lexigo-account-shell-logo" />
+            <Typography.Text strong className="lexigo-child-shell-revision-label">
+              {LEXIGO_REVISION_LABEL}
+            </Typography.Text>
+          </div>
+          <div className="lexigo-account-shell-header-end">
           {session?.displayName ? (
             <Typography.Text type="secondary" style={{ fontSize: 13 }}>
               {session.displayName}
             </Typography.Text>
           ) : null}
-          <Button onClick={handleQuit}>Quitter</Button>
+            <Button onClick={handleQuit}>Quitter</Button>
+          </div>
         </div>
       </Layout.Header>
       <Layout.Content style={{ padding: "24px 16px", maxWidth: 720, margin: "0 auto", width: "100%" }}>

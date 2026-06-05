@@ -1,6 +1,13 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { SwipeListProgressPayload } from "../domain/progress";
 import { swipeListMasteryPct } from "../domain/swipeMetrics";
+import {
+  calculyActivityForAnnee,
+  isActiveThisWeek,
+  mergeActivityTimestamps,
+  type CalculyActivitySummary,
+  type GameProgressRow,
+} from "./calculyDashboardSummary";
 import { listChildren } from "./childrenService";
 import { listPlayableListsForChild } from "./childPlayListsService";
 
@@ -28,6 +35,7 @@ export type ChildDashboardSummary = {
   revisedThisWeek: boolean;
   averageMasteryPct: number | null;
   lists: ListProgressSummary[];
+  calculy: CalculyActivitySummary;
 };
 
 export type ParentDashboardResponse = {
@@ -141,6 +149,18 @@ export async function getParentDashboard(
     }
   }
 
+  let householdGameProgress: GameProgressRow[] = [];
+  const { data: gameProgressRows, error: gameProgressError } = await sb
+    .from("skolia_game_progress")
+    .select("game_id, annee, payload, updated_at")
+    .eq("user_id", parentId);
+
+  if (gameProgressError) {
+    console.warn("[dashboard] skolia_game_progress:", gameProgressError.message);
+  } else {
+    householdGameProgress = (gameProgressRows ?? []) as GameProgressRow[];
+  }
+
   const summaries: ChildDashboardSummary[] = [];
 
   for (const child of children) {
@@ -156,15 +176,21 @@ export async function getParentDashboard(
 
     lists.sort((a, b) => Date.parse(b.updatedAt) - Date.parse(a.updatedAt));
 
-    const lastActivityAt =
+    const vocabLastActivityAt =
       lists.length > 0
         ? lists.reduce((latest, l) =>
             Date.parse(l.updatedAt) > Date.parse(latest) ? l.updatedAt : latest,
           lists[0]!.updatedAt)
         : null;
 
-    const revisedThisWeek =
-      lastActivityAt !== null && Date.now() - Date.parse(lastActivityAt) <= WEEK_MS;
+    const calculy = calculyActivityForAnnee(
+      householdGameProgress,
+      String(child.harmos_year),
+      WEEK_MS,
+    );
+
+    const lastActivityAt = mergeActivityTimestamps(vocabLastActivityAt, calculy.lastActivityAt);
+    const revisedThisWeek = isActiveThisWeek(lastActivityAt, WEEK_MS);
 
     summaries.push({
       childId: child.id,
@@ -177,6 +203,7 @@ export async function getParentDashboard(
       revisedThisWeek,
       averageMasteryPct: averageMastery(lists),
       lists,
+      calculy,
     });
   }
 

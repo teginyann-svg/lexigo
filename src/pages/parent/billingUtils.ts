@@ -26,6 +26,19 @@ export function subscriptionStatusLabel(status: string): string {
   }
 }
 
+/** Abonnement ou essai encore valide (accès actif). */
+export function isSubscriptionActive(
+  status: string,
+  trialStartedAt: string | null | undefined,
+): boolean {
+  if (status === "active") return true;
+  if (status === "trialing") {
+    const days = trialDaysRemaining(trialStartedAt);
+    return days === null || days > 0;
+  }
+  return false;
+}
+
 export function needsSubscription(status: string): boolean {
   return (
     status === "none" ||

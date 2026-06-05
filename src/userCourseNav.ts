@@ -1,4 +1,6 @@
 import type { MenuProps } from "antd";
+import { LEXIGO_NAME } from "./brand";
+import { FABRIQUE_GAME, MULTIPLICATION_TOPIC, SPACE_QUEST_GAME } from "./gameCatalog";
 
 export type UserClasse = { key: string; label: string };
 
@@ -42,13 +44,25 @@ const MENU_KEY_PREFIX = {
   groupe: "groupe",
   matiere: "matiere",
   vocabulaire: "vocabulaire",
+  multiplication: "multiplication",
+  fabrique: "fabrique",
   fusee: "fusee",
 } as const;
 
 export const VOCABULAIRE_VIEW = "vocabulaire";
+export const MULTIPLICATION_VIEW = "multiplication";
+export const CALCULY_HOME_VIEW = "calculy";
+export const FABRIQUE_VIEW = "fabrique";
+export const SPACE_QUEST_HOME_VIEW = "space-quest";
 export const FUSEE_VIEW = "fusee";
 
-export type CourseView = typeof VOCABULAIRE_VIEW | typeof FUSEE_VIEW;
+export type CourseView =
+  | typeof VOCABULAIRE_VIEW
+  | typeof MULTIPLICATION_VIEW
+  | typeof CALCULY_HOME_VIEW
+  | typeof FABRIQUE_VIEW
+  | typeof SPACE_QUEST_HOME_VIEW
+  | typeof FUSEE_VIEW;
 
 function gameLeavesForMatiere(
   classeKey: string,
@@ -59,15 +73,15 @@ function gameLeavesForMatiere(
     return [
       {
         key: `${MENU_KEY_PREFIX.vocabulaire}-${classeKey}-${groupeKey}-${matiere.key}`,
-        label: "Vocabulaire",
+        label: LEXIGO_NAME,
       },
     ];
   }
   if (matiere.key === "mathematiques") {
     return [
       {
-        key: `${MENU_KEY_PREFIX.fusee}-${classeKey}-${groupeKey}-${matiere.key}`,
-        label: "Fusée Multiplication",
+        key: `${MENU_KEY_PREFIX.multiplication}-${classeKey}-${groupeKey}-${matiere.key}`,
+        label: MULTIPLICATION_TOPIC.label,
       },
     ];
   }
@@ -125,6 +139,12 @@ export function parseCoursMenuKey(key: string): UserCourseSelection | null {
   if (key.startsWith(`${MENU_KEY_PREFIX.vocabulaire}-`)) {
     return parseCoursLeafKey(key.slice(`${MENU_KEY_PREFIX.vocabulaire}-`.length));
   }
+  if (key.startsWith(`${MENU_KEY_PREFIX.multiplication}-`)) {
+    return parseCoursLeafKey(key.slice(`${MENU_KEY_PREFIX.multiplication}-`.length));
+  }
+  if (key.startsWith(`${MENU_KEY_PREFIX.fabrique}-`)) {
+    return parseCoursLeafKey(key.slice(`${MENU_KEY_PREFIX.fabrique}-`.length));
+  }
   if (key.startsWith(`${MENU_KEY_PREFIX.fusee}-`)) {
     return parseCoursLeafKey(key.slice(`${MENU_KEY_PREFIX.fusee}-`.length));
   }
@@ -136,6 +156,22 @@ export function parseCoursMenuKey(key: string): UserCourseSelection | null {
 
 export function isVocabulaireView(searchParams: URLSearchParams): boolean {
   return searchParams.get("view")?.trim() === VOCABULAIRE_VIEW;
+}
+
+export function isMultiplicationView(searchParams: URLSearchParams): boolean {
+  return searchParams.get("view")?.trim() === MULTIPLICATION_VIEW;
+}
+
+export function isCalculyHomeView(searchParams: URLSearchParams): boolean {
+  return searchParams.get("view")?.trim() === CALCULY_HOME_VIEW;
+}
+
+export function isFabriqueView(searchParams: URLSearchParams): boolean {
+  return searchParams.get("view")?.trim() === FABRIQUE_VIEW;
+}
+
+export function isSpaceQuestHomeView(searchParams: URLSearchParams): boolean {
+  return searchParams.get("view")?.trim() === SPACE_QUEST_HOME_VIEW;
 }
 
 export function isFuseeView(searchParams: URLSearchParams): boolean {
@@ -176,6 +212,10 @@ export function formatCourseSelectionLabel(selection: UserCourseSelection): stri
 
 export function viewForMenuKey(key: string): CourseView | undefined {
   if (key.startsWith(`${MENU_KEY_PREFIX.vocabulaire}-`)) return VOCABULAIRE_VIEW;
+  if (key.startsWith(`${MENU_KEY_PREFIX.multiplication}-`)) return MULTIPLICATION_VIEW;
+  if (key.startsWith(`${MENU_KEY_PREFIX.fabrique}-`)) return FABRIQUE_VIEW;
   if (key.startsWith(`${MENU_KEY_PREFIX.fusee}-`)) return FUSEE_VIEW;
   return undefined;
 }
+
+export { FABRIQUE_GAME, SPACE_QUEST_GAME };

@@ -1,22 +1,25 @@
 /**
- * Modes de jeu — designs **séparés** (ne pas mélanger les styles sans nouveau scope CSS).
+ * Modes de jeu vocabulaire — designs **séparés** (ne pas mélanger les styles sans nouveau scope CSS).
  *
- * | Mode      | Route     | Fond `AppLayout` | Coque carte   |
- * |-----------|-----------|------------------|---------------|
- * | **Défi**  | `/defi/`  | Nuit             | Violet / bleu |
- * | **Swipe** | `/swipe/` | Brand léger      | Carte blanche |
+ * | Jeu         | Catégorie | Route     | Fond `AppLayout` |
+ * |-------------|-----------|-----------|------------------|
+ * | **WordChest** | Tester  | `/defi/`  | Nuit             |
+ * | **Swipe**     | Apprendre | `/swipe/` | Brand léger      |
  *
  * `/play/:id` redirige vers `/swipe/:id` (ancien lien flashcards).
  *
  * Classes sur la carte externe : {@link PLAY_CARD_MODE_CLASS}.
  */
 
-export const PLAY_MODES = [
-  { key: "defi", label: "Défi", pathPrefix: "/defi/" },
-  { key: "swipe", label: "Swipe", pathPrefix: "/swipe/" },
-] as const;
+import { VOCAB_GAMES, type VocabPlayModeKey } from "../../gameCatalog";
 
-export type PlayModeKey = (typeof PLAY_MODES)[number]["key"];
+export const PLAY_MODES = VOCAB_GAMES.map((g) => ({
+  key: g.key,
+  label: g.label,
+  pathPrefix: g.pathPrefix,
+}));
+
+export type PlayModeKey = VocabPlayModeKey;
 
 export const PLAY_CARD_MODE_CLASS = {
   defiOuter: "lexigo-play-card--defi-outer",

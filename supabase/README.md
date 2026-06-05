@@ -6,6 +6,16 @@
 2. **SQL Editor** → coller `supabase/migrations/001_lexigo_platform_schema.sql` → **Run**
 3. Vérifier : `npm run verify:supabase`
 
+## Progression jeux (Calculy, Fusée)
+
+4. **SQL Editor** → coller `supabase/migrations/002_skolia_game_progress.sql` → **Run**
+5. `npm run verify:supabase` doit afficher `✓ skolia_game_progress`
+
+## Super admin
+
+6. **SQL Editor** → `supabase/migrations/003_super_admin_role.sql` → **Run**
+7. Promouvoir un compte : `npm run set-super-admin -- email@exemple.com`
+
 ## Étape 2 : migrer les listes
 
 Prérequis : `SUPABASE_URL` + `SUPABASE_SERVICE_ROLE_KEY` dans `.env`.
@@ -30,5 +40,8 @@ Force `server/data/lists.json` même si Supabase est configuré.
 | Fichier | Rôle |
 |---------|------|
 | `migrations/001_lexigo_platform_schema.sql` | Schéma MVP + RLS |
+| `migrations/002_skolia_game_progress.sql` | Progression jeux (`fabrique-tables`, `fusee`, …) |
+| `migrations/003_super_admin_role.sql` | Rôle `super_admin` sur `profiles` |
+| `../scripts/set-super-admin.mjs` | Promotion compte super admin |
 | `../scripts/verify-supabase-schema.mjs` | Vérif étape 1 |
 | `../scripts/migrate-lists-to-db.mjs` | Migration étape 2 |

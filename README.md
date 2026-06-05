@@ -27,6 +27,8 @@ App sur **`http://localhost:5173`**. En dev, le routeur utilise des **URLs sans 
 
 Setup Supabase / Stripe : [`docs/etape-0-comptes-et-outils.md`](docs/etape-0-comptes-et-outils.md).
 
+Intégration espace parent (connexion, mot de passe oublié, redirects Supabase) : [`docs/integration-espace-parent-skolia.md`](docs/integration-espace-parent-skolia.md).
+
 ## Production (skolia.ch)
 
 Build et déploiement Infomaniak (nginx + Node + Supabase + Stripe) :
@@ -67,11 +69,17 @@ Voir `.env.example`. Principales :
 
 ## Fonctionnalités
 
-- **Skolia** : espace parent (`/app`), profils enfants, abonnement Stripe, catalogue cours.
+- **Skolia** : espace parent (`/login`, `/app`), mot de passe oublié / réinitialisation, profils enfants, abonnement Stripe, catalogue cours.
 - **Lexigo** : listes de vocabulaire, **Défi** (saisie), **Swipe** (glisser).
-- **Fusée Multiplication** : jeu maths (`/math/fusee`), progression serveur si parent connecté.
+- **Tables de multiplication** (menu Cours → Mathématiques) :
+  - **Hub** (`?view=multiplication`) — **Calculy** (apprendre) et **Space Quest** (réviser).
+  - **Calculy** (`?view=calculy`) — landing hero → catalogue **Fabrique** (`?view=fabrique`) : tables 2–12 selon la classe, 3 niveaux par table (`/math/fabrique?table=&tier=&annee=`).
+  - **Space Quest** (`?view=space-quest`) — landing hero → catalogue missions (`?view=fusee`) → mission (`/math/fusee?niveau=&annee=`) → jeu (`&play=1`). Cockpit spatial, barre d’énergie, trajectoire, atterrissage.
+- **Progression maths** : API `fabrique-tables` + `fusee-multiplication` si parent connecté ; repli `localStorage` sinon.
 - **Règles de correction** (`answerGrading.ts`) : accents (fr, de, en, it, lat), casse optionnelle.
 - **Import** : texte, TXT/CSV/TSV/JSON, PDF (texte extractible).
+
+En dev : **`/dev/screens`** — liens vers les écrans principaux (accueil, hubs, jeux, parent).
 
 ## Scripts
 
@@ -83,6 +91,7 @@ Voir `.env.example`. Principales :
 | `npm run server` | API production |
 | `npm run sync:hardcoded-lists` | Snapshot `lists.json` → `public/` (fallback si API absente) |
 | `npm run build:game-only` | Build Lexigo seul (`VITE_GAME_ONLY=1`, usage dev) |
+| `npm run set-super-admin` | Promouvoir un compte parent en super-admin (Supabase) |
 | `npm run export:desktop` | ZIP du dépôt sur le Bureau |
 
 ## Stockage

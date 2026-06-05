@@ -14,6 +14,7 @@ import {
   viewForMenuKey,
 } from "./userCourseNav";
 import { SkoliaLogoLink } from "./components/SkoliaLogoLink";
+import { DevScreensFooterLink } from "./dev/DevScreensFooterLink";
 import { SKOLIA_SITE_DOMAIN } from "./brand";
 import { CHILD_SELECT_PATH } from "./routes/appPaths";
 
@@ -96,7 +97,10 @@ export function UserAppShell() {
       </Layout.Content>
 
       <Layout.Footer className="lexigo-user-shell-footer">
-        <span className="lexigo-user-shell-footer-text">{SKOLIA_SITE_DOMAIN} · {year}</span>
+        <span className="lexigo-user-shell-footer-text">
+          © {year} {SKOLIA_SITE_DOMAIN}
+          <DevScreensFooterLink />
+        </span>
       </Layout.Footer>
     </Layout>
   );

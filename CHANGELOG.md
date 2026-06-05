@@ -8,6 +8,13 @@ Format: `MAJOR.MINOR.PATCH` (SemVer).
 
 ### Added
 
+- **Hub tables de multiplication** (`?view=multiplication`) : cartes **Calculy** et **Space Quest** avec mascottes ; parcours par classe (`src/math/multiplicationCourse.ts`, `src/gameCatalog.ts`).
+- **Calculy** : landing hero (`?view=calculy`) → catalogue Fabrique (`?view=fabrique`) ; jeu **Fabrique** (`/math/fabrique`) — observation, construction, quiz ; API progression `fabrique-tables` ; assets `public/calculy/`.
+- **Space Quest** : landing hero (`?view=space-quest`) → catalogue missions (`?view=fusee`) → landing mission (`/math/fusee`) → jeu (`&play=1`) ; cockpit HUD, viewport voyage, énergie, ceinture d’astéroïdes, atterrissage ; assets `public/space-quest/`.
+- **Auth parent** : mot de passe oublié / réinitialisation (`/login/forgot`, `/login/reset-password`) ; doc [`docs/integration-espace-parent-skolia.md`](docs/integration-espace-parent-skolia.md).
+- **Rôles** : super-admin (`003_super_admin_role.sql`, `npm run set-super-admin`) ; accès jeu depuis le profil parent.
+- **Dev** : page **`/dev/screens`** — catalogue de liens vers les écrans (cours, hubs, jeux, parent).
+- **Vocabulaire** : sélecteur de mode (**Défi** / **Swipe**) sur le catalogue (`VocabGameModePicker`).
 - **Skolia / skolia.ch** : marque (`src/brand.ts`), logo, footers ; docs déploiement [`docs/deploiement-infomaniak.md`](docs/deploiement-infomaniak.md) et pas-à-pas [`docs/guide-pas-a-pas-skolia-ch.md`](docs/guide-pas-a-pas-skolia-ch.md).
 - **Parcours enfant** : sélection profil + PIN (`/child/select`, `/child/pin`) ; session enfant signée (`childSessionToken`) ; catalogue jouable filtré par année / matières ; sync foyer parent (`householdStorage`, `HouseholdSync`).
 - **Progression serveur** : API **`GET` / `PUT /api/progress`** (Swipe + Défi) ; table `lexigo_progress` ; repli `localStorage` si hors session enfant.
@@ -20,7 +27,10 @@ Format: `MAJOR.MINOR.PATCH` (SemVer).
 
 ### Changed
 
-- **README** : recentré Skolia / skolia.ch, scripts prod, lien guides déploiement.
+- **Catalogues maths** : en-tête titre + tag sur une ligne (tag à droite) ; retrait du libellé de classe redondant sous le titre.
+- **Hub multiplication** : mascottes Calculy / fusée alignées en hauteur (`112px`) sur les cartes.
+- **Fusée / Space Quest** : refonte gameplay (paliers d’altitude, évaluation de mission, cache progression) ; dashboard cockpit à la place de l’ancienne carte simple.
+- **README** : recentré Skolia / skolia.ch, hub multiplication, scripts prod, lien guides déploiement.
 - **TrialBanner** : rappels in-app J-3 / J-1 (alerte + lien abonnement) ; emails automatiques non branchés (optionnel MVP).
 
 - **Plateforme parents (MVP, étapes 0–4)** : schéma PostgreSQL Supabase (`profiles`, `children`, `student_profiles`, `lexigo_lists`, `child_list_assignments`, `lexigo_progress`) — migration `supabase/migrations/001_lexigo_platform_schema.sql` ; scripts **`npm run verify:supabase`**, **`npm run migrate:lists-to-db`**.

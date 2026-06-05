@@ -1,4 +1,5 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { isSuperAdminRole } from "../lib/profileRoles";
 import type { SwipeListProgressPayload } from "../domain/progress";
 
 export type PlayProgressRow = {
@@ -78,12 +79,16 @@ export async function getPlayAccessForParent(
 ): Promise<PlayAccessResult> {
   const { data, error } = await sb
     .from("profiles")
-    .select("subscription_status, trial_started_at")
+    .select("subscription_status, trial_started_at, role")
     .eq("id", parentId)
     .maybeSingle();
 
   if (error) throw new Error(error.message);
   if (!data) return { canPlay: false, reason: "profile_not_found" };
+
+  if (isSuperAdminRole(data.role)) {
+    return { canPlay: true, reason: "super_admin" };
+  }
 
   if (data.subscription_status === "active") {
     return { canPlay: true };

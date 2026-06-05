@@ -3,10 +3,14 @@ import { Alert, Breadcrumb, Button, Card, Spin, Tag, Typography } from "antd";
 import { HomeOutlined, RocketOutlined } from "@ant-design/icons";
 import { useParentAuth } from "../../auth/ParentAuthContext";
 import { FUSEE_LEVELS } from "../../math/fusee/fuseeLevels";
+import { getMultiplicationCourse } from "../../math/multiplicationCourse";
 import { useFuseeProgressLoader } from "../../math/fusee/useFuseeSession";
 import { useUserCourseSelection } from "../../userCourseSelectionContext";
 import { USER_GROUPES } from "../../userCourseNav";
 import { PARENT_LOGIN_PATH } from "../../routes/appPaths";
+import { getGameCategoryLabel, MULTIPLICATION_TOPIC, SPACE_QUEST_GAME } from "../../gameCatalog";
+import { multiplicationHubSearchParams } from "./multiplicationNav";
+import { MathCatalogCardAccent, mathCatalogAccentColor } from "./MathCatalogCardAccent";
 
 export function MathCatalogView() {
   const selection = useUserCourseSelection();
@@ -17,6 +21,10 @@ export function MathCatalogView() {
   const groupeLabel =
     USER_GROUPES.find((g) => g.key === selection?.groupe.key)?.label ?? selection?.groupe.label;
 
+  const hubParams = selection ? multiplicationHubSearchParams(selection) : null;
+  const course = getMultiplicationCourse(annee);
+  const fuseeLevels = FUSEE_LEVELS.filter((level) => course.fuseeLevelIds.includes(level.id));
+
   return (
     <div className="lexigo-math-catalog">
       <Breadcrumb
@@ -26,17 +34,32 @@ export function MathCatalogView() {
           { title: selection?.classe.label },
           { title: groupeLabel },
           { title: selection?.matiere.label },
-          { title: "Fusée Multiplication" },
+          {
+            title: hubParams ? (
+              <Link to={{ pathname: "/", search: `?${hubParams.toString()}` }}>
+                {MULTIPLICATION_TOPIC.label}
+              </Link>
+            ) : (
+              MULTIPLICATION_TOPIC.label
+            ),
+          },
+          { title: SPACE_QUEST_GAME.label },
         ]}
       />
 
       <div className="lexigo-math-catalog-header">
-        <Typography.Title level={2} style={{ margin: 0 }}>
-          Fusée Multiplication
-        </Typography.Title>
+        <div className="lexigo-math-catalog-header-title-row">
+          <Typography.Title level={2} style={{ margin: 0 }}>
+            {SPACE_QUEST_GAME.label}
+          </Typography.Title>
+          <Tag>{getGameCategoryLabel(SPACE_QUEST_GAME.category)}</Tag>
+        </div>
         <Typography.Text type="secondary">
-          Tables de multiplication · {selection?.classe.label}
+          {SPACE_QUEST_GAME.subtitle}
         </Typography.Text>
+        <Typography.Paragraph type="secondary" style={{ margin: "8px 0 0", fontSize: 13 }}>
+          {course.description}
+        </Typography.Paragraph>
       </div>
 
       {!session ? (
@@ -58,7 +81,7 @@ export function MathCatalogView() {
         </div>
       ) : (
         <div className="lexigo-math-catalog-grid">
-          {FUSEE_LEVELS.map((level) => {
+          {fuseeLevels.map((level) => {
             const best = progress?.bestScores[String(level.id)];
             const done = progress?.levelsCompleted.includes(level.id);
             const playUrl = `/math/fusee?${new URLSearchParams({
@@ -73,29 +96,36 @@ export function MathCatalogView() {
                 bordered={false}
                 styles={{ body: { padding: 20 } }}
               >
-                <div className="lexigo-math-catalog-card-inner">
-                  <div className="lexigo-math-catalog-card-meta">
-                    <Typography.Text type="secondary">Niveau {level.id}</Typography.Text>
-                    <Typography.Title level={4} style={{ margin: "4px 0 0" }}>
-                      {level.title}
-                    </Typography.Title>
-                    <Typography.Text type="secondary">{level.subtitle}</Typography.Text>
-                    <Typography.Paragraph type="secondary" style={{ margin: "8px 0 0", fontSize: 13 }}>
-                      Objectif : {level.targetAltitude} m
-                    </Typography.Paragraph>
-                    {done ? (
-                      <Tag color="#00C875" style={{ marginTop: 8 }}>
-                        Terminé{best != null ? ` · ${best} pts` : ""}
-                      </Tag>
-                    ) : best != null ? (
-                      <Tag style={{ marginTop: 8 }}>Meilleur score : {best}</Tag>
-                    ) : null}
+                <div className="lexigo-math-catalog-card-inner lexigo-math-catalog-card-inner--with-accent">
+                  <div className="lexigo-math-catalog-card-main">
+                    <div className="lexigo-math-catalog-card-meta">
+                      <Typography.Text type="secondary">Niveau {level.id}</Typography.Text>
+                      <Typography.Title level={4} style={{ margin: "4px 0 0" }}>
+                        {level.title}
+                      </Typography.Title>
+                      <Typography.Text type="secondary">{level.subtitle}</Typography.Text>
+                      <Typography.Paragraph type="secondary" style={{ margin: "8px 0 0", fontSize: 13 }}>
+                        Destination : {level.destinationLabel}
+                      </Typography.Paragraph>
+                      {done ? (
+                        <Tag color="#00C875" style={{ marginTop: 8 }}>
+                          Terminé{best != null ? ` · ${best} pts` : ""}
+                        </Tag>
+                      ) : best != null ? (
+                        <Tag style={{ marginTop: 8 }}>Meilleur score : {best}</Tag>
+                      ) : null}
+                    </div>
+                    <Link to={playUrl}>
+                      <Button type="primary" icon={<RocketOutlined />} size="large">
+                        Jouer
+                      </Button>
+                    </Link>
                   </div>
-                  <Link to={playUrl}>
-                    <Button type="primary" icon={<RocketOutlined />} size="large">
-                      Jouer
-                    </Button>
-                  </Link>
+                  <MathCatalogCardAccent
+                    value={level.id}
+                    tone={done ? "success" : "active"}
+                    color={mathCatalogAccentColor(level.id - 1)}
+                  />
                 </div>
               </Card>
             );

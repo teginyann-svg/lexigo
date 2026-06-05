@@ -367,7 +367,7 @@ export function PlayDefiPage() {
       ? ""
       : entries.length > 0 && phase === "playing" && current
         ? `Question ${idx + 1}/${totalCards}`
-        : data.title || "Défi";
+        : data.title || "WordChest";
   const playCardHeaderAfter =
     phase === "summary"
       ? PLAY_CARD_SUMMARY_SUBTITLE

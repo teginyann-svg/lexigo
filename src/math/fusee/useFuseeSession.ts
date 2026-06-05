@@ -9,6 +9,10 @@ import {
 import type { FuseeGameState, FuseeProgressPayload } from "./fuseeTypes";
 import { emptyFuseeProgress } from "./fuseeGame";
 import { fetchFuseeProgress, putFuseeProgress } from "../../api/fuseeProgress";
+import {
+  getCachedFuseeProgress,
+  setCachedFuseeProgress,
+} from "./fuseeProgressCache";
 
 type UseFuseeSessionOptions = {
   levelId: number;
@@ -49,6 +53,7 @@ export function useFuseeSession({
       if (!session) return;
       if (saveTimer.current) clearTimeout(saveTimer.current);
       saveTimer.current = setTimeout(() => {
+        setCachedFuseeProgress(session.user.id, annee, next);
         void putFuseeProgress(session, annee, next).catch((e) => {
           console.warn("[fusee] save progress:", e instanceof Error ? e.message : e);
         });
@@ -101,21 +106,50 @@ export function useFuseeSession({
 }
 
 export function useFuseeProgressLoader(annee: string, session: Session | null) {
-  const [progress, setProgress] = React.useState<FuseeProgressPayload | null>(null);
-  const [loading, setLoading] = React.useState(Boolean(session));
+  const userId = session?.user.id;
+  const [progress, setProgress] = React.useState<FuseeProgressPayload | null>(() =>
+    userId ? (getCachedFuseeProgress(userId, annee) ?? null) : null,
+  );
+  const [loading, setLoading] = React.useState(() =>
+    Boolean(session && userId && !getCachedFuseeProgress(userId, annee)),
+  );
 
   React.useEffect(() => {
-    if (!session) {
+    if (!session || !userId) {
       setProgress(null);
       setLoading(false);
       return;
     }
-    setLoading(true);
+
+    const cached = getCachedFuseeProgress(userId, annee);
+    if (cached) {
+      setProgress(cached);
+      setLoading(false);
+    } else {
+      setLoading(true);
+    }
+
+    let cancelled = false;
     void fetchFuseeProgress(session, annee)
-      .then((row) => setProgress(row.payload))
-      .catch(() => setProgress(emptyFuseeProgress()))
-      .finally(() => setLoading(false));
-  }, [annee, session]);
+      .then((row) => {
+        if (cancelled) return;
+        setCachedFuseeProgress(userId, annee, row.payload);
+        setProgress(row.payload);
+      })
+      .catch(() => {
+        if (cancelled) return;
+        const fallback = emptyFuseeProgress();
+        setCachedFuseeProgress(userId, annee, fallback);
+        setProgress(fallback);
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [annee, session, userId]);
 
   return { progress, loading };
 }

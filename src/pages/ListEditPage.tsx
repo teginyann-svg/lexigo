@@ -40,6 +40,7 @@ import {
 import type { CorrectionRules, VocabEntry, VocabList } from "../api/types";
 import { getList, patchList } from "../api/lists";
 import { ADMIN_HOME_PATH } from "../routes/appPaths";
+import { SCHOOL_YEAR_OPTIONS } from "../schoolYears";
 import { useBreadcrumbOverride } from "../breadcrumbContext";
 
 const SUBJECT_OPTIONS = ["Français", "Allemand", "Anglais", "Italien", "Latin", "Autre"] as const;
@@ -849,11 +850,12 @@ export function ListEditPage() {
                     style={{ flex: "1 1 calc(33.333% - 8px)", minWidth: 220 }}
                   >
                     <Select
-                      options={["6", "7", "8", "9", "10", "11", "Gymnase"].map((v) => ({ value: v, label: v }))}
+                      options={SCHOOL_YEAR_OPTIONS}
                       placeholder="Choisir…"
                       disabled={busy}
                       onChange={(value) => void save({ annee: value ?? "" })}
                       allowClear
+                      optionFilterProp="label"
                     />
                   </Form.Item>
                   <Form.Item label="Classe" name="classe" style={{ flex: "1 1 calc(33.333% - 8px)", minWidth: 220 }}>

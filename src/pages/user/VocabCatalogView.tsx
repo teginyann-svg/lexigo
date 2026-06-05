@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { App, Breadcrumb, Button, Card, Empty, Modal, Spin, Typography } from "antd";
+import { App, Breadcrumb, Card, Empty, Modal, Spin, Typography } from "antd";
 import { HomeOutlined } from "@ant-design/icons";
 import type { VocabList } from "../../api/types";
+import { LEXIGO_NAME } from "../../brand";
 import { listLists } from "../../api/lists";
 import { bundledPublicUrl } from "../../bundledPublicUrl";
 import { useUserCourseSelection } from "../../userCourseSelectionContext";
@@ -17,6 +18,7 @@ import {
 } from "./vocabCatalogChapters";
 import { buildChapterListIdMap } from "./resolveChapterList";
 import { isRecapTestReady } from "./recapTest";
+import { VocabGameModePicker } from "../../components/VocabGameModePicker";
 
 function catalogCoverSrcSet(coverFile: string): { src: string; srcSet: string } {
   const base = coverFile.replace(/\.jpe?g$/i, "");
@@ -131,7 +133,7 @@ export function VocabCatalogView() {
             { title: selection.classe.label },
             { title: groupeLabel },
             { title: selection.matiere.label },
-            { title: <span className="lexigo-vocab-catalog-breadcrumb-current">Vocabulaire</span> },
+            { title: <span className="lexigo-vocab-catalog-breadcrumb-current">{LEXIGO_NAME}</span> },
           ]}
         />
         <div className="lexigo-vocab-catalog-divider" aria-hidden />
@@ -170,16 +172,11 @@ export function VocabCatalogView() {
         destroyOnClose
       >
         {pickList ? (
-          <div className="lexigo-vocab-catalog-play-actions">
-            <Link to={`/defi/${encodeURIComponent(pickList.id)}`} onClick={() => setPickList(null)}>
-              <Button type="primary" block>
-                WordChest (défi pirate)
-              </Button>
-            </Link>
-            <Link to={`/swipe/${encodeURIComponent(pickList.id)}`} onClick={() => setPickList(null)}>
-              <Button block>Swipe</Button>
-            </Link>
-          </div>
+          <VocabGameModePicker
+            className="lexigo-vocab-catalog-play-actions"
+            listId={pickList.id}
+            onNavigate={() => setPickList(null)}
+          />
         ) : null}
       </Modal>
     </div>

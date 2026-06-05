@@ -17,7 +17,9 @@ import {
   PARENT_SUBSCRIBE_PATH,
   PARENT_CHILDREN_NEW_PATH,
   PARENT_CHILDREN_PATH,
+  PARENT_FORGOT_PASSWORD_PATH,
   PARENT_LOGIN_PATH,
+  PARENT_RESET_PASSWORD_PATH,
   PARENT_SIGNUP_PATH,
   CHILD_SELECT_PATH,
   USER_HOME_PATH,
@@ -43,6 +45,12 @@ const ParentLoginPage = lazyWithRetry(() =>
 );
 const ParentSignupPage = lazyWithRetry(() =>
   import("./pages/parent/ParentSignupPage").then((m) => ({ default: m.ParentSignupPage })),
+);
+const ParentForgotPasswordPage = lazyWithRetry(() =>
+  import("./pages/parent/ParentForgotPasswordPage").then((m) => ({ default: m.ParentForgotPasswordPage })),
+);
+const ParentResetPasswordPage = lazyWithRetry(() =>
+  import("./pages/parent/ParentResetPasswordPage").then((m) => ({ default: m.ParentResetPasswordPage })),
 );
 const ParentAuthShell = lazyWithRetry(() =>
   import("./pages/parent/ParentAuthShell").then((m) => ({ default: m.ParentAuthShell })),
@@ -79,6 +87,12 @@ const RequirePlayAccess = lazyWithRetry(() =>
 );
 const FuseeMultiplicationPage = lazyWithRetry(() =>
   import("./pages/math/FuseeMultiplicationPage").then((m) => ({ default: m.FuseeMultiplicationPage })),
+);
+const FabriqueTablesPage = lazyWithRetry(() =>
+  import("./pages/math/FabriqueTablesPage").then((m) => ({ default: m.FabriqueTablesPage })),
+);
+const DevScreensPage = lazyWithRetry(() =>
+  import("./pages/dev/DevScreensPage").then((m) => ({ default: m.DevScreensPage })),
 );
 
 /** Anciens liens `/play/:id` (flashcards) et `/apword/:id` → Swipe. */
@@ -171,10 +185,12 @@ export function App() {
         <HouseholdSync />
         <Suspense fallback={routeFallback}>
           <Routes>
-            <Route element={<RedirectIfAuthed />}>
-              <Route element={<ParentAuthShell />}>
+            <Route element={<ParentAuthShell />}>
+              <Route path={PARENT_RESET_PASSWORD_PATH} element={<ParentResetPasswordPage />} />
+              <Route element={<RedirectIfAuthed />}>
                 <Route path={PARENT_LOGIN_PATH} element={<ParentLoginPage />} />
                 <Route path={PARENT_SIGNUP_PATH} element={<ParentSignupPage />} />
+                <Route path={PARENT_FORGOT_PASSWORD_PATH} element={<ParentForgotPasswordPage />} />
               </Route>
             </Route>
 
@@ -198,11 +214,15 @@ export function App() {
             <Route element={<UserAppShell />}>
               <Route path={USER_HOME_PATH} element={<GameHomePage />} />
               <Route path="/math/fusee" element={<FuseeMultiplicationPage />} />
+              <Route path="/math/fabrique" element={<FabriqueTablesPage />} />
             </Route>
             <Route element={<AppLayout />}>
               {adminRoutes}
               {playRoutes}
             </Route>
+            {import.meta.env.DEV ? (
+              <Route path="/dev/screens" element={<DevScreensPage />} />
+            ) : null}
             <Route path="*" element={<Navigate to={USER_HOME_PATH} replace />} />
           </Routes>
         </Suspense>

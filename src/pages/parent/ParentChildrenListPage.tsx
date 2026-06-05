@@ -23,6 +23,7 @@ import {
 } from "./childConstants";
 import { PARENT_CHILDREN_NEW_PATH } from "../../routes/appPaths";
 import { ChildAvailableListsSection } from "./ChildAvailableListsSection";
+import { ChildSlotAvatars } from "./ChildSlotAvatars";
 
 type PinForm = { pin: string; pin_confirm: string };
 
@@ -91,7 +92,7 @@ export function ParentChildrenListPage() {
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
-      <section style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 16 }}>
+      <section style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 16 }}>
         <div>
           <Typography.Title level={2} style={{ margin: 0 }}>
             Enfants
@@ -100,17 +101,20 @@ export function ParentChildrenListPage() {
             {activeCount} / {MAX_ACTIVE_CHILDREN} actifs
           </Typography.Text>
         </div>
-        {canAdd ? (
-          <Link to={PARENT_CHILDREN_NEW_PATH}>
-            <Button type="primary" icon={<PlusOutlined />}>
+        <div style={{ display: "flex", alignItems: "center", gap: 16, flexShrink: 0 }}>
+          <ChildSlotAvatars children={children} />
+          {canAdd ? (
+            <Link to={PARENT_CHILDREN_NEW_PATH}>
+              <Button type="primary" icon={<PlusOutlined />}>
+                Ajouter
+              </Button>
+            </Link>
+          ) : (
+            <Button type="primary" icon={<PlusOutlined />} disabled title="Limite de 3 enfants actifs">
               Ajouter
             </Button>
-          </Link>
-        ) : (
-          <Button type="primary" icon={<PlusOutlined />} disabled title="Limite de 3 enfants actifs">
-            Ajouter
-          </Button>
-        )}
+          )}
+        </div>
       </section>
 
       {loadError ? (

@@ -97,6 +97,8 @@
    - **Confirm email** : tu peux laisser **activé** (plus propre) ou **désactivé** en dev pour aller plus vite — réactive avant la bêta publique.
    - **Secure email change** : activé.
 
+**Mot de passe oublié** (front : `/login/forgot` → email → `/login/reset-password`) : voir le guide détaillé [`integration-espace-parent-skolia.md`](integration-espace-parent-skolia.md) (redirect URLs Supabase obligatoires).
+
 ### 3.2 Modèle d’inscription parent
 
 - Un parent = un compte `auth.users` Supabase.
@@ -126,6 +128,8 @@ http://localhost:5173
 http://localhost:5173/**
 http://127.0.0.1:5173
 http://127.0.0.1:5173/**
+http://localhost:5173/login/reset-password
+http://127.0.0.1:5173/login/reset-password
 ```
 
 4. **Production** ([skolia.ch](https://skolia.ch)) — ajoute aussi :
@@ -133,11 +137,14 @@ http://127.0.0.1:5173/**
 ```
 https://skolia.ch
 https://skolia.ch/**
+https://skolia.ch/login/reset-password
 ```
 
 5. **Site URL** en production : `https://skolia.ch` (tu peux laisser localhost pour le dev et basculer au déploiement, ou utiliser deux environnements Supabase).
 
-Sans ces URLs, la connexion après inscription peut échouer avec une erreur de redirect.
+Sans ces URLs, la connexion après inscription ou le **lien « mot de passe oublié »** peut échouer (redirect refusé par Supabase).
+
+Checklist complète espace parent : [`integration-espace-parent-skolia.md`](integration-espace-parent-skolia.md).
 
 ---
 

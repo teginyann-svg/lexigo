@@ -1,7 +1,8 @@
 import { Link } from "react-router-dom";
+import { appAssetUrl } from "../appBaseUrl";
 import { SKOLIA_NAME } from "../brand";
 
-const LOGO_SRC = "/brand/skolia-logo.png";
+const LOGO_SRC = appAssetUrl("brand/skolia-logo.png");
 
 type SkoliaLogoLinkProps = {
   to?: string;

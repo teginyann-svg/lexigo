@@ -8,12 +8,16 @@ export function factKey(a: number, b: number): string {
   return `${a}x${b}`;
 }
 
+function pickTable(tables: readonly number[], rng: () => number): number {
+  const i = Math.floor(rng() * tables.length);
+  return tables[i] ?? tables[0] ?? 1;
+}
+
 export function genererQuestion(
-  minTable: number,
-  maxTable: number,
+  tables: readonly number[],
   rng: () => number = Math.random,
 ): FuseeQuestion {
-  const a = Math.floor(rng() * (maxTable - minTable + 1)) + minTable;
+  const a = pickTable(tables, rng);
   const b = Math.floor(rng() * 12) + 1;
   return { a, b, answer: a * b };
 }
@@ -49,13 +53,16 @@ function shuffle<T>(items: T[], rng: () => number): T[] {
   return copy;
 }
 
+function isTableInMission(tables: readonly number[], table: number): boolean {
+  return tables.includes(table);
+}
+
 export function pickQuestion(
-  minTable: number,
-  maxTable: number,
+  tables: readonly number[],
   errors: FuseeErrorEntry[],
   rng: () => number = Math.random,
 ): FuseeQuestion {
-  const pool = errors.filter((e) => e.count > 0);
+  const pool = errors.filter((e) => e.count > 0 && isTableInMission(tables, e.a));
   if (pool.length > 0 && rng() < 0.7) {
     const totalWeight = pool.reduce((sum, e) => sum + e.count * FUSEE_ERROR_WEIGHT, 0);
     let roll = rng() * totalWeight;
@@ -68,7 +75,7 @@ export function pickQuestion(
     const last = pool[pool.length - 1];
     return { a: last.a, b: last.b, answer: last.a * last.b };
   }
-  return genererQuestion(minTable, maxTable, rng);
+  return genererQuestion(tables, rng);
 }
 
 export function bumpError(errors: FuseeErrorEntry[], a: number, b: number): FuseeErrorEntry[] {

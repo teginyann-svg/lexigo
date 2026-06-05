@@ -158,9 +158,13 @@ npm install @supabase/supabase-js
 |-------|------|------|
 | `/signup` | `ParentSignupPage` | Inscription email + MDP |
 | `/login` | `ParentLoginPage` | Connexion |
+| `/login/forgot` | `ParentForgotPasswordPage` | Mot de passe oublié (email) |
+| `/login/reset-password` | `ParentResetPasswordPage` | Nouveau mot de passe (lien email) |
 | `/app` | `ParentAppLayout` | Shell parent (protégé) |
 
 Utilise **Ant Design** : `Form`, `Input`, `Button`, messages d’erreur Supabase traduits en français.
+
+**Intégration complète** (redirects Supabase, checklist, dépannage) : [`integration-espace-parent-skolia.md`](integration-espace-parent-skolia.md).
 
 ### 3.3 Protection des routes
 

@@ -33,6 +33,7 @@ const tables = [
   "lexigo_lists",
   "child_list_assignments",
   "lexigo_progress",
+  "skolia_game_progress",
 ];
 
 let failed = false;
@@ -64,9 +65,13 @@ if (countErr) {
 }
 
 if (failed) {
-  console.error("\nÉtape 1 incomplète : exécute supabase/migrations/001_lexigo_platform_schema.sql dans SQL Editor.");
+  console.error(
+    "\nSchéma incomplet : exécute dans SQL Editor :\n" +
+      "  - supabase/migrations/001_lexigo_platform_schema.sql\n" +
+      "  - supabase/migrations/002_skolia_game_progress.sql",
+  );
   process.exit(1);
 }
 
-console.log("\n✅ Schéma OK (étape 1).");
+console.log("\n✅ Schéma OK (étapes 1 + progression jeux Calculy/Fusée).");
 process.exit(0);

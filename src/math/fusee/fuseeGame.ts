@@ -1,27 +1,30 @@
 import { getFuseeLevel } from "./fuseeLevels";
+import { applyAsteroidFieldDamage, climbAltitudeOneTier, dropAltitudeOneTier } from "./fuseeAltitude";
 import { bumpError, genererChoix, pickQuestion } from "./fuseeQuestion";
 import {
-  FUSEE_ALTITUDE_GAIN,
+  FUSEE_CRUISE_ALTITUDE,
+  FUSEE_DISTANCE_GAIN,
+  FUSEE_ENERGY_INITIAL,
+  FUSEE_ENERGY_WRONG,
   FUSEE_FAST_BONUS,
   FUSEE_FAST_BONUS_MS,
-  FUSEE_FUEL_PENALTY,
-  FUSEE_INITIAL_FUEL,
   FUSEE_SCORE_GAIN,
   type FuseeGameState,
+  type FuseeProgressPayload,
 } from "./fuseeTypes";
 
 export function createFuseeGameState(levelId: number, rng: () => number = Math.random): FuseeGameState {
   const level = getFuseeLevel(levelId);
   if (!level) throw new Error(`Niveau inconnu: ${levelId}`);
 
-  const question = pickQuestion(level.minTable, level.maxTable, [], rng);
+  const question = pickQuestion(level.tables, [], rng);
   return {
     levelId: level.id,
-    targetAltitude: level.targetAltitude,
-    minTable: level.minTable,
-    maxTable: level.maxTable,
-    altitude: 0,
-    fuel: FUSEE_INITIAL_FUEL,
+    targetDistance: level.targetDistance,
+    tables: level.tables,
+    distance: 0,
+    altitude: FUSEE_CRUISE_ALTITUDE,
+    energy: FUSEE_ENERGY_INITIAL,
     score: 0,
     phase: "playing",
     question,
@@ -44,18 +47,19 @@ export function submitFuseeAnswer(
   const correct = choice === question.answer;
 
   if (correct) {
-    const altitude = state.altitude + FUSEE_ALTITUDE_GAIN;
+    const distance = state.distance + FUSEE_DISTANCE_GAIN;
     const fastBonus = elapsedMs < FUSEE_FAST_BONUS_MS ? FUSEE_FAST_BONUS : 0;
     const score = state.score + FUSEE_SCORE_GAIN + fastBonus;
-    const phase = altitude >= state.targetAltitude ? "won" : "playing";
+    const phase = distance >= state.targetDistance ? "won" : "playing";
     const nextQuestion =
       phase === "playing"
-        ? pickQuestion(state.minTable, state.maxTable, state.errors, rng)
+        ? pickQuestion(state.tables, state.errors, rng)
         : state.question;
 
     return {
       ...state,
-      altitude,
+      distance,
+      altitude: climbAltitudeOneTier(state.altitude),
       score,
       phase,
       question: nextQuestion,
@@ -65,13 +69,16 @@ export function submitFuseeAnswer(
     };
   }
 
-  const fuel = Math.max(0, state.fuel - FUSEE_FUEL_PENALTY);
+  const altitude = dropAltitudeOneTier(state.altitude);
+  let energy = Math.max(0, state.energy - FUSEE_ENERGY_WRONG);
+  energy = applyAsteroidFieldDamage(altitude, energy);
   const errors = bumpError(state.errors, question.a, question.b);
-  const phase = fuel <= 0 ? "lost" : "feedback";
+  const phase = energy <= 0 ? "lost" : "feedback";
 
   return {
     ...state,
-    fuel,
+    altitude,
+    energy,
     errors,
     phase,
     lastFeedback: { correct: false, chosen: choice, correctAnswer: question.answer },
@@ -85,9 +92,15 @@ export function continueAfterFuseeFeedback(
 ): FuseeGameState {
   if (state.phase !== "feedback") return state;
 
-  const question = pickQuestion(state.minTable, state.maxTable, state.errors, rng);
+  let energy = applyAsteroidFieldDamage(state.altitude, state.energy);
+  if (energy <= 0) {
+    return { ...state, energy: 0, phase: "lost" };
+  }
+
+  const question = pickQuestion(state.tables, state.errors, rng);
   return {
     ...state,
+    energy,
     phase: "playing",
     question,
     choices: genererChoix(question.answer, rng),
@@ -96,11 +109,11 @@ export function continueAfterFuseeFeedback(
 }
 
 export function mergeFuseeProgressOnWin(
-  payload: import("./fuseeTypes").FuseeProgressPayload,
+  payload: FuseeProgressPayload,
   levelId: number,
   score: number,
   errors: import("./fuseeTypes").FuseeErrorEntry[],
-): import("./fuseeTypes").FuseeProgressPayload {
+): FuseeProgressPayload {
   const levelsCompleted = payload.levelsCompleted.includes(levelId)
     ? payload.levelsCompleted
     : [...payload.levelsCompleted, levelId].sort((a, b) => a - b);
@@ -114,7 +127,7 @@ export function mergeFuseeProgressOnWin(
   };
 }
 
-export function emptyFuseeProgress(): import("./fuseeTypes").FuseeProgressPayload {
+export function emptyFuseeProgress(): FuseeProgressPayload {
   return {
     levelsCompleted: [],
     bestScores: {},

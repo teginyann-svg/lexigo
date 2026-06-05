@@ -2,10 +2,10 @@ import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import {
   App,
+  Breadcrumb,
   Button,
   Card,
   Empty,
-  Flex,
   Input,
   Modal,
   Popconfirm,
@@ -23,6 +23,7 @@ import {
   DeleteOutlined,
   DownloadOutlined,
   EditOutlined,
+  HomeOutlined,
   LinkOutlined,
   PlayCircleOutlined,
   PlusOutlined,
@@ -31,7 +32,9 @@ import {
 import type { ColumnsType } from "antd/es/table";
 import type { VocabList } from "../api/types";
 import { createList, deleteList, listLists, patchList } from "../api/lists";
-import { adminListEditPath } from "../routes/appPaths";
+import { LEXIGO_NAME, SKOLIA_NAME } from "../brand";
+import { ADMIN_HOME_PATH, USER_HOME_PATH, adminListEditPath } from "../routes/appPaths";
+import { filterAdminLists, splitAdminListsByRubrique } from "./admin/groupAdminLists";
 
 function downloadListAsJson(list: VocabList): void {
   const json = JSON.stringify(list, null, 2);
@@ -91,22 +94,12 @@ export function HomePage() {
   const [shareUrl, setShareUrl] = useState("");
   const [listSearch, setListSearch] = useState("");
 
-  const filteredLists = useMemo(() => {
-    const qRaw = listSearch.trim();
-    if (!qRaw) return lists;
-    const normalize = (s: string) =>
-      s
-        .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "")
-        .toLowerCase();
-    const q = normalize(qRaw);
-    return lists.filter((l) => {
-      const hay = normalize(
-        `${l.title ?? ""} ${l.subject ?? ""} ${l.classe ?? ""} ${l.niveau ?? ""} ${l.annee ?? ""}`,
-      );
-      return hay.includes(q);
-    });
-  }, [lists, listSearch]);
+  const filteredLists = useMemo(() => filterAdminLists(lists, listSearch), [lists, listSearch]);
+
+  const { published: publishedLists, drafts: draftLists } = useMemo(
+    () => splitAdminListsByRubrique(filteredLists),
+    [filteredLists],
+  );
 
   useEffect(() => {
     void (async () => {
@@ -295,15 +288,33 @@ export function HomePage() {
   );
 
   return (
-    <div className="lexigo-page-wrap">
-      <Flex align="center" justify="space-between" gap={12} wrap>
-        <div>
+    <div className="lexigo-admin-catalog">
+      <Breadcrumb
+        className="lexigo-admin-catalog-breadcrumb"
+        items={[
+          {
+            title: (
+              <Link to={USER_HOME_PATH} aria-label="Accueil">
+                <HomeOutlined />
+              </Link>
+            ),
+          },
+          { title: <Link to={ADMIN_HOME_PATH}>{SKOLIA_NAME}</Link> },
+          { title: LEXIGO_NAME },
+          { title: <span className="lexigo-admin-catalog-breadcrumb-current">Listes</span> },
+        ]}
+      />
+
+      <header className="lexigo-admin-catalog-header">
+        <div className="lexigo-admin-catalog-header-text">
           <Typography.Title level={2} style={{ margin: 0 }}>
-            Vocabulaires disponibles
+            {LEXIGO_NAME}
           </Typography.Title>
-          <Typography.Text type="secondary">Créez une liste puis importez vos mots (texte ou images).</Typography.Text>
+          <Typography.Text type="secondary">
+            Listes de vocabulaire — créez, importez et publiez pour le module {LEXIGO_NAME}.
+          </Typography.Text>
         </div>
-        <Space wrap>
+        <Space wrap className="lexigo-admin-catalog-actions">
           <Upload
             accept=".json,application/json"
             maxCount={1}
@@ -349,37 +360,82 @@ export function HomePage() {
             Nouvelle liste
           </Button>
         </Space>
-      </Flex>
+      </header>
 
-      <Card
-        className="lexigo-card lexigo-home-table-wrap"
-        style={{ marginTop: 16 }}
-        title={lists.length > 0 ? `${filteredLists.length} / ${lists.length}` : null}
-        extra={
-          lists.length > 0 ? (
-            <Input.Search
-              allowClear
-              placeholder="Rechercher (titre, matière, niveau, année…)"
-              value={listSearch}
-              onChange={(e) => setListSearch(e.target.value)}
-              style={{ width: 320, maxWidth: "100%" }}
-            />
-          ) : null
-        }
-      >
-        {!busy && lists.length === 0 ? (
-          <Empty />
-        ) : (
-          <Table<VocabList>
-            rowKey="id"
-            loading={busy}
-            dataSource={filteredLists}
-            columns={columns}
-            pagination={{ pageSize: 10 }}
-            scroll={{ x: 860 }}
+      {lists.length > 0 ? (
+        <div className="lexigo-admin-catalog-toolbar">
+          <Input.Search
+            allowClear
+            placeholder="Rechercher (titre, matière, niveau, année…)"
+            value={listSearch}
+            onChange={(e) => setListSearch(e.target.value)}
+            className="lexigo-admin-catalog-search"
           />
-        )}
-      </Card>
+          <Typography.Text type="secondary" className="lexigo-admin-catalog-count">
+            {filteredLists.length} / {lists.length} liste{lists.length > 1 ? "s" : ""}
+          </Typography.Text>
+        </div>
+      ) : null}
+
+      {!busy && lists.length === 0 ? (
+        <Card className="lexigo-card lexigo-admin-catalog-section-card" bordered={false}>
+          <Empty description="Aucune liste. Créez-en une ou importez un fichier JSON." />
+        </Card>
+      ) : (
+        <>
+          <section className="lexigo-admin-catalog-section" aria-labelledby="lexigo-admin-published-heading">
+            <div className="lexigo-admin-catalog-section-head">
+              <Typography.Title level={4} id="lexigo-admin-published-heading" style={{ margin: 0 }}>
+                Publiées
+              </Typography.Title>
+              <Tag color="success">{publishedLists.length}</Tag>
+            </div>
+            <Card className="lexigo-card lexigo-admin-catalog-section-card lexigo-home-table-wrap" bordered={false}>
+              {publishedLists.length === 0 ? (
+                <Empty
+                  image={Empty.PRESENTED_IMAGE_SIMPLE}
+                  description="Aucune liste publiée pour l’instant."
+                />
+              ) : (
+                <Table<VocabList>
+                  rowKey="id"
+                  loading={busy}
+                  dataSource={publishedLists}
+                  columns={columns}
+                  pagination={{ pageSize: 10, hideOnSinglePage: true }}
+                  scroll={{ x: 860 }}
+                />
+              )}
+            </Card>
+          </section>
+
+          <section className="lexigo-admin-catalog-section" aria-labelledby="lexigo-admin-drafts-heading">
+            <div className="lexigo-admin-catalog-section-head">
+              <Typography.Title level={4} id="lexigo-admin-drafts-heading" style={{ margin: 0 }}>
+                Brouillons
+              </Typography.Title>
+              <Tag>{draftLists.length}</Tag>
+            </div>
+            <Card className="lexigo-card lexigo-admin-catalog-section-card lexigo-home-table-wrap" bordered={false}>
+              {draftLists.length === 0 ? (
+                <Empty
+                  image={Empty.PRESENTED_IMAGE_SIMPLE}
+                  description="Aucun brouillon — toutes les listes sont publiées."
+                />
+              ) : (
+                <Table<VocabList>
+                  rowKey="id"
+                  loading={busy}
+                  dataSource={draftLists}
+                  columns={columns}
+                  pagination={{ pageSize: 10, hideOnSinglePage: true }}
+                  scroll={{ x: 860 }}
+                />
+              )}
+            </Card>
+          </section>
+        </>
+      )}
 
       <Modal
         title="Partager le lien"

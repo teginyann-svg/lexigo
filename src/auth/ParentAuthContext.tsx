@@ -1,6 +1,8 @@
 import React from "react";
 import type { Session, User } from "@supabase/supabase-js";
 import { getSupabaseClient } from "../lib/supabaseClient";
+import { getParentAuthRedirectUrl } from "./parentAuthRedirect";
+import { PARENT_RESET_PASSWORD_PATH } from "../routes/appPaths";
 import type { ParentProfile } from "./authTypes";
 
 type ParentAuthContextValue = {
@@ -11,6 +13,10 @@ type ParentAuthContextValue = {
   signIn: (email: string, password: string) => Promise<{ error: Error | null }>;
   signUp: (email: string, password: string) => Promise<{ error: Error | null; needsEmailConfirm: boolean }>;
   signOut: () => Promise<void>;
+  requestPasswordReset: (email: string) => Promise<{ error: Error | null }>;
+  updatePassword: (password: string) => Promise<{ error: Error | null }>;
+  /** Lien email « mot de passe oublié » — session de réinitialisation active. */
+  passwordRecoveryActive: boolean;
   refreshProfile: () => Promise<void>;
 };
 
@@ -32,6 +38,7 @@ export function ParentAuthProvider({ children }: { children: React.ReactNode }) 
   const [session, setSession] = React.useState<Session | null>(null);
   const [profile, setProfile] = React.useState<ParentProfile | null>(null);
   const [loading, setLoading] = React.useState(true);
+  const [passwordRecoveryActive, setPasswordRecoveryActive] = React.useState(false);
 
   const applySession = React.useCallback(async (next: Session | null) => {
     setSession(next);
@@ -60,7 +67,10 @@ export function ParentAuthProvider({ children }: { children: React.ReactNode }) 
       setLoading(false);
     })();
 
-    const { data: sub } = sb.auth.onAuthStateChange((_event, nextSession) => {
+    const { data: sub } = sb.auth.onAuthStateChange((event, nextSession) => {
+      if (event === "PASSWORD_RECOVERY") {
+        setPasswordRecoveryActive(true);
+      }
       void applySession(nextSession);
     });
 
@@ -91,6 +101,22 @@ export function ParentAuthProvider({ children }: { children: React.ReactNode }) 
     await sb.auth.signOut();
   }, []);
 
+  const requestPasswordReset = React.useCallback(async (email: string) => {
+    const sb = getSupabaseClient();
+    if (!sb) return { error: new Error("Supabase non configuré") };
+    const redirectTo = getParentAuthRedirectUrl(PARENT_RESET_PASSWORD_PATH);
+    const { error } = await sb.auth.resetPasswordForEmail(email.trim(), { redirectTo });
+    return { error: error ?? null };
+  }, []);
+
+  const updatePassword = React.useCallback(async (password: string) => {
+    const sb = getSupabaseClient();
+    if (!sb) return { error: new Error("Supabase non configuré") };
+    const { error } = await sb.auth.updateUser({ password });
+    if (!error) setPasswordRecoveryActive(false);
+    return { error: error ?? null };
+  }, []);
+
   const refreshProfile = React.useCallback(async () => {
     if (!user) return;
     setProfile(await fetchProfile(user.id));
@@ -105,9 +131,24 @@ export function ParentAuthProvider({ children }: { children: React.ReactNode }) 
       signIn,
       signUp,
       signOut,
+      requestPasswordReset,
+      updatePassword,
+      passwordRecoveryActive,
       refreshProfile,
     }),
-    [user, session, profile, loading, signIn, signUp, signOut, refreshProfile],
+    [
+      user,
+      session,
+      profile,
+      loading,
+      signIn,
+      signUp,
+      signOut,
+      requestPasswordReset,
+      updatePassword,
+      passwordRecoveryActive,
+      refreshProfile,
+    ],
   );
 
   return <ParentAuthContext.Provider value={value}>{children}</ParentAuthContext.Provider>;

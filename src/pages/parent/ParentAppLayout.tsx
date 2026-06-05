@@ -1,6 +1,6 @@
 import { Link, Outlet, useLocation, useNavigate } from "react-router-dom";
 import React from "react";
-import { Button, Layout, Space, Typography } from "antd";
+import { Button, Layout, Typography } from "antd";
 import { LogoutOutlined, PlayCircleOutlined } from "@ant-design/icons";
 import { SkoliaLogoLink } from "../../components/SkoliaLogoLink";
 import { SKOLIA_NAME } from "../../brand";
@@ -49,34 +49,29 @@ export function ParentAppLayout() {
 
   return (
     <Layout style={{ minHeight: "100vh", background: "#F6F7FB" }}>
-      <Layout.Header
-        style={{
-          background: "#ffffff",
-          borderBottom: "1px solid #E6E9EF",
-          padding: "0 24px",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-        }}
-      >
-        <Space size="middle" align="center">
-          <SkoliaLogoLink to={PARENT_APP_PATH} />
-          {navLink(PARENT_APP_PATH, "Tableau de bord")}
-          {navLink(PARENT_CHILDREN_PATH, "Enfants")}
-        </Space>
-        <Space size="middle">
-          <Typography.Text type="secondary" style={{ fontSize: 13 }}>
-            {user?.email}
-          </Typography.Text>
-          <Link to={CHILD_SELECT_PATH}>
-            <Button type="primary" icon={<PlayCircleOutlined />}>
-              Réviser
+      <Layout.Header className="lexigo-account-shell-header">
+        <div className="lexigo-account-shell-header-inner">
+          <div className="lexigo-account-shell-header-start">
+            <SkoliaLogoLink to={PARENT_APP_PATH} className="lexigo-account-shell-logo" />
+            <nav className="lexigo-account-shell-nav" aria-label="Espace parent">
+              {navLink(PARENT_APP_PATH, "Tableau de bord")}
+              {navLink(PARENT_CHILDREN_PATH, "Enfants")}
+            </nav>
+          </div>
+          <div className="lexigo-account-shell-header-end">
+            <Typography.Text type="secondary" className="lexigo-account-shell-email">
+              {user?.email}
+            </Typography.Text>
+            <Link to={CHILD_SELECT_PATH}>
+              <Button type="primary" icon={<PlayCircleOutlined />}>
+                Réviser
+              </Button>
+            </Link>
+            <Button icon={<LogoutOutlined />} onClick={() => void handleSignOut()}>
+              Déconnexion
             </Button>
-          </Link>
-          <Button icon={<LogoutOutlined />} onClick={() => void handleSignOut()}>
-            Déconnexion
-          </Button>
-        </Space>
+          </div>
+        </div>
       </Layout.Header>
       <Layout.Content style={{ padding: "24px 16px", maxWidth: 960, margin: "0 auto", width: "100%" }}>
         {profile ? <TrialBanner profile={profile} /> : null}

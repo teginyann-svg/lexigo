@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { Button, Card, Typography } from "antd";
 import { LockOutlined } from "@ant-design/icons";
+import { LEXIGO_NAME, SKOLIA_NAME } from "../../brand";
 import { CHILD_SELECT_PATH, PARENT_APP_PATH, PARENT_SUBSCRIBE_PATH } from "../../routes/appPaths";
 
 type Props = {
@@ -29,8 +30,8 @@ export function PlayPaywallScreen({ variant }: Props) {
           </Typography.Title>
           <Typography.Paragraph type="secondary" style={{ margin: 0 }}>
             {isChild
-              ? "Demande à ton parent de s’abonner pour continuer à réviser avec Lexigo."
-              : "Ton essai gratuit est terminé. Abonne-toi pour débloquer les jeux pour tes enfants."}
+              ? `Demande à ton parent de s’abonner à ${SKOLIA_NAME} pour continuer avec ${LEXIGO_NAME}.`
+              : `Ton essai gratuit ${SKOLIA_NAME} est terminé. Abonne-toi pour débloquer les modules pour tes enfants.`}
           </Typography.Paragraph>
           {isChild ? (
             <Link to={CHILD_SELECT_PATH}>

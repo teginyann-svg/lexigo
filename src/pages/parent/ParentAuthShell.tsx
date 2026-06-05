@@ -1,6 +1,7 @@
 import { Link, Outlet } from "react-router-dom";
 import { Layout, Typography } from "antd";
-import { LEXIGO_NAME, SKOLIA_NAME } from "../../brand";
+import { SkoliaLogoLink } from "../../components/SkoliaLogoLink";
+import { SKOLIA_NAME } from "../../brand";
 import { PARENT_LOGIN_PATH } from "../../routes/appPaths";
 
 export function ParentAuthShell() {
@@ -20,12 +21,10 @@ export function ParentAuthShell() {
           padding: "24px 16px",
         }}
       >
-        <div style={{ width: "100%", maxWidth: 420, marginBottom: 24 }}>
-          <Typography.Title level={3} style={{ margin: 0, textAlign: "center", color: "#323338" }}>
-            {SKOLIA_NAME}
-          </Typography.Title>
-          <Typography.Text type="secondary" style={{ display: "block", textAlign: "center", marginTop: 4 }}>
-            Espace parent · {LEXIGO_NAME}
+        <div className="lexigo-parent-auth-brand">
+          <SkoliaLogoLink to="/" />
+          <Typography.Text type="secondary" className="lexigo-parent-auth-brand-tagline">
+            Espace parents
           </Typography.Text>
         </div>
         <Outlet />

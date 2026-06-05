@@ -48,7 +48,8 @@ Sans `VITE_USE_HISTORY_ROUTER=1`, le build utilise des URLs avec `#` (`/#/app`) 
 1. Projet région **EU** + clés API (voir [`etape-0-comptes-et-outils.md`](etape-0-comptes-et-outils.md)).
 2. **URL Configuration** (redirects) :
    - Site URL : `https://skolia.ch`
-   - Redirect URLs : `https://skolia.ch`, `https://skolia.ch/**`
+   - Redirect URLs : `https://skolia.ch`, `https://skolia.ch/**`, `https://skolia.ch/login/reset-password`  
+   - Détail auth parent + mot de passe oublié : [`integration-espace-parent-skolia.md`](integration-espace-parent-skolia.md)
 3. **Migrations SQL** — **à la fin du déploiement** (pas avant la mise en ligne) :
    - `supabase/migrations/001_lexigo_platform_schema.sql`
    - `supabase/migrations/002_skolia_game_progress.sql`  

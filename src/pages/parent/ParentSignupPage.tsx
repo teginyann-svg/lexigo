@@ -5,6 +5,12 @@ import { useParentAuth } from "../../auth/ParentAuthContext";
 import { authErrorMessage } from "../../auth/authErrors";
 import { PARENT_APP_PATH, PARENT_LOGIN_PATH } from "../../routes/appPaths";
 import { isSupabaseConfigured } from "../../lib/supabaseClient";
+import { SKOLIA_NAME } from "../../brand";
+import {
+  parentAuthEmailPrefix,
+  parentAuthInputClassName,
+  parentAuthPasswordPrefix,
+} from "./parentAuthFieldIcons";
 
 type SignupForm = {
   email: string;
@@ -55,7 +61,7 @@ export function ParentSignupPage() {
       style={{ width: "100%", maxWidth: 420, borderRadius: 10, boxShadow: "0 4px 12px rgba(0,0,0,0.06)" }}
     >
       <Typography.Paragraph type="secondary" style={{ marginTop: 0 }}>
-        Aide ton enfant à réviser le vocabulaire des langues à la maison.
+        {`Compte ${SKOLIA_NAME}\u00a0: il te permettra de suivre la progression de ton enfant et de gérer ses profils et son accès aux jeux.`}
       </Typography.Paragraph>
       <Form form={form} layout="vertical" onFinish={onFinish} requiredMark={false}>
         <Form.Item
@@ -66,7 +72,12 @@ export function ParentSignupPage() {
             { type: "email", message: "Email invalide" },
           ]}
         >
-          <Input autoComplete="email" size="large" />
+          <Input
+            autoComplete="email"
+            size="large"
+            prefix={parentAuthEmailPrefix}
+            className={parentAuthInputClassName}
+          />
         </Form.Item>
         <Form.Item
           name="password"
@@ -76,7 +87,12 @@ export function ParentSignupPage() {
             { min: 6, message: "6 caractères minimum" },
           ]}
         >
-          <Input.Password autoComplete="new-password" size="large" />
+          <Input.Password
+            autoComplete="new-password"
+            size="large"
+            prefix={parentAuthPasswordPrefix}
+            className={parentAuthInputClassName}
+          />
         </Form.Item>
         <Form.Item
           name="confirm"
@@ -92,7 +108,12 @@ export function ParentSignupPage() {
             }),
           ]}
         >
-          <Input.Password autoComplete="new-password" size="large" />
+          <Input.Password
+            autoComplete="new-password"
+            size="large"
+            prefix={parentAuthPasswordPrefix}
+            className={parentAuthInputClassName}
+          />
         </Form.Item>
         <Form.Item style={{ marginBottom: 8 }}>
           <Button type="primary" htmlType="submit" block size="large" loading={submitting}>

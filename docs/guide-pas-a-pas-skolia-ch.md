@@ -9,6 +9,7 @@ Durée estimée la première fois : **1 à 2 jours** (comptes, config, déploiem
 |-------|----------|
 | Architecture & nginx | [`deploiement-infomaniak.md`](deploiement-infomaniak.md) |
 | Comptes Supabase / Stripe (détail) | [`etape-0-comptes-et-outils.md`](etape-0-comptes-et-outils.md) |
+| Espace parent (auth, mot de passe oublié) | [`integration-espace-parent-skolia.md`](integration-espace-parent-skolia.md) |
 | MVP fonctionnel | [`guide-implementation-mvp-parents.md`](guide-implementation-mvp-parents.md) |
 
 ---

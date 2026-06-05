@@ -1,5 +1,6 @@
 import React from "react";
 import { App, Button, Card, Space, Typography } from "antd";
+import { CheckCircleFilled, CloseCircleFilled } from "@ant-design/icons";
 import type { Session } from "@supabase/supabase-js";
 import {
   fetchBillingConfig,
@@ -10,6 +11,7 @@ import {
 import type { ParentProfile } from "../../auth/authTypes";
 import {
   canShowCheckout,
+  isSubscriptionActive,
   subscriptionStatusLabel,
   trialDaysRemaining,
 } from "./billingUtils";
@@ -23,13 +25,21 @@ type Props = {
 export function ParentBillingSection({ session, profile, onProfileChange }: Props) {
   const { message } = App.useApp();
   const [config, setConfig] = React.useState<BillingConfig | null>(null);
+  const [configLoadFailed, setConfigLoadFailed] = React.useState(false);
   const [loading, setLoading] = React.useState<string | null>(null);
 
   React.useEffect(() => {
     if (!session) return;
+    setConfigLoadFailed(false);
     void fetchBillingConfig(session)
-      .then(setConfig)
-      .catch(() => setConfig({ stripeEnabled: false, prices: { monthly: false, yearly: false } }));
+      .then((c) => {
+        setConfig(c);
+        setConfigLoadFailed(false);
+      })
+      .catch(() => {
+        setConfigLoadFailed(true);
+        setConfig({ stripeEnabled: false, prices: { monthly: false, yearly: false } });
+      });
   }, [session]);
 
   async function handleCheckout(plan: "monthly" | "yearly") {
@@ -65,9 +75,25 @@ export function ParentBillingSection({ session, profile, onProfileChange }: Prop
     config?.stripeEnabled && canShowCheckout(profile.subscription_status);
   const showPortal = config?.stripeEnabled && Boolean(profile.stripe_customer_id);
   const isTrialing = profile.subscription_status === "trialing";
+  const subscriptionActive = isSubscriptionActive(
+    profile.subscription_status,
+    profile.trial_started_at,
+  );
 
   return (
-    <Card title="Abonnement" style={{ borderRadius: 10 }}>
+    <Card
+      title={
+        <span style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+          {subscriptionActive ? (
+            <CheckCircleFilled style={{ color: "#00C875", fontSize: 16 }} aria-hidden />
+          ) : (
+            <CloseCircleFilled style={{ color: "#E2445C", fontSize: 16 }} aria-hidden />
+          )}
+          <span>Abonnement</span>
+        </span>
+      }
+      style={{ borderRadius: 10 }}
+    >
       <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
         <Typography.Text>
           Statut : <strong>{subscriptionStatusLabel(profile.subscription_status)}</strong>
@@ -85,9 +111,21 @@ export function ParentBillingSection({ session, profile, onProfileChange }: Prop
             l&apos;inscription.
           </Typography.Text>
         ) : null}
-        {!config?.stripeEnabled ? (
+        {configLoadFailed ? (
           <Typography.Text type="secondary" style={{ fontSize: 13 }}>
-            Stripe n’est pas configuré sur ce serveur (clés manquantes dans `.env`).
+            Impossible de joindre l&apos;API de facturation. En local, lance{" "}
+            <Typography.Text code>npm run server:dev</Typography.Text> (port 3001) à côté de Vite,
+            puis recharge la page.
+          </Typography.Text>
+        ) : !config?.stripeEnabled ? (
+          <Typography.Text type="secondary" style={{ fontSize: 13 }}>
+            Stripe n&apos;est pas configuré sur ce serveur : ajoute{" "}
+            <Typography.Text code>STRIPE_SECRET_KEY</Typography.Text>,{" "}
+            <Typography.Text code>STRIPE_PRICE_MONTHLY</Typography.Text> et{" "}
+            <Typography.Text code>STRIPE_PRICE_YEARLY</Typography.Text> dans{" "}
+            <Typography.Text code>.env</Typography.Text>, puis redémarre l&apos;API (
+            <Typography.Text code>npm run server:dev</Typography.Text>). Voir{" "}
+            <Typography.Text code>docs/etape-0-comptes-et-outils.md</Typography.Text>.
           </Typography.Text>
         ) : null}
         <Space wrap>

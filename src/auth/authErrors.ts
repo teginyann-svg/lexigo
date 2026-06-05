@@ -6,6 +6,9 @@ const MESSAGES: Record<string, string> = {
   "Email not confirmed": "Confirme ton email avant de te connecter.",
   "Signup requires a valid password": "Mot de passe invalide (6 caractères minimum).",
   "Password should be at least 6 characters": "Mot de passe : 6 caractères minimum.",
+  "Email rate limit exceeded": "Trop de demandes. Réessaie dans quelques minutes.",
+  "For security purposes, you can only request this once every 60 seconds":
+    "Patiente une minute avant de redemander un email.",
 };
 
 export function authErrorMessage(error: AuthError | Error | null | undefined): string {

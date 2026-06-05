@@ -19,6 +19,7 @@
     "export:desktop": "node scripts/export-desktop.mjs",
     "sync:hardcoded-lists": "node scripts/sync-hardcoded-lists.mjs",
     "verify:supabase": "node scripts/verify-supabase-schema.mjs",
+    "set-super-admin": "node scripts/set-super-admin.mjs",
     "migrate:lists-to-db": "node scripts/migrate-lists-to-db.mjs"
   },
   "keywords": [],

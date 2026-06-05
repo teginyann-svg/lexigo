@@ -12,6 +12,7 @@ import { meRoutes } from "./routes/me";
 import { childRoutes } from "./routes/child";
 import { progressRoutes } from "./routes/progress";
 import { fuseeProgressRoutes } from "./routes/fuseeProgress";
+import { fabriqueProgressRoutes } from "./routes/fabriqueProgress";
 import { billingRoutes } from "./routes/billing";
 import { stripeWebhookRoutes } from "./routes/stripeWebhook";
 import { listStoreMode } from "./store/listStore";
@@ -40,6 +41,7 @@ await app.register(stripeWebhookRoutes);
 await app.register(childRoutes);
 await app.register(progressRoutes);
 await app.register(fuseeProgressRoutes);
+await app.register(fabriqueProgressRoutes);
 
 const host = process.env.HOST ?? "127.0.0.1";
 const port = Number(process.env.PORT ?? "3001");
