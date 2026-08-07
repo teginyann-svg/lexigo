@@ -699,17 +699,41 @@ body {
   min-width: 0;
 }
 
-.lexigo-app-shell--play .lexigo-app-header .lexigo-app-header-nav-menu--play.ant-menu-horizontal > .ant-menu-item {
+.lexigo-play-header-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+}
+
+.lexigo-app-shell--play .lexigo-app-header .lexigo-app-header-nav-menu--play.ant-menu-horizontal .ant-menu-item {
   padding-inline: 12px;
   color: rgba(255, 255, 255, 0.65) !important;
 }
 
-.lexigo-app-shell--play .lexigo-app-header .lexigo-app-header-nav-menu--play.ant-menu-horizontal > .ant-menu-item:hover {
+.lexigo-app-shell--play .lexigo-app-header .lexigo-app-header-nav-menu--play.ant-menu-horizontal .ant-menu-item:hover {
   color: rgba(255, 255, 255, 0.95) !important;
 }
 
-.lexigo-app-shell--play .lexigo-app-header .lexigo-app-header-nav-menu--play.ant-menu-horizontal > .ant-menu-item-selected {
+.lexigo-app-shell--play .lexigo-app-header .lexigo-app-header-nav-menu--play.ant-menu-horizontal .ant-menu-item-selected {
   color: rgba(255, 255, 255, 0.98) !important;
+}
+
+.lexigo-play-header-track-toggle.ant-segmented {
+  flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.1) !important;
+}
+
+.lexigo-play-header-track-toggle .ant-segmented-item-label {
+  color: rgba(255, 255, 255, 0.75);
+  min-width: 2rem;
+  padding-inline: 8px;
+  font-size: 12px;
+}
+
+.lexigo-play-header-track-toggle .ant-segmented-item-selected .ant-segmented-item-label {
+  color: #323338;
 }
 
 .lexigo-app-shell--play .lexigo-app-header .lexigo-app-header-nav-menu--play.ant-menu-horizontal .ant-menu-item::after,
@@ -1035,6 +1059,32 @@ body {
 
 .lexigo-list-edit-table-search {
   width: 260px;
+}
+
+.lexigo-list-edit-radio-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.lexigo-list-edit-radio-group .ant-radio-button-wrapper {
+  border-radius: 8px !important;
+  border-inline-start-width: 1px;
+  margin: 0;
+}
+
+.lexigo-list-edit-radio-group .ant-radio-button-wrapper:not(:first-child)::before {
+  display: none;
+}
+
+.lexigo-list-edit-checkbox-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+
+.lexigo-list-edit-checkbox-group .ant-checkbox-wrapper {
+  margin-inline: 0;
 }
 
 /* Tableau entrées — une seule table (pas de scroll Ant) : colonnes auto + en-têtes alignés */
@@ -3878,6 +3928,13 @@ body {
   gap: 12px;
   width: 100%;
   max-width: 377px;
+}
+
+.lexigo-play-swipe-intermediary-exit {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  padding-top: 4px;
 }
 
 /* legacy row (non utilisé si layout grille) */

@@ -15,6 +15,7 @@ export async function playListsRoutes(app: FastifyInstance) {
       id: list.id,
       title: list.title,
       subject: list.subject,
+      tracks: list.tracks ?? "",
       correctionRules: list.correctionRules,
       entries,
     };

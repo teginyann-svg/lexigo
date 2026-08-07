@@ -34,6 +34,8 @@ import type { VocabList } from "../api/types";
 import { createList, deleteList, listLists, patchList } from "../api/lists";
 import { LEXIGO_NAME, SKOLIA_NAME } from "../brand";
 import { ADMIN_HOME_PATH, USER_HOME_PATH, adminListEditPath } from "../routes/appPaths";
+import { AdminPlayLauncher } from "../components/AdminPlayLauncher";
+import { formatSchoolYearsDisplay } from "../schoolYears";
 import { filterAdminLists, splitAdminListsByRubrique } from "./admin/groupAdminLists";
 
 function downloadListAsJson(list: VocabList): void {
@@ -74,8 +76,17 @@ async function importListFromJson(file: File): Promise<VocabList> {
     description: typeof p.description === "string" ? p.description : "",
     subject: typeof p.subject === "string" ? p.subject : "",
     classe: typeof p.classe === "string" ? p.classe : "",
-    annee: typeof p.annee === "string" ? p.annee : "",
+    annee: Array.isArray(p.annee)
+      ? p.annee.map(String).join(",")
+      : typeof p.annee === "string"
+        ? p.annee
+        : "",
     niveau: typeof p.niveau === "string" ? p.niveau : "",
+    tracks: Array.isArray(p.tracks)
+      ? p.tracks.map(String).join(",")
+      : typeof p.tracks === "string"
+        ? p.tracks
+        : "",
     published: false,
     entries: Array.isArray(p.entries) ? p.entries : [],
   };
@@ -93,6 +104,7 @@ export function HomePage() {
   const [shareOpen, setShareOpen] = useState(false);
   const [shareUrl, setShareUrl] = useState("");
   const [listSearch, setListSearch] = useState("");
+  const [playLauncher, setPlayLauncher] = useState<{ id: string; title: string } | null>(null);
 
   const filteredLists = useMemo(() => filterAdminLists(lists, listSearch), [lists, listSearch]);
 
@@ -155,7 +167,7 @@ export function HomePage() {
         responsive: ["md"],
         sorter: (a, b) =>
           (a.annee ?? "").localeCompare(b.annee ?? "", "fr", { numeric: true, sensitivity: "base" }),
-        render: (_, row) => <Typography.Text>{row.annee || "—"}</Typography.Text>,
+        render: (_, row) => <Typography.Text>{formatSchoolYearsDisplay(row.annee)}</Typography.Text>,
       },
       {
         title: "Publié",
@@ -191,22 +203,19 @@ export function HomePage() {
               />
             </Tooltip>
             <Tooltip title="Voir les jeux créés" placement="bottom">
-              <Link
+              <Button
+                type="text"
                 className="lexigo-home-table-play-link"
-                to={
-                  row.published
-                    ? `/swipe/${encodeURIComponent(row.id)}`
-                    : adminListEditPath(row.id)
-                }
+                icon={<PlayCircleOutlined />}
                 aria-label="Voir les jeux créés"
                 onClick={() => {
                   if (!row.published) {
                     message.warning("Publie la liste avant de jouer.");
+                    return;
                   }
+                  setPlayLauncher({ id: row.id, title: row.title || "Sans titre" });
                 }}
-              >
-                <PlayCircleOutlined />
-              </Link>
+              />
             </Tooltip>
             <Tooltip title="Dupliquer" placement="bottom">
               <Button
@@ -222,6 +231,7 @@ export function HomePage() {
                       classe: row.classe,
                       annee: row.annee,
                       niveau: row.niveau,
+                      tracks: row.tracks,
                       published: false,
                       entries: row.entries,
                       correctionRules: row.correctionRules,
@@ -436,6 +446,13 @@ export function HomePage() {
           </section>
         </>
       )}
+
+      <AdminPlayLauncher
+        listId={playLauncher?.id ?? ""}
+        listTitle={playLauncher?.title ?? ""}
+        open={Boolean(playLauncher)}
+        onClose={() => setPlayLauncher(null)}
+      />
 
       <Modal
         title="Partager le lien"

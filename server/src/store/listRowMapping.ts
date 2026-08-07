@@ -1,4 +1,5 @@
 import { vocabListSchema, type VocabList } from "../domain/vocab";
+import { listTracksColumnEnabled } from "./lexigoListsDbCapabilities";
 
 export type LexigoListRow = {
   id: string;
@@ -8,6 +9,7 @@ export type LexigoListRow = {
   classe: string;
   annee: string;
   niveau: string;
+  tracks: string;
   published: boolean;
   is_platform_catalog: boolean;
   owner_teacher_id: string | null;
@@ -26,6 +28,7 @@ export function rowToVocabList(row: LexigoListRow): VocabList {
     classe: row.classe ?? "",
     annee: row.annee ?? "",
     niveau: row.niveau ?? "",
+    tracks: listTracksColumnEnabled() ? (row.tracks ?? "") : "",
     published: row.published ?? false,
     correctionRules: row.correction_rules ?? {},
     entries: row.entries ?? [],
@@ -43,6 +46,7 @@ export function vocabListToRow(list: VocabList, partial = false): Partial<Lexigo
     classe: list.classe ?? "",
     annee: list.annee ?? "",
     niveau: list.niveau ?? "",
+    ...(listTracksColumnEnabled() ? { tracks: list.tracks ?? "" } : {}),
     published: list.published,
     correction_rules: list.correctionRules,
     entries: list.entries,

@@ -4,6 +4,7 @@ import { Card, Empty, Tag, Typography } from "antd";
 import { fetchChildAvailableLists, type PlayListSummary } from "../../api/catalog";
 import type { Session } from "@supabase/supabase-js";
 import { formatHarmosYear } from "./childConstants";
+import { formatSchoolYearLabel, parseSchoolYears } from "../../schoolYears";
 
 type Props = {
   session: Session | null;
@@ -75,7 +76,12 @@ export function ChildAvailableListsSection({
                 <Typography.Text strong>{list.title || "Sans titre"}</Typography.Text>
                 <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
                   <Tag>{list.subject}</Tag>
-                  <Tag>{formatHarmosYear(Number(list.annee) || harmosYear)}</Tag>
+                  {(parseSchoolYears(list.annee).length > 0
+                    ? parseSchoolYears(list.annee)
+                    : [String(harmosYear)]
+                  ).map((year) => (
+                    <Tag key={year}>{formatSchoolYearLabel(year)}</Tag>
+                  ))}
                   <Tag>{list.entryCount} mot{list.entryCount > 1 ? "s" : ""}</Tag>
                 </div>
                 {list.description ? (

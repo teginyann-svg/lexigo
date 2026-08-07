@@ -1,3 +1,5 @@
+import type { PlayTrack } from "./tracks";
+
 /**
  * Taxonomie Skolia (plateforme) : chaque jeu appartient à une catégorie pédagogique.
  *
@@ -66,10 +68,18 @@ export function vocabGameByKey(key: VocabPlayModeKey): VocabGameDef | undefined 
   return VOCAB_GAMES.find((g) => g.key === key);
 }
 
-export function vocabGamePath(listId: string, key: VocabPlayModeKey): string {
+export function vocabGamePath(
+  listId: string,
+  key: VocabPlayModeKey,
+  playTrack?: PlayTrack | null,
+): string {
   const game = vocabGameByKey(key);
-  if (!game) return `/swipe/${encodeURIComponent(listId)}`;
-  return `${game.pathPrefix}${encodeURIComponent(listId)}`;
+  const base = game
+    ? `${game.pathPrefix}${encodeURIComponent(listId)}`
+    : `/swipe/${encodeURIComponent(listId)}`;
+  if (!playTrack) return base;
+  const params = new URLSearchParams({ track: playTrack });
+  return `${base}?${params.toString()}`;
 }
 
 export type VocabGamesByCategory = {

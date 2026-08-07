@@ -29,6 +29,8 @@ import { useSwipeSession } from "./swipe/useSwipeSession";
 import { usePlayExitPath } from "./usePlayExitPath";
 import { SWIPE_LOGO_IMG, SWIPE_LIGHTNING_IMG, SWIPE_STAR_IMG } from "./swipe/swipeAssets";
 import { pctOrZero } from "./swipe/swipeMetrics";
+import { filterEntriesForPlayTrack } from "../../play/playTrackFilter";
+import { usePlayTrack } from "../../hooks/usePlayTrack";
 import { PLAY_CARD_MODE_CLASS } from "./playModes";
 
 function entryWord(entry: VocabEntry | undefined, askSide: "source" | "translation"): string {
@@ -48,7 +50,11 @@ export function PlaySwipePage() {
   const { data, loadError, reload } = usePlayVocabList(listId);
   const [askSide, setAskSide] = useState<"source" | "translation">("source");
 
-  const entries = data?.entries ?? [];
+  const playTrack = usePlayTrack();
+  const entries = useMemo(
+    () => filterEntriesForPlayTrack(data?.entries ?? [], data?.tracks, playTrack),
+    [data?.entries, data?.tracks, playTrack],
+  );
   const entryById = useMemo(() => new Map(entries.map((e) => [e.id, e])), [entries]);
 
   const {
@@ -434,11 +440,9 @@ export function PlaySwipePage() {
                 onContinue={continueMoreWords}
                 onRestartSet={restartCurrentSet}
                 onEndSession={endSession}
+                onQuit={handleStopAfterSet}
               />
             </Card>
-            <div className="lexigo-play-swipe-exit-footer">
-              <PlaySwipeExitButton onClick={handleStopAfterSet} />
-            </div>
             <SwipeBrainState precisionPct={setRetentionPct} />
           </div>
         ) : (

@@ -20,7 +20,8 @@
     "sync:hardcoded-lists": "node scripts/sync-hardcoded-lists.mjs",
     "verify:supabase": "node scripts/verify-supabase-schema.mjs",
     "set-super-admin": "node scripts/set-super-admin.mjs",
-    "migrate:lists-to-db": "node scripts/migrate-lists-to-db.mjs"
+    "migrate:lists-to-db": "node scripts/migrate-lists-to-db.mjs",
+    "migrate:004-tracks": "node scripts/migrate-004-tracks.mjs"
   },
   "keywords": [],
   "author": "",

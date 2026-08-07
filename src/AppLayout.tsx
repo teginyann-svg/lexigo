@@ -1,8 +1,7 @@
 import React from "react";
-import { Link, Outlet, useLocation, useNavigate } from "react-router-dom";
-import { Breadcrumb, Button, Dropdown, Layout, Menu, Tooltip, Typography } from "antd";
-import type { MenuProps } from "antd";
-import { HomeOutlined, MenuOutlined } from "@ant-design/icons";
+import { Link, Outlet, useLocation } from "react-router-dom";
+import { Breadcrumb, Layout, Tooltip, Typography } from "antd";
+import { HomeOutlined } from "@ant-design/icons";
 import { SKOLIA_NAME, SKOLIA_SITE_DOMAIN } from "./brand";
 import { useBreadcrumbOverride } from "./breadcrumbContext";
 import { AdminNavAvatar } from "./components/AdminNavAvatar";
@@ -19,11 +18,10 @@ import {
   playModeKeyFromPath,
   playVocabListIdFromPath,
 } from "./pages/play/playModes";
-import { vocabGamesByCategory } from "./gameCatalog";
+import { PlayHeaderNav } from "./components/PlayHeaderNav";
 import { DevScreensFooterLink } from "./dev/DevScreensFooterLink";
 
 export function AppLayout() {
-  const navigate = useNavigate();
   const location = useLocation();
   const pathname = location.pathname;
   const { override } = useBreadcrumbOverride();
@@ -60,30 +58,6 @@ export function AppLayout() {
   const isSwipePlayRoute = isSwipePlayPath(pathname);
 
   const breadcrumbSeparator = <span className="lexigo-app-breadcrumb-separator-dot" aria-hidden />;
-
-  const playNavMenuItems = React.useMemo<MenuProps["items"]>(
-    () =>
-      vocabGamesByCategory().map((section) => ({
-        type: "group" as const,
-        label: section.label,
-        children: section.games.map((game) => ({
-          key: game.key,
-          label: game.label,
-        })),
-      })),
-    [],
-  );
-
-  const onPlayNavMenuClick: MenuProps["onClick"] = (info) => {
-    if (!playListId) return;
-    if (info.key === "defi") {
-      navigate(`/defi/${encodeURIComponent(playListId)}`);
-      return;
-    }
-    if (info.key === "swipe") {
-      navigate(`/swipe/${encodeURIComponent(playListId)}`);
-    }
-  };
 
   return (
     <Layout
@@ -144,46 +118,7 @@ export function AppLayout() {
             ) : null}
             <div style={{ flex: 1, minWidth: 0 }}>
               {isPlayRoute && playListId ? (
-                <>
-                  {isSwipePlayRoute ? (
-                    <Tooltip title="Accueil utilisateur">
-                      <Link
-                        to={userHomePath}
-                        aria-label="Accueil utilisateur"
-                        className="lexigo-app-header-play-home"
-                      >
-                        <HomeOutlined />
-                      </Link>
-                    </Tooltip>
-                  ) : null}
-                  <Menu
-                    mode="horizontal"
-                    className="lexigo-app-header-nav-menu lexigo-app-header-nav-menu--play lexigo-app-header-nav-menu--play-desktop"
-                    disabledOverflow
-                    selectable
-                    selectedKeys={playModeKey ? [playModeKey] : []}
-                    items={playNavMenuItems}
-                    onClick={onPlayNavMenuClick}
-                  />
-                  <Dropdown
-                    className="lexigo-app-header-play-menu-mobile"
-                    menu={{
-                      items: playNavMenuItems,
-                      selectable: true,
-                      selectedKeys: playModeKey ? [playModeKey] : [],
-                      onClick: onPlayNavMenuClick,
-                    }}
-                    trigger={["click"]}
-                    placement="bottomLeft"
-                  >
-                    <Button
-                      type="text"
-                      icon={<MenuOutlined />}
-                      aria-label="Modes de jeu"
-                      className="lexigo-app-header-play-menu-trigger"
-                    />
-                  </Dropdown>
-                </>
+                <PlayHeaderNav playListId={playListId} playModeKey={playModeKey} />
               ) : (
                 <Breadcrumb items={crumbs} separator={breadcrumbSeparator} />
               )}

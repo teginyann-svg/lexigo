@@ -1,5 +1,6 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { ChildAvailableListsResponse, PlayListSummary } from "../domain/catalog";
+import { schoolYearListIncludes } from "../domain/schoolYears";
 import { ChildNotFoundError, getChildOwnedByParent, type ChildPlayProfile } from "./childrenService";
 
 type ListRow = {
@@ -36,13 +37,15 @@ export async function listPlayableLists(
     .select("id, title, description, subject, annee, niveau, entries")
     .eq("published", true)
     .eq("is_platform_catalog", true)
-    .eq("annee", String(profile.harmos_year))
     .in("subject", profile.languages)
     .order("subject", { ascending: true })
     .order("title", { ascending: true });
 
   if (error) throw error;
-  return ((data ?? []) as ListRow[]).map(rowToPlayListSummary);
+  const childYear = String(profile.harmos_year);
+  return ((data ?? []) as ListRow[])
+    .filter((row) => schoolYearListIncludes(row.annee ?? "", childYear))
+    .map(rowToPlayListSummary);
 }
 
 export class ChildInactiveError extends Error {

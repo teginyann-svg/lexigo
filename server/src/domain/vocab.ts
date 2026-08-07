@@ -6,6 +6,7 @@ export const vocabEntrySchema = z.object({
   forms: z.string().optional().default(""),
   translation: z.string().default(""),
   enabled: z.boolean().optional().default(true),
+  tracks: z.string().optional().default(""),
 });
 
 export const correctionRulesSchema = z
@@ -30,10 +31,11 @@ export const vocabListSchema = z.object({
   description: z.string().default(""),
   subject: z.string().default(""),
   classe: z.string().optional().default(""),
-  /** Année (niveau scolaire) — "6" à "11" via le dropdown. Defaults to "" pour rester rétro-compatible avec les listes existantes. */
+  /** Année(s) Harmos — "9" ou "6,8,9" (virgules). Defaults to "" (toutes années côté filtre). */
   annee: z.string().optional().default(""),
   /** Niveau (filière) — "VG 1", "VG 2", "VP" via le dropdown. Defaults to "" pour rester rétro-compatible. */
   niveau: z.string().optional().default(""),
+  tracks: z.string().optional().default(""),
   published: z.boolean().default(false),
   correctionRules: correctionRulesSchema.optional().default({
     trim: false,
@@ -60,6 +62,7 @@ export function createEmptyList(id: string): VocabList {
     classe: "",
     annee: "",
     niveau: "",
+    tracks: "",
     published: false,
     correctionRules: {
       trim: false,

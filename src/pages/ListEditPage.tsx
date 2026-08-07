@@ -11,7 +11,7 @@ import {
   Input,
   Modal,
   Popconfirm,
-  Select,
+  Radio,
   Space,
   Steps,
   Switch,
@@ -40,10 +40,12 @@ import {
 import type { CorrectionRules, VocabEntry, VocabList } from "../api/types";
 import { getList, patchList } from "../api/lists";
 import { ADMIN_HOME_PATH } from "../routes/appPaths";
-import { SCHOOL_YEAR_OPTIONS } from "../schoolYears";
+import { parseSchoolYears, SCHOOL_YEAR_OPTIONS, serializeSchoolYears } from "../schoolYears";
+import { parseTracks, PLAY_TRACK_OPTIONS, serializeTracks } from "../tracks";
 import { useBreadcrumbOverride } from "../breadcrumbContext";
 
 const SUBJECT_OPTIONS = ["Français", "Allemand", "Anglais", "Italien", "Latin", "Autre"] as const;
+const NIVEAU_OPTIONS = ["VG 1", "VG 2", "VP", "G1", "G2", "G3"] as const;
 
 function isLatinSubject(subject: string | undefined): boolean {
   return String(subject ?? "").trim() === "Latin";
@@ -80,6 +82,7 @@ function serializeListSnapshot(v: VocabList): string {
     classe: String(v.classe ?? ""),
     annee: String(v.annee ?? ""),
     niveau: String(v.niveau ?? ""),
+    tracks: String(v.tracks ?? ""),
     published: Boolean(v.published),
     correctionRules: rules,
     entries: v.entries,
@@ -134,10 +137,11 @@ export function ListEditPage() {
   const watchedSubject = Form.useWatch("subject", form);
   const subjectValue = String(watchedSubject ?? list?.subject ?? "").trim();
   const showFormsColumn = isLatinSubject(subjectValue);
-  const anneeValue = String(form.getFieldValue("annee") ?? "").trim();
+  const watchedAnnee = Form.useWatch("annee", form);
+  const anneeYears = parseSchoolYears(watchedAnnee ?? list?.annee);
   const niveauValue = String(form.getFieldValue("niveau") ?? "").trim();
   const step0Valid =
-    titleValue.length > 0 && subjectValue.length > 0 && anneeValue.length > 0 && niveauValue.length > 0;
+    titleValue.length > 0 && subjectValue.length > 0 && anneeYears.length > 0 && niveauValue.length > 0;
   const step1Valid = (list?.entries?.length ?? 0) > 0;
   const maxStepAllowed: 0 | 1 | 2 | 3 = !step0Valid ? 0 : !step1Valid ? 1 : 3;
 
@@ -145,7 +149,7 @@ export function ListEditPage() {
     if (activeStep === 0) {
       return (
         <>
-          Renseigne le <strong>Titre</strong>, la <strong>Matière</strong>, le <strong>Niveau</strong> et l’<strong>Année</strong>, puis passe à l’étape suivante.
+          Renseigne le <strong>Titre</strong>, la <strong>Matière</strong>, le <strong>Niveau</strong> et au moins une <strong>Année</strong>, puis passe à l’étape suivante.
         </>
       );
     }
@@ -192,7 +196,7 @@ export function ListEditPage() {
 
   async function assertStep0Valid(): Promise<boolean> {
     try {
-      await form.validateFields(["title", "subject"]);
+      await form.validateFields(["title", "subject", "annee"]);
       return true;
     } catch {
       message.warning("Renseigne d’abord le Titre et la Matière.");
@@ -440,7 +444,11 @@ export function ListEditPage() {
         };
         listRef.current = normalized;
         setList(normalized);
-        form.setFieldsValue(normalized);
+        form.setFieldsValue({
+          ...normalized,
+          annee: parseSchoolYears(normalized.annee),
+          tracks: parseTracks(normalized.tracks),
+        });
         lastSavedSnapshotRef.current = serializeListSnapshot(normalized);
         setActiveStep(0);
       } catch (e) {
@@ -467,7 +475,11 @@ export function ListEditPage() {
     try {
       const updated = await patchList(listId, patch);
       commitList(updated);
-      form.setFieldsValue(updated);
+      form.setFieldsValue({
+        ...updated,
+        annee: parseSchoolYears(updated.annee),
+        tracks: parseTracks(updated.tracks),
+      });
       lastSavedSnapshotRef.current = serializeListSnapshot(updated);
       return updated;
     } catch (e) {
@@ -498,8 +510,9 @@ export function ListEditPage() {
       description: values.description ?? list.description,
       subject: values.subject ?? list.subject,
       classe: values.classe ?? list.classe,
-      annee: values.annee ?? list.annee,
+      annee: serializeSchoolYears(values.annee ?? list.annee),
       niveau: values.niveau ?? list.niveau,
+      tracks: serializeTracks(values.tracks ?? list.tracks),
       correctionRules: normalizeCorrectionRulesForSave(values.correctionRules, list.correctionRules),
       published: Boolean(values.published ?? list.published),
       entries: list.entries,
@@ -516,6 +529,7 @@ export function ListEditPage() {
       classe: draft.classe,
       annee: draft.annee,
       niveau: draft.niveau,
+      tracks: draft.tracks,
       correctionRules: draft.correctionRules,
       published: draft.published,
       entries: draft.entries,
@@ -803,7 +817,17 @@ export function ListEditPage() {
               }
               styles={{ body: { paddingTop: 8 } }}
             >
-              <Form form={form} layout="vertical" initialValues={list} preserve className="lexigo-list-edit-form">
+              <Form
+                form={form}
+                layout="vertical"
+                initialValues={{
+                  ...list,
+                  annee: parseSchoolYears(list.annee),
+                  tracks: parseTracks(list.tracks),
+                }}
+                preserve
+                className="lexigo-list-edit-form"
+              >
                 <Flex gap={12} wrap>
                   <Form.Item
                     label="Titre"
@@ -817,14 +841,14 @@ export function ListEditPage() {
                     label="Matière"
                     name="subject"
                     rules={[{ required: true, message: "Matière obligatoire" }]}
-                    style={{ flex: "1 1 calc(50% - 6px)", minWidth: 260 }}
+                    style={{ flex: "1 1 100%", minWidth: 260 }}
                   >
-                    <Select
-                      options={SUBJECT_OPTIONS.map((s) => ({ value: s, label: s }))}
-                      placeholder="Choisir…"
+                    <Radio.Group
+                      className="lexigo-list-edit-radio-group"
                       disabled={busy}
-                      onChange={(value) => void save({ subject: value })}
-                      allowClear
+                      optionType="button"
+                      options={SUBJECT_OPTIONS.map((s) => ({ value: s, label: s }))}
+                      onChange={(e) => void save({ subject: String(e.target.value ?? "") })}
                     />
                   </Form.Item>
                 </Flex>
@@ -833,29 +857,48 @@ export function ListEditPage() {
                     label="Niveau"
                     name="niveau"
                     rules={[{ required: true, message: "Niveau obligatoire" }]}
-                    style={{ flex: "1 1 calc(33.333% - 8px)", minWidth: 220 }}
+                    style={{ flex: "1 1 100%", minWidth: 220 }}
                   >
-                    <Select
-                      options={["VG 1", "VG 2", "VP", "G1", "G2", "G3"].map((v) => ({ value: v, label: v }))}
-                      placeholder="Choisir…"
+                    <Radio.Group
+                      className="lexigo-list-edit-radio-group"
                       disabled={busy}
-                      onChange={(value) => void save({ niveau: value ?? "" })}
-                      allowClear
+                      optionType="button"
+                      options={NIVEAU_OPTIONS.map((v) => ({ value: v, label: v }))}
+                      onChange={(e) => void save({ niveau: String(e.target.value ?? "") })}
                     />
                   </Form.Item>
                   <Form.Item
-                    label="Année"
+                    label="Année(s)"
                     name="annee"
-                    rules={[{ required: true, message: "Année obligatoire" }]}
-                    style={{ flex: "1 1 calc(33.333% - 8px)", minWidth: 220 }}
+                    extra="Tu peux cocher plusieurs années si la liste s’applique à plusieurs classes."
+                    rules={[
+                      {
+                        validator: (_, value) =>
+                          parseSchoolYears(value).length > 0
+                            ? Promise.resolve()
+                            : Promise.reject(new Error("Au moins une année obligatoire")),
+                      },
+                    ]}
+                    style={{ flex: "1 1 100%", minWidth: 220 }}
                   >
-                    <Select
-                      options={SCHOOL_YEAR_OPTIONS}
-                      placeholder="Choisir…"
+                    <Checkbox.Group
+                      className="lexigo-list-edit-checkbox-group"
                       disabled={busy}
-                      onChange={(value) => void save({ annee: value ?? "" })}
-                      allowClear
-                      optionFilterProp="label"
+                      options={SCHOOL_YEAR_OPTIONS.map((o) => ({ value: o.value, label: o.label }))}
+                      onChange={(checked) => void save({ annee: serializeSchoolYears(checked) })}
+                    />
+                  </Form.Item>
+                  <Form.Item
+                    label="Filières (défaut liste)"
+                    name="tracks"
+                    extra="Filière par défaut pour la liste. Vide = VG1, VG2 et VP au jeu."
+                    style={{ flex: "1 1 100%", minWidth: 220 }}
+                  >
+                    <Checkbox.Group
+                      className="lexigo-list-edit-checkbox-group"
+                      disabled={busy}
+                      options={PLAY_TRACK_OPTIONS.map((o) => ({ value: o.value, label: o.label }))}
+                      onChange={(checked) => void save({ tracks: serializeTracks(checked) })}
                     />
                   </Form.Item>
                   <Form.Item label="Classe" name="classe" style={{ flex: "1 1 calc(33.333% - 8px)", minWidth: 220 }}>

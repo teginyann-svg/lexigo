@@ -16,6 +16,11 @@
 6. **SQL Editor** → `supabase/migrations/003_super_admin_role.sql` → **Run**
 7. Promouvoir un compte : `npm run set-super-admin -- email@exemple.com`
 
+## Filières VG/VP sur les listes
+
+8. **SQL Editor** → `supabase/migrations/004_list_tracks.sql` → **Run**  
+   Ou vérifie : `npm run migrate:004-tracks` (affiche le SQL si la colonne manque).
+
 ## Étape 2 : migrer les listes
 
 Prérequis : `SUPABASE_URL` + `SUPABASE_SERVICE_ROLE_KEY` dans `.env`.

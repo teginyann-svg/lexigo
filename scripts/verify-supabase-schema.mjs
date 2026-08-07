@@ -64,14 +64,28 @@ if (countErr) {
   }
 }
 
+const { error: tracksErr } = await sb.from("lexigo_lists").select("tracks").limit(1);
+if (tracksErr) {
+  if (/tracks/i.test(tracksErr.message)) {
+    console.error(`❌ lexigo_lists.tracks: colonne absente — npm run migrate:004-tracks`);
+    failed = true;
+  } else {
+    console.error(`❌ lexigo_lists.tracks: ${tracksErr.message}`);
+    failed = true;
+  }
+} else {
+  console.log("✓ lexigo_lists.tracks (filières VG/VP)");
+}
+
 if (failed) {
   console.error(
     "\nSchéma incomplet : exécute dans SQL Editor :\n" +
       "  - supabase/migrations/001_lexigo_platform_schema.sql\n" +
-      "  - supabase/migrations/002_skolia_game_progress.sql",
+      "  - supabase/migrations/002_skolia_game_progress.sql\n" +
+      "  - supabase/migrations/004_list_tracks.sql",
   );
   process.exit(1);
 }
 
-console.log("\n✅ Schéma OK (étapes 1 + progression jeux Calculy/Fusée).");
+console.log("\n✅ Schéma OK (étapes 1 + progression jeux + tracks).");
 process.exit(0);

@@ -1,10 +1,13 @@
 import { Link } from "react-router-dom";
 import { Button, Typography } from "antd";
 import { vocabGamePath, vocabGamesByCategory, type VocabPlayModeKey } from "../gameCatalog";
+import type { PlayTrack } from "../tracks";
 
 type Props = {
   listId: string;
   onNavigate?: () => void;
+  /** Filière transmise au jeu (Défi / Swipe) via ?track= */
+  playTrack?: PlayTrack | null;
   /** Mode mis en avant (bouton primary). Défaut : WordChest (tester). */
   primaryMode?: VocabPlayModeKey;
   className?: string;
@@ -13,6 +16,7 @@ type Props = {
 export function VocabGameModePicker({
   listId,
   onNavigate,
+  playTrack = null,
   primaryMode = "defi",
   className,
 }: Props) {
@@ -31,7 +35,7 @@ export function VocabGameModePicker({
           {section.games.map((game) => (
             <Link
               key={game.key}
-              to={vocabGamePath(listId, game.key)}
+              to={vocabGamePath(listId, game.key, playTrack)}
               onClick={onNavigate}
             >
               <Button

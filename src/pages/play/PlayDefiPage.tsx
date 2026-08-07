@@ -33,6 +33,8 @@ import { resampleRecapBeforeReplay } from "../user/recapTest";
 import { usePlayVocabSession } from "./usePlayVocabSession";
 import { bundledPublicUrl } from "../../bundledPublicUrl";
 import { alternatesFromForms, gradeAnswer, mergePlayCorrectionRules } from "../../play/answerGrading";
+import { filterEntriesForPlayTrack } from "../../play/playTrackFilter";
+import { usePlayTrack } from "../../hooks/usePlayTrack";
 
 export function PlayDefiPage() {
   const { id } = useParams<{ id: string }>();
@@ -57,7 +59,11 @@ export function PlayDefiPage() {
     if (ask === "translation" || ask === "source") setAskSide(ask);
   }, []);
 
-  const entries = data?.entries ?? [];
+  const playTrack = usePlayTrack();
+  const entries = useMemo(
+    () => filterEntriesForPlayTrack(data?.entries ?? [], data?.tracks, playTrack),
+    [data?.entries, data?.tracks, playTrack],
+  );
   const correctionRules = useMemo(
     () => mergePlayCorrectionRules(data?.correctionRules),
     [data?.correctionRules],

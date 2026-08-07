@@ -16,6 +16,7 @@ import { fabriqueProgressRoutes } from "./routes/fabriqueProgress";
 import { billingRoutes } from "./routes/billing";
 import { stripeWebhookRoutes } from "./routes/stripeWebhook";
 import { listStoreMode } from "./store/listStore";
+import { initLexigoListsDbCapabilities, listTracksColumnEnabled } from "./store/lexigoListsDbCapabilities";
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 dotenv.config({ path: path.join(__dirname, "../../.env"), override: true });
@@ -48,5 +49,15 @@ const port = Number(process.env.PORT ?? "3001");
 
 const storeMode = listStoreMode();
 app.log.info({ storeMode }, "List store backend");
+
+if (storeMode === "supabase") {
+  await initLexigoListsDbCapabilities();
+  if (!listTracksColumnEnabled()) {
+    app.log.warn(
+      "lexigo_lists.tracks absent — filières VG1/VG2/VP liste non persistées en base. " +
+        "Exécute supabase/migrations/004_list_tracks.sql (npm run migrate:004-tracks).",
+    );
+  }
+}
 
 await app.listen({ host, port });

@@ -32,3 +32,48 @@ export function formatSchoolYearLabel(value: string | undefined): string {
   const key = String(value ?? "").trim() as SchoolYearValue;
   return SCHOOL_YEAR_LABELS[key] ?? (value || "—");
 }
+
+function isSchoolYearValue(value: string): value is SchoolYearValue {
+  return (SCHOOL_YEAR_VALUES as readonly string[]).includes(value);
+}
+
+/** Parse une ou plusieurs années (stockage « 6,8,9 » ou tableau formulaire). */
+export function parseSchoolYears(value: string | string[] | undefined | null): SchoolYearValue[] {
+  if (Array.isArray(value)) {
+    return value.map((v) => String(v).trim()).filter(isSchoolYearValue);
+  }
+  const raw = String(value ?? "").trim();
+  if (!raw) return [];
+  return raw
+    .split(/[,;]+/)
+    .map((part) => part.trim().replace(/ème$/i, ""))
+    .filter(isSchoolYearValue);
+}
+
+/** Sérialise pour API / base (ordre Harmos croissant, Gymnase en dernier). */
+export function serializeSchoolYears(years: string | string[] | undefined | null): string {
+  const unique = [...new Set(parseSchoolYears(years))];
+  unique.sort((a, b) => {
+    if (a === "Gymnase") return 1;
+    if (b === "Gymnase") return -1;
+    return Number(a) - Number(b);
+  });
+  return unique.join(",");
+}
+
+/** Une liste sans année renseignée correspond à toutes les années. */
+export function schoolYearListIncludes(listAnnee: string | undefined, year: string | undefined): boolean {
+  const years = parseSchoolYears(listAnnee);
+  if (years.length === 0) return true;
+  const target = String(year ?? "")
+    .trim()
+    .replace(/ème$/i, "");
+  if (!target) return true;
+  return years.some((y) => y === target || (target === "Gymnase" && y === "Gymnase"));
+}
+
+export function formatSchoolYearsDisplay(value: string | undefined): string {
+  const years = parseSchoolYears(value);
+  if (years.length === 0) return "—";
+  return years.map((y) => formatSchoolYearLabel(y)).join(", ");
+}

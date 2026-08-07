@@ -66,6 +66,7 @@ export async function loadPlayVocabListFromSnapshot(listId: string): Promise<Pla
     id: list.id,
     title: list.title,
     subject: list.subject,
+    tracks: list.tracks ?? "",
     correctionRules: { ...DEFAULT_CORRECTION_RULES, ...(list.correctionRules ?? {}) },
     entries,
   };

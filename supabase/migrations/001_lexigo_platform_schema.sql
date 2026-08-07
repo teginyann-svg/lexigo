@@ -125,6 +125,7 @@ create table if not exists public.lexigo_lists (
   classe text not null default '',
   annee text not null default '',
   niveau text not null default '',
+  tracks text not null default '',
   published boolean not null default false,
   is_platform_catalog boolean not null default true,
   owner_teacher_id uuid references public.profiles (id) on delete set null,

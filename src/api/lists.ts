@@ -38,7 +38,7 @@ export async function createList(): Promise<VocabList> {
 
 export async function patchList(
   id: string,
-  patch: Partial<Pick<VocabList, "title" | "description" | "subject" | "classe" | "annee" | "niveau" | "published" | "entries" | "correctionRules">>,
+  patch: Partial<Pick<VocabList, "title" | "description" | "subject" | "classe" | "annee" | "niveau" | "tracks" | "published" | "entries" | "correctionRules">>,
 ): Promise<VocabList> {
   return await fetchJson(`/api/lists/${encodeURIComponent(id)}`, {
     method: "PATCH",

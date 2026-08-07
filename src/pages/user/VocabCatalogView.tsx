@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { App, Breadcrumb, Card, Empty, Modal, Spin, Typography } from "antd";
+import { App, Breadcrumb, Card, Empty, Flex, Modal, Spin, Typography } from "antd";
 import { HomeOutlined } from "@ant-design/icons";
 import type { VocabList } from "../../api/types";
 import { LEXIGO_NAME } from "../../brand";
@@ -18,7 +18,10 @@ import {
 } from "./vocabCatalogChapters";
 import { buildChapterListIdMap } from "./resolveChapterList";
 import { isRecapTestReady } from "./recapTest";
+import { ChildTrackSelector } from "../../components/ChildTrackSelector";
 import { VocabGameModePicker } from "../../components/VocabGameModePicker";
+import { getUserPlayTrack, setUserPlayTrack } from "../../auth/userPlayTrackStorage";
+import type { PlayTrack } from "../../tracks";
 
 function catalogCoverSrcSet(coverFile: string): { src: string; srcSet: string } {
   const base = coverFile.replace(/\.jpe?g$/i, "");
@@ -76,6 +79,29 @@ export function VocabCatalogView() {
   const [busy, setBusy] = useState(true);
   const [pickList, setPickList] = useState<{ id: string; title: string } | null>(null);
 
+  const trackScope = useMemo(
+    () =>
+      selection
+        ? { classeKey: selection.classe.key, subject: selection.matiere.subject }
+        : null,
+    [selection],
+  );
+
+  const [playTrack, setPlayTrack] = useState<PlayTrack | null>(() =>
+    trackScope ? getUserPlayTrack(trackScope) : null,
+  );
+
+  useEffect(() => {
+    if (!trackScope) return;
+    setPlayTrack(getUserPlayTrack(trackScope));
+  }, [trackScope?.classeKey, trackScope?.subject]);
+
+  const handlePlayTrackChange = (track: PlayTrack) => {
+    if (!trackScope) return;
+    setUserPlayTrack(trackScope, track);
+    setPlayTrack(track);
+  };
+
   useEffect(() => {
     void (async () => {
       setBusy(true);
@@ -108,6 +134,18 @@ export function VocabCatalogView() {
     return null;
   }
 
+  if (!playTrack) {
+    return (
+      <div className="lexigo-vocab-catalog">
+        <div className="lexigo-vocab-catalog-inner">
+          <div className="lexigo-vocab-catalog-loading" style={{ paddingTop: 48 }}>
+            <ChildTrackSelector variant="screen" value={null} onChange={handlePlayTrackChange} />
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="lexigo-vocab-catalog">
       <div
@@ -137,6 +175,10 @@ export function VocabCatalogView() {
           ]}
         />
         <div className="lexigo-vocab-catalog-divider" aria-hidden />
+
+        <Flex justify="flex-end" style={{ marginBottom: 12 }}>
+          <ChildTrackSelector variant="compact" value={playTrack} onChange={handlePlayTrackChange} />
+        </Flex>
 
         {busy ? (
           <div className="lexigo-vocab-catalog-loading">
@@ -175,6 +217,7 @@ export function VocabCatalogView() {
           <VocabGameModePicker
             className="lexigo-vocab-catalog-play-actions"
             listId={pickList.id}
+            playTrack={playTrack}
             onNavigate={() => setPickList(null)}
           />
         ) : null}

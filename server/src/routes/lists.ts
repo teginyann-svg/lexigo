@@ -28,6 +28,7 @@ export async function listsRoutes(app: FastifyInstance) {
       classe: z.string().optional(),
       annee: z.string().optional(),
       niveau: z.string().optional(),
+      tracks: z.string().optional(),
       published: z.boolean().optional(),
       correctionRules: z
         .object({
