@@ -1,6 +1,12 @@
 import type { MenuProps } from "antd";
 import { LEXIGO_NAME } from "./brand";
-import { FABRIQUE_GAME, MULTIPLICATION_TOPIC, SPACE_QUEST_GAME } from "./gameCatalog";
+import {
+  CONJUGATION_TOPIC,
+  FABRIQUE_GAME,
+  MULTIPLICATION_TOPIC,
+  ORTHOGRAPHE_TOPIC,
+  SPACE_QUEST_GAME,
+} from "./gameCatalog";
 
 export type UserClasse = { key: string; label: string };
 
@@ -32,7 +38,10 @@ export const USER_GROUPES: readonly UserGroupe[] = [
 
 /** Matières disponibles par groupe (vide = entrée désactivée dans le menu). */
 export const USER_MATIERES_BY_GROUPE: Readonly<Record<string, readonly UserMatiere[]>> = {
-  langues: [{ key: "allemand", label: "Allemand", subject: "Allemand" }],
+  langues: [
+    { key: "francais", label: "Français", subject: "Français" },
+    { key: "allemand", label: "Allemand", subject: "Allemand" },
+  ],
   "math-sciences": [
     { key: "mathematiques", label: "Mathématiques", subject: "Mathématiques" },
   ],
@@ -44,12 +53,26 @@ const MENU_KEY_PREFIX = {
   groupe: "groupe",
   matiere: "matiere",
   vocabulaire: "vocabulaire",
+  conjugaison: "conjugaison",
+  orthographe: "orthographe",
+  verbox: "verbox",
+  verboxEntrainement: "verbox-entrainement",
+  verboxPhrases: "verbox-phrases",
+  dictees: "dictees",
   multiplication: "multiplication",
   fabrique: "fabrique",
   fusee: "fusee",
 } as const;
 
 export const VOCABULAIRE_VIEW = "vocabulaire";
+/** Hub Français — conjugaison (cartes Verbox / Entraînement / Phrases). */
+export const CONJUGAISON_HUB_VIEW = "conjugaison";
+/** Hub Français — orthographe (Dictées, …). */
+export const ORTHOGRAPHE_HUB_VIEW = "orthographe";
+export const VERBOX_VIEW = "verbox";
+export const VERBOX_ENTRAINEMENT_VIEW = "verbox-entrainement";
+export const VERBOX_PHRASES_VIEW = "verbox-phrases";
+export const DICTEE_VIEW = "dictees";
 export const MULTIPLICATION_VIEW = "multiplication";
 export const CALCULY_HOME_VIEW = "calculy";
 export const FABRIQUE_VIEW = "fabrique";
@@ -58,6 +81,12 @@ export const FUSEE_VIEW = "fusee";
 
 export type CourseView =
   | typeof VOCABULAIRE_VIEW
+  | typeof CONJUGAISON_HUB_VIEW
+  | typeof ORTHOGRAPHE_HUB_VIEW
+  | typeof VERBOX_VIEW
+  | typeof VERBOX_ENTRAINEMENT_VIEW
+  | typeof VERBOX_PHRASES_VIEW
+  | typeof DICTEE_VIEW
   | typeof MULTIPLICATION_VIEW
   | typeof CALCULY_HOME_VIEW
   | typeof FABRIQUE_VIEW
@@ -69,6 +98,20 @@ function gameLeavesForMatiere(
   groupeKey: string,
   matiere: UserMatiere,
 ): MenuProps["items"] {
+  // Conjugaison + Orthographe : disponibles pour tous les niveaux 6ème–11ème.
+  // Do not gate these leaves on classeKey.
+  if (matiere.key === "francais") {
+    return [
+      {
+        key: `${MENU_KEY_PREFIX.conjugaison}-${classeKey}-${groupeKey}-${matiere.key}`,
+        label: CONJUGATION_TOPIC.label,
+      },
+      {
+        key: `${MENU_KEY_PREFIX.orthographe}-${classeKey}-${groupeKey}-${matiere.key}`,
+        label: ORTHOGRAPHE_TOPIC.label,
+      },
+    ];
+  }
   if (matiere.key === "allemand") {
     return [
       {
@@ -139,6 +182,21 @@ export function parseCoursMenuKey(key: string): UserCourseSelection | null {
   if (key.startsWith(`${MENU_KEY_PREFIX.vocabulaire}-`)) {
     return parseCoursLeafKey(key.slice(`${MENU_KEY_PREFIX.vocabulaire}-`.length));
   }
+  if (key.startsWith(`${MENU_KEY_PREFIX.conjugaison}-`)) {
+    return parseCoursLeafKey(key.slice(`${MENU_KEY_PREFIX.conjugaison}-`.length));
+  }
+  if (key.startsWith(`${MENU_KEY_PREFIX.orthographe}-`)) {
+    return parseCoursLeafKey(key.slice(`${MENU_KEY_PREFIX.orthographe}-`.length));
+  }
+  if (key.startsWith(`${MENU_KEY_PREFIX.dictees}-`)) {
+    return parseCoursLeafKey(key.slice(`${MENU_KEY_PREFIX.dictees}-`.length));
+  }
+  if (key.startsWith(`${MENU_KEY_PREFIX.verboxEntrainement}-`)) {
+    return parseCoursLeafKey(key.slice(`${MENU_KEY_PREFIX.verboxEntrainement}-`.length));
+  }
+  if (key.startsWith(`${MENU_KEY_PREFIX.verbox}-`)) {
+    return parseCoursLeafKey(key.slice(`${MENU_KEY_PREFIX.verbox}-`.length));
+  }
   if (key.startsWith(`${MENU_KEY_PREFIX.multiplication}-`)) {
     return parseCoursLeafKey(key.slice(`${MENU_KEY_PREFIX.multiplication}-`.length));
   }
@@ -156,6 +214,30 @@ export function parseCoursMenuKey(key: string): UserCourseSelection | null {
 
 export function isVocabulaireView(searchParams: URLSearchParams): boolean {
   return searchParams.get("view")?.trim() === VOCABULAIRE_VIEW;
+}
+
+export function isConjugaisonHubView(searchParams: URLSearchParams): boolean {
+  return searchParams.get("view")?.trim() === CONJUGAISON_HUB_VIEW;
+}
+
+export function isVerboxView(searchParams: URLSearchParams): boolean {
+  return searchParams.get("view")?.trim() === VERBOX_VIEW;
+}
+
+export function isVerboxEntrainementView(searchParams: URLSearchParams): boolean {
+  return searchParams.get("view")?.trim() === VERBOX_ENTRAINEMENT_VIEW;
+}
+
+export function isVerboxPhrasesView(searchParams: URLSearchParams): boolean {
+  return searchParams.get("view")?.trim() === VERBOX_PHRASES_VIEW;
+}
+
+export function isOrthographeHubView(searchParams: URLSearchParams): boolean {
+  return searchParams.get("view")?.trim() === ORTHOGRAPHE_HUB_VIEW;
+}
+
+export function isDicteeView(searchParams: URLSearchParams): boolean {
+  return searchParams.get("view")?.trim() === DICTEE_VIEW;
 }
 
 export function isMultiplicationView(searchParams: URLSearchParams): boolean {
@@ -212,6 +294,12 @@ export function formatCourseSelectionLabel(selection: UserCourseSelection): stri
 
 export function viewForMenuKey(key: string): CourseView | undefined {
   if (key.startsWith(`${MENU_KEY_PREFIX.vocabulaire}-`)) return VOCABULAIRE_VIEW;
+  if (key.startsWith(`${MENU_KEY_PREFIX.conjugaison}-`)) return CONJUGAISON_HUB_VIEW;
+  if (key.startsWith(`${MENU_KEY_PREFIX.orthographe}-`)) return ORTHOGRAPHE_HUB_VIEW;
+  if (key.startsWith(`${MENU_KEY_PREFIX.dictees}-`)) return DICTEE_VIEW;
+  if (key.startsWith(`${MENU_KEY_PREFIX.verboxEntrainement}-`)) return VERBOX_ENTRAINEMENT_VIEW;
+  if (key.startsWith(`${MENU_KEY_PREFIX.verboxPhrases}-`)) return VERBOX_PHRASES_VIEW;
+  if (key.startsWith(`${MENU_KEY_PREFIX.verbox}-`)) return VERBOX_VIEW;
   if (key.startsWith(`${MENU_KEY_PREFIX.multiplication}-`)) return MULTIPLICATION_VIEW;
   if (key.startsWith(`${MENU_KEY_PREFIX.fabrique}-`)) return FABRIQUE_VIEW;
   if (key.startsWith(`${MENU_KEY_PREFIX.fusee}-`)) return FUSEE_VIEW;

@@ -1,0 +1,36 @@
+---
+description: Agent session habits — scope, commits, checks, and when to skip browser
+alwaysApply: true
+---
+
+# Agent workflow efficiency
+
+Complements `dev-server-stability.mdc`, `verify-ui-in-browser.mdc`, and `app-coherence.mdc`. Do not duplicate their dev/build/browser steps.
+
+## Scope per turn
+
+- **One coherent feature or fix** per request when possible (e.g. parent billing, then paywall, then tracks).
+- **Minimal diff** — touch only what the task requires; reuse existing modules (`src/tracks.ts`, `playTrackFilter.ts`, billing helpers, etc.).
+- If the user says **avoid crash**, **finish fast**, or **build only**: run **`npm run build`**; **skip** Simple Browser unless they ask for UI proof.
+
+## Verification shortcuts
+
+| Change type | Before handoff |
+| --- | --- |
+| UI / CSS / copy | `npm run build` + browser snapshot (unless user opted out) |
+| Supabase schema / lists store | `npm run verify:supabase` when schema or list columns changed |
+| Play tracks / list tagging | Confirm migrate `004` / `tracks` column still documented; smoke catalog filter |
+| Large release / “sauvegarde” | Update `CHANGELOG.md` + `README.md` if behavior changed (`lexilogo-save-updates-docs.mdc`) |
+
+## Git hygiene
+
+- **Commit only when the user asks** — do not proactively commit.
+- **Slice commits** by concern (platform, play, docs) when they request a commit.
+- **Never stage by default**: `tsconfig.tsbuildinfo`, `.env`, `.agents/`, `skills-lock.json`, local backups unless the task explicitly requires them.
+
+## User signals
+
+- **“Commit and push”** / **“commit push pr”** → status, diff, log, commit, push, PR (see user commit/PR protocol). After commit/push/PR/merge, always state whether Infomaniak **Build** / **Start** must change — see `infomaniak-deploy-remind.mdc`.
+- **“Relaunch / start dev”** → API `npm run server:dev` + frontend `npm run dev`; report **`Local:`** URL from terminal (expect **5173** + API **3001**).
+- **“Go on” / “finish”** → complete the **current** thread (fix TS errors, run build, summarize); do not start unrelated work.
+- **Long / slow chat** → follow `long-chat-performance.mdc` (global): minimal reads, no duplicate checks, offer a fresh thread for new topics.

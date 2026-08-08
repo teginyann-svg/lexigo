@@ -7,6 +7,13 @@ import type { PlayTrack } from "./tracks";
  * | Apprendre  | Swipe        |
  * | Tester     | WordChest    |
  *
+ * Français (hors Lexigo)
+ * | Hub        | Conjugaison          |
+ * | Apprendre  | Verbox               |
+ * | Réviser    | Verbox Entraînement / Verbox Phrases |
+ * | Hub        | Orthographe                          |
+ * | Réviser    | Dictées                              |
+ *
  * Maths (hors module Lexigo)
  * | Apprendre  | Calculy      |
  * | Réviser    | Space Quest  |
@@ -58,6 +65,48 @@ export const FABRIQUE_GAME = {
 
 export const MULTIPLICATION_TOPIC = {
   label: "Tables de multiplication",
+} as const;
+
+/** Hub Français — conjugaison (choix Verbox / Entraînement). Tous niveaux 6ème–11ème. */
+export const CONJUGATION_TOPIC = {
+  label: "Conjugaison",
+} as const;
+
+/** Module Verbox — référence conjugaison française (hors Lexigo vocab). */
+export const CONJUGATION_REF = {
+  key: "verbox",
+  label: "Verbox",
+  category: "apprendre" as const,
+  subtitle: "Référence",
+} as const;
+
+/** Module Verbox Entraînement — exercices de conjugaison. */
+export const CONJUGATION_PRACTICE = {
+  key: "verbox-entrainement",
+  label: "Verbox Entraînement",
+  category: "reviser" as const,
+  subtitle: "Exercices",
+} as const;
+
+/** Module Verbox Phrases — extraits classiques à trous. */
+export const CONJUGATION_CLOZE = {
+  key: "verbox-phrases",
+  label: "Verbox Phrases",
+  category: "reviser" as const,
+  subtitle: "Textes classiques à trous",
+} as const;
+
+/** Hub Français — orthographe (dictées, …). Tous niveaux 6ème–11ème. */
+export const ORTHOGRAPHE_TOPIC = {
+  label: "Orthographe",
+} as const;
+
+/** Module Dictées — textes classiques à écrire sous dictée. */
+export const DICTATION_MODULE = {
+  key: "dictees",
+  label: "Dictées",
+  category: "reviser" as const,
+  subtitle: "Textes classiques",
 } as const;
 
 export function getGameCategoryLabel(category: GameCategoryKey): string {

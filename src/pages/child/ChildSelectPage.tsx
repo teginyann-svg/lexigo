@@ -17,7 +17,7 @@ export function ChildSelectPage() {
     <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
       <section>
         <Typography.Title level={2} style={{ margin: 0 }}>
-          Je suis un élève
+          Je suis un(e) élève
         </Typography.Title>
         <Typography.Text type="secondary">
           Choisis ton prénom, puis entre ton PIN.

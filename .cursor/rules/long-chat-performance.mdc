@@ -1,0 +1,39 @@
+---
+description: Keep long agent chats fast — context economy, targeted tools, fresh threads
+alwaysApply: true
+---
+
+# Long chat performance
+
+When the thread is long or responses feel slow, **reduce context and tool load first** — do not keep re-reading the whole codebase or replaying finished work.
+
+## Context economy
+
+- **Read the minimum**: prefer `Grep` / targeted `Read` with `offset`+`limit` over full files or directory walks.
+- **One exploration pass**: if you already found the answer this session, reuse it — do not re-search the same symbols.
+- **Transcripts**: search by keyword; read a small window around matches — never read a transcript linearly end-to-end.
+- **Handoffs stay short**: state current goal, files touched, and blockers in a few bullets — not a full re-summary of the chat.
+- **No duplicate verification**: skip repeat build/browser passes when the last pass already covered the same diff.
+
+## Tool discipline
+
+- Batch independent lookups in parallel; avoid stacking many sequential reads + browser loops in one turn.
+- Cap broad searches (`head_limit`, narrow `glob`); use explore/Task only when the search space is genuinely large.
+- Prefer `npm run build` (or the project’s single check command) over multiple overlapping test runs unless the change requires more.
+- Do not attach or re-fetch large assets, logs, or generated files unless the task needs them.
+
+## Scope control
+
+- **One coherent slice per turn** when possible — finish it before opening unrelated work.
+- If the user’s ask is a **new topic** and the thread is already very long, **propose a fresh chat** with a 3–5 line recap (goal, key files, last known state). Continue here only if they want to stay in this thread.
+- When resuming after summary/context truncation, **re-anchor briefly** (read only the files you will edit) instead of reconstructing the entire prior conversation.
+
+## User-visible slowdown signals
+
+Treat these as triggers to tighten behavior immediately:
+
+- Repeated “conversation summarized” or context truncation
+- Timeouts, browser MCP failures, or sluggish tool results
+- User says the chat is slow, long, or laggy
+
+**Response:** narrow scope, skip optional verification, avoid broad exploration, and offer a fresh thread if the remaining work is substantial.

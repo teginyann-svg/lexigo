@@ -1,0 +1,40 @@
+---
+description: Canonical Lexigo language correction rules — reuse, don’t fork
+alwaysApply: true
+---
+
+# Language correction module (canonical)
+
+Lexigo has a **complete language correction module**. Reuse it for any new grading / orthographe / dictée / play answer check. Do **not** invent a parallel tolerance model (e.g. a slim 3-switch conjugation-only subset) when this module fits.
+
+## Source of truth
+
+| Layer | Location |
+| --- | --- |
+| Types | `CorrectionRules` in `src/api/types.ts` |
+| Defaults + normalize + fuzzy grade | `src/play/answerGrading.ts` (`DEFAULT_CORRECTION_RULES`, `normalizeForGrading`, `gradeAnswer`, `mergePlayCorrectionRules`) |
+| List admin UI (reference copy + switches) | `src/pages/ListEditPage.tsx` — step « Règles de correction » |
+| Dictées (module reuse example) | Settings modal in `src/pages/user/DictationView.tsx` + persist `src/dictation/dictationGradeSettings.ts` + score `src/dictation/gradeDictation.ts` |
+| Dictées defaults | **All tolerances off** — `DEFAULT_DICTATION_CORRECTION_RULES` (`caseSensitive: true`, trim/punctuation/accents false, `fuzzyMode: "exact"`). Do not reuse list defaults (`caseSensitive: false`) for dictation reset/load. |
+
+## Options (keep complete)
+
+When exposing correction settings to the user, include **all** of these (same labels / secondary hints as ListEdit unless product asks otherwise):
+
+1. **Ignorer les espaces** (`trim`) — trim début/fin
+2. **Ignorer la ponctuation** (`ignorePunctuation`)
+3. **Ignorer majuscules / minuscules** (UI invert of `caseSensitive`)
+4. **Ignorer les accents** (`ignoreAccents`) — diacritiques, ligatures, ß
+5. **Tolérance 10%** (`fuzzyMode: "lev10"`)
+6. **Tolérance 40%** (`fuzzyMode: "lev40"`)
+7. **Mode dyslexie** (`fuzzyMode: "jaroWinkler"`)
+
+Fuzzy modes are mutually exclusive with each other (and with exact when all off). Prefer a **Réinitialiser** action that restores `DEFAULT_CORRECTION_RULES`.
+
+## Agent rules
+
+- **Grade** with `gradeAnswer` / `normalizeForGrading` (or thin wrappers like `gradeDictation` that call them) — do not reimplement Levenshtein / Jaro-Winkler / accent fold.
+- **UI**: mirror ListEdit row pattern (title + secondary line + `Switch`); modal or card is fine; keep the full option set.
+- **Persistence**: module-specific storage keys are OK (e.g. `lexigo.dictation.correctionRules.v1`) as long as the **shape** stays `CorrectionRules`.
+- **Do not** fall back to `ConjugationGradeOptions` / `practiceGradeSettings` for new language-correction surfaces — that 3-option set is Verbox-entraînement scoped, not the full module.
+- If a feature needs only a subset temporarily, say so to the user first; default is the **complete** module.

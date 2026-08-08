@@ -3,6 +3,12 @@ import { Typography } from "antd";
 import { useUserCourseSelection } from "../userCourseSelectionContext";
 import {
   isCalculyHomeView,
+  isConjugaisonHubView,
+  isVerboxView,
+  isVerboxEntrainementView,
+  isVerboxPhrasesView,
+  isOrthographeHubView,
+  isDicteeView,
   isFabriqueView,
   isFuseeView,
   isMultiplicationView,
@@ -10,13 +16,25 @@ import {
   isVocabulaireView,
 } from "../userCourseNav";
 import { LEXIGO_NAME } from "../brand";
-import { MULTIPLICATION_TOPIC, FABRIQUE_GAME, SPACE_QUEST_GAME } from "../gameCatalog";
+import {
+  CONJUGATION_TOPIC,
+  ORTHOGRAPHE_TOPIC,
+  MULTIPLICATION_TOPIC,
+  FABRIQUE_GAME,
+  SPACE_QUEST_GAME,
+} from "../gameCatalog";
 import { VocabCatalogView } from "./user/VocabCatalogView";
 import { MathCatalogView } from "./user/MathCatalogView";
 import { MultiplicationHubView } from "./user/MultiplicationHubView";
 import { CalculyHomeView } from "./user/CalculyHomeView";
 import { FabriqueCatalogView } from "./user/FabriqueCatalogView";
 import { SpaceQuestHomeView } from "./user/SpaceQuestHomeView";
+import { ConjugationHubView } from "./user/ConjugationHubView";
+import { ConjugationReferenceView } from "./user/ConjugationReferenceView";
+import { ConjugationPracticeView } from "./user/ConjugationPracticeView";
+import { ConjugationClozeView } from "./user/ConjugationClozeView";
+import { OrthographeHubView } from "./user/OrthographeHubView";
+import { DictationView } from "./user/DictationView";
 
 /**
  * Accueil **utilisateur** (build jeu seul).
@@ -25,7 +43,13 @@ import { SpaceQuestHomeView } from "./user/SpaceQuestHomeView";
 export function GameHomePage() {
   const [searchParams] = useSearchParams();
   const selection = useUserCourseSelection();
+  const showConjugaisonHub = Boolean(selection) && isConjugaisonHubView(searchParams);
   const showVocab = Boolean(selection) && isVocabulaireView(searchParams);
+  const showVerbox = Boolean(selection) && isVerboxView(searchParams);
+  const showVerboxEntrainement = Boolean(selection) && isVerboxEntrainementView(searchParams);
+  const showVerboxPhrases = Boolean(selection) && isVerboxPhrasesView(searchParams);
+  const showOrthographeHub = Boolean(selection) && isOrthographeHubView(searchParams);
+  const showDictee = Boolean(selection) && isDicteeView(searchParams);
   const showMultiplication = Boolean(selection) && isMultiplicationView(searchParams);
   const showCalculyHome = Boolean(selection) && isCalculyHomeView(searchParams);
   const showFabrique = Boolean(selection) && isFabriqueView(searchParams);
@@ -34,6 +58,30 @@ export function GameHomePage() {
 
   if (showVocab) {
     return <VocabCatalogView />;
+  }
+
+  if (showConjugaisonHub) {
+    return <ConjugationHubView />;
+  }
+
+  if (showVerbox) {
+    return <ConjugationReferenceView />;
+  }
+
+  if (showVerboxEntrainement) {
+    return <ConjugationPracticeView />;
+  }
+
+  if (showVerboxPhrases) {
+    return <ConjugationClozeView />;
+  }
+
+  if (showOrthographeHub) {
+    return <OrthographeHubView />;
+  }
+
+  if (showDictee) {
+    return <DictationView />;
   }
 
   if (showCalculyHome) {
@@ -61,7 +109,8 @@ export function GameHomePage() {
       <div className="lexigo-user-home-hint">
         <Typography.Text type="secondary">
           Ouvrez <strong>Cours</strong>, choisissez votre classe et une activité ({LEXIGO_NAME},{" "}
-          {MULTIPLICATION_TOPIC.label}, {FABRIQUE_GAME.label} ou {SPACE_QUEST_GAME.label}).
+          {CONJUGATION_TOPIC.label}, {ORTHOGRAPHE_TOPIC.label}, {MULTIPLICATION_TOPIC.label},{" "}
+          {FABRIQUE_GAME.label} ou {SPACE_QUEST_GAME.label}).
         </Typography.Text>
       </div>
     );

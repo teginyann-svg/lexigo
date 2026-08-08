@@ -86,6 +86,8 @@ export const DEV_MATH_HUITIEME_SELECTION = devCourseSelection(
 
 export const DEV_LANG_SELECTION = devCourseSelection(DEV_DEFAULT_ANNEE, "langues", "allemand");
 
+export const DEV_FR_SELECTION = devCourseSelection(DEV_DEFAULT_ANNEE, "langues", "francais");
+
 function homeWith(params: URLSearchParams): To {
   return { pathname: USER_HOME_PATH, search: `?${params.toString()}` };
 }
@@ -127,6 +129,7 @@ export function getDevScreenSections(): DevScreenSection[] {
   const math7 = DEV_MATH_SEPTIEME_SELECTION;
   const math8 = DEV_MATH_HUITIEME_SELECTION;
   const lang = DEV_LANG_SELECTION;
+  const fr = DEV_FR_SELECTION;
 
   const sections: DevScreenSection[] = [
     {
@@ -163,6 +166,30 @@ export function getDevScreenSections(): DevScreenSection[] {
           to: homeWith(
             courseSelectionToSearchParams(lang, { view: "vocabulaire" }),
           ),
+        },
+        {
+          label: "Français — Conjugaison (hub)",
+          to: homeWith(courseSelectionToSearchParams(fr, { view: "conjugaison" })),
+        },
+        {
+          label: "Français — Verbox",
+          to: homeWith(courseSelectionToSearchParams(fr, { view: "verbox" })),
+        },
+        {
+          label: "Français — Verbox Entraînement",
+          to: homeWith(courseSelectionToSearchParams(fr, { view: "verbox-entrainement" })),
+        },
+        {
+          label: "Français — Verbox Phrases",
+          to: homeWith(courseSelectionToSearchParams(fr, { view: "verbox-phrases" })),
+        },
+        {
+          label: "Français — Orthographe (hub)",
+          to: homeWith(courseSelectionToSearchParams(fr, { view: "orthographe" })),
+        },
+        {
+          label: "Français — Dictées",
+          to: homeWith(courseSelectionToSearchParams(fr, { view: "dictees" })),
         },
       ],
     },
@@ -323,6 +350,16 @@ export function getDevScreenSections(): DevScreenSection[] {
           label: "Catalogue de jeux",
           to: childPlayPath(DEV_SAMPLE_CHILD_ID),
           note: "Session enfant + PIN requis",
+        },
+      ],
+    },
+    {
+      title: "Design system",
+      links: [
+        {
+          label: "Figma Colors (noms + rangs 1–10)",
+          to: "/dev/palette",
+          note: "src/styles/figmaPalette.ts",
         },
       ],
     },

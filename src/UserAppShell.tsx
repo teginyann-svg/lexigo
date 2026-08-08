@@ -82,7 +82,7 @@ export function UserAppShell() {
           <div className="lexigo-user-shell-header-end" style={{ display: "flex", alignItems: "center", gap: 8 }}>
             <Link to={CHILD_SELECT_PATH}>
               <Button type="primary" icon={<PlayCircleOutlined />} size="middle">
-                Je suis un élève
+                Je suis un(e) élève
               </Button>
             </Link>
             <AdminNavAvatar variant="user" />

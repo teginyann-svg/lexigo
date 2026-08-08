@@ -1,0 +1,33 @@
+---
+description: Avoid dev-server connection failures, port drift, and agent timeouts
+alwaysApply: true
+---
+
+# Dev server stability
+
+Symptoms: Simple Browser `ERR_CONNECTION_REFUSED`, agent tool timeouts mid-task, or tabs on `5174`/`5175` while code expects `5173`.
+
+## Fixed ports
+
+- **Frontend** (`vite.config.ts`): `server.port: 5173`, `server.strictPort: true` → **http://localhost:5173/**
+- **API**: Fastify on **3001** (`npm run server:dev` / `npm run server`); Vite proxies `/api` → `127.0.0.1:3001`
+- If **5173** is busy, Vite **exits** instead of silently hopping ports — free the port or stop the stale process, then restart.
+
+## One pair of servers
+
+- Do **not** start multiple `npm run dev` (or multiple API watchers) without clearing the old ones.
+- Before restarting: kill stale listeners on **5173** / **3001** if needed, then start API + Vite again.
+- For static preview after UI work: **`npm run build`** then **`npm run preview`** → **http://localhost:4173/** (API still required for `/api` via preview proxy).
+
+## Agent / browser workflow
+
+1. **Read the terminal** `Local:` line — never assume a port from an old message.
+2. If the browser cannot connect: confirm both Vite and API are running, then reload.
+3. Avoid stacking many parallel file reads + browser loops in one turn; prefer **build verify** when the user asks to avoid crash/timeouts.
+4. After each coherent UI edit: **`npm run build`** before treating the step complete (see `verify-ui-in-browser.mdc`).
+5. Sandbox note: `tsx watch` may need full permissions (`all`) locally — retry outside the sandbox if `EPERM` on IPC pipes.
+
+## Already guarded in config
+
+- Vite `strictPort: true` on dev and preview.
+- `/api` proxy on both `server` and `preview` in `vite.config.ts`.

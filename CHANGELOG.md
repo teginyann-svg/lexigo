@@ -8,6 +8,9 @@ Format: `MAJOR.MINOR.PATCH` (SemVer).
 
 ### Added
 
+- **Conjugaison** (Français, **tous niveaux 6ème–11ème**) : hub `?view=conjugaison` → **Verbox**, **Verbox Entraînement**, **Verbox Phrases** (extraits classiques à trous) ; API `/api/conjugation/*`.
+- **Orthographe** (Français, **tous niveaux 6ème–11ème**) : hub `?view=orthographe` → **Dictées** (`?view=dictees`) — 9 textes classiques (facile / moyen / difficile) + glossaire mots rares (`*`), TTS navigateur, correction par mots.
+- **Palette Figma Colors** : familles nommées + rangs 1–10 (`src/styles/figmaPalette.ts`, CSS `--palette-*`) ; page dev `/dev/palette`.
 - **Hub tables de multiplication** (`?view=multiplication`) : cartes **Calculy** et **Space Quest** avec mascottes ; parcours par classe (`src/math/multiplicationCourse.ts`, `src/gameCatalog.ts`).
 - **Calculy** : landing hero (`?view=calculy`) → catalogue Fabrique (`?view=fabrique`) ; jeu **Fabrique** (`/math/fabrique`) — observation, construction, quiz ; API progression `fabrique-tables` ; assets `public/calculy/`.
 - **Space Quest** : landing hero (`?view=space-quest`) → catalogue missions (`?view=fusee`) → landing mission (`/math/fusee`) → jeu (`&play=1`) ; cockpit HUD, viewport voyage, énergie, ceinture d’astéroïdes, atterrissage ; assets `public/space-quest/`.

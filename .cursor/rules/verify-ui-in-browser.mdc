@@ -1,0 +1,16 @@
+---
+description: After UI or user-visible behavior changes, verify in Simple Browser and show the user
+alwaysApply: true
+---
+
+# Verify UI in Simple Browser
+
+When a change affects **what the user sees** (React pages, CSS, copy, play flows, parent shell):
+
+1. **After each UI change** — whenever you finish a coherent edit to markup, styles, or user-visible behavior: run **`npm run build`** next, before unrelated edits or before you treat the step as complete. Do **not** stack multiple UI-only diffs and only build once at the end unless the user explicitly asked for a single batch build. If the user **only** uses **`npm run dev`**, HMR covers live dev, but still run **`npm run build`** after each UI change when they rely on a built bundle or asked for rebuild discipline.
+2. **Open or reuse Simple Browser** (Cursor IDE browser MCP): navigate to a running URL — **`npm run dev`** is fixed at **http://localhost:5173/** (`strictPort` in `vite.config.ts`). API must be up on **http://127.0.0.1:3001** (proxied as `/api`). Always read the active terminal **`Local:`** line — do not reuse an old port from chat history.
+3. **Prove it in the UI**: take a **snapshot** and/or **viewport screenshot** after navigation so the user can see the result in chat (not only “trust the diff”).
+4. If the server is not running, **start it yourself** — `npm run server:dev` + `npm run dev` (or preview on **4173** after build) — then reload.
+5. If the browser cannot reach localhost (environment limit), say so explicitly and still summarize what changed.
+
+Do **not** end a UI task with only “rebuild and refresh yourself” — drive the browser verification unless blocked.

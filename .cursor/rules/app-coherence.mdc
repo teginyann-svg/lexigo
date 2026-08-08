@@ -1,0 +1,52 @@
+---
+description: Keep the whole app coherent — copy, routing, billing, and claims must not contradict
+alwaysApply: true
+---
+
+# App coherence
+
+The user cannot manually verify consistency across the app. Treat **coherence as part of every feature**, not a follow-up. Avoid contradictions, incomplete stubs that read as final, and copy that describes content or access the product does not provide.
+
+## Before implementing
+
+When a prompt would change **catalog structure, tracks/filières, billing, paywall, or user-facing claims**, **say in chat first** (brief bullet list) which surfaces will need sync — then implement data + all dependent copy in the **same turn**. If the user’s ask would leave known contradictions unless scope is widened, **flag that and propose the aligned scope** before coding.
+
+Example pre-flight:
+
+> This adds list `tracks` → also updating: list edit UI, catalog filters, child play selector, API mapping, migration `004`, supabase README.
+
+## Layers to keep aligned
+
+| Layer | Source / surfaces |
+| --- | --- |
+| **Vocab lists & API** | `server` list store / routes, `src/api/lists.ts`, `src/api/types.ts`, hardcoded snapshot when used |
+| **Tracks / filières** | `src/tracks.ts`, list edit, catalog filters, child/admin play selectors, play session filter |
+| **School years / levels** | `src/schoolYears.ts`, server domain school years, parent/child catalog filters |
+| **Play modes** | Défi / Swipe / flashcards routes, `gameCatalog.ts`, home launchers — respect `lexilogo-play-defi-scope.mdc` |
+| **Parent platform** | Auth, children + PIN, assignments, dashboard (`/app`), trial banner |
+| **Billing & paywall** | Stripe checkout/portal/webhook, `RequirePlayAccess`, subscribe page, FAQ/README claims (14 j trial, Famille) |
+| **Child play** | Child catalog ↔ assigned lists ↔ track choice ↔ progress APIs |
+| **Multiplication hub** | Calculy / Fabrique / Space Quest entry points and nav — don’t orphan routes |
+| **Brand / deploy** | Skolia / skolia.ch naming, Infomaniak docs, env examples |
+| **Legal / support copy** | When product behavior or billing changes |
+
+## Triggers (audit in the same task)
+
+- Add/remove/rename lists fields (tracks, levels, published)
+- Change free/trial/paywall or Stripe plan wording
+- Change child assignment or play-access rules
+- Change track labels or filter semantics
+- Landing/home/catalog copy that references what ships
+- Deploy/env docs when runtime or `VITE_*` keys change
+
+## Agent checklist
+
+1. **Grep** old titles, removed fields, and misleading phrases across `src/` and `server/` (and docs if claims changed).
+2. **Update every dependent layer** from the table above — not only the file the user named.
+3. **Do not hand off** with “coming soon” stubs presented as complete product unless clearly marked.
+4. **`npm run build`**; run **`npm run verify:supabase`** when schema/list columns changed.
+5. **Browser snapshot** on user-visible pages the user cannot easily verify (catalog, play entry, parent `/app` if touched).
+
+## Copy standard
+
+Plain, specific, no fluff. One idea per sentence. Do not claim features, list counts, or access rules the product does not implement. Match existing Lexilogo / Skolia tone and UI tokens.

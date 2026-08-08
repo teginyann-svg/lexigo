@@ -1,0 +1,58 @@
+---
+description: Dictées (Orthographe) — per-class length + age-calibrated vocabulary
+globs: src/dictation/**/*.ts,src/pages/user/DictationView.tsx,src/pages/user/OrthographeHubView.tsx
+alwaysApply: false
+---
+
+# Dictées — longueur, vocabulaire par âge, glossaire
+
+Audience: **5H–11H** (app: **6ème–11ème**). Vocabulary must match age — not only length.
+
+Sources:
+- `src/dictation/corpus/rawFacile.ts` · `rawMoyen.ts` · `rawDifficile9.ts` · `rawDifficile1011.ts`
+- Profiles: `src/dictation/dictationYearBands.ts`
+- Rebuild: `node scripts/build-age-dictation-corpus.mjs`
+
+## Longueur + vocabulaire (do not regress)
+
+| Classe | Mots | Pool (`classeKeys`) | Vocabulaire |
+| --- | --- | --- | --- |
+| **6ème** | **40–60** | `RAW_FACILE` `["6"]` | Phrases courtes, mots courants, accords ; contes/fables simples |
+| **7ème** | **70–85** | `RAW_MOYEN` `["7","8"]` | Accessible 10–12 ans |
+| **8ème** | **85–100** | `RAW_MOYEN` | Même pool, extrait plus long |
+| **9ème** | **100–120** | `RAW_DIFFICILE_9` `["9"]` | Littéraire **clair** (Hugo, La Fontaine, Perrault, Daudet…) |
+| **10ème** | **120–135** | `RAW_DIFFICILE_1011` `["10","11"]` | Dense (Baudelaire, Voltaire, Zola, Flaubert…) |
+| **11ème** | **135–150** | `RAW_DIFFICILE_1011` | Même pool dense, extrait plus long |
+
+UI: **20 texts per année** via `classeKeys`. Difficulty tag kept. Slice on **sentence ends** up to `maxWords`. No « ta classe » copy.
+
+Do **not** give 10–11 dense texts to 9ème. Do **not** put Candide / Horla / Germinal-level lexicon in 6–8ème.
+
+## Every new text
+
+1. `classeKeys` set explicitly.
+2. Word count near top of band; end on `.` `!` `?` `…`.
+3. `glossary`: only truly rare terms; kid-friendly FR definitions; `*` in text.
+4. Prefer authentic classic wording; age-appropriate lexicon for the band.
+5. **Never** pad length with meta filler (« Les enfants écoutent… », « Le récit reste clair… », etc.). Extend with story/poem content only.
+
+## Modalities
+
+1. **Préparation** — text shown; copy into notebook; glossary.
+2. **Dictée** — free browser TTS (voice / rate / pause / phrases); write + grade.
+
+## Pause entre phrases (écriture manuscrite)
+
+Calibrate **Entre phrases** for handwriting, not oral-only pacing:
+
+- 7–8 ans ≈ **2–3 min**/phrase (~5–8 mpm)
+- 11–12 ans ≈ **1–1,5 min**/phrase (~15 mpm)
+
+UI range: **1–3 min** (`SENTENCE_PAUSE_*` in `dictationSpeech.ts`). Defaults by classe (6ème longer → 11ème shorter). **Entre répétitions**: **5 s–1 min**.
+
+Setup: Modalité → Texte → Commencer.
+
+## Module wiring
+
+- Hub: `?view=orthographe` · Module: `?view=dictees`
+- Available **6ème–11ème**

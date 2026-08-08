@@ -1,0 +1,37 @@
+---
+description: Do not regress tuned UI/behavior without explicit user intent; ask before tradeoffs
+alwaysApply: true
+---
+
+# No implicit regression
+
+When the user asks for a fix or feature, **do not undo or weaken** behavior they already approved or explicitly locked — unless their message **clearly implies** they want that tradeoff.
+
+## Default: preserve tuned behavior
+
+Examples of “locked” unless the user clearly asks otherwise:
+
+- Play card **section spacing** and action-band vertical inset (`lexilogo-ui-style-vibe.mdc`)
+- **Défi vs flashcards** scope separation (`lexilogo-play-defi-scope.mdc`)
+- Brand / primary tokens and Figtree typography (project UI rules)
+- Track filter semantics (VG1 / VG2 / VP) once shipped
+- Parent trial → paywall → Stripe access rules once approved
+- Other polish called out in rules, CHANGELOG, or prior “don’t change unless I say so”
+
+## Before applying a tradeoff fix
+
+If the only way to satisfy the request **regresses** something above:
+
+1. **Stop** — do not silently apply the regression.
+2. **Signal** what would be lost (one short paragraph: what changes, what breaks visually/behaviorally).
+3. **Ask** whether they really want that tradeoff, or prefer a different approach that keeps both goals.
+
+Only proceed with the regressing change after they confirm (or their wording already implies acceptance of the tradeoff).
+
+## Branch / merge awareness
+
+Before copying tokens, CSS, or layout from another branch or an older commit, **diff** against the user’s current tuned values. Do not replace tighter polish with older defaults “because that’s what the file had.”
+
+## Restoring lost polish
+
+If polish was lost by branch drift or an accidental overwrite, **restore the tuned values** and tell the user what happened — do not treat the regression as the new baseline.

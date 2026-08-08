@@ -1,0 +1,49 @@
+---
+description: Verbox Phrases — difficulty levels + rare-word glossary (*) for classic cloze texts
+globs: src/conjugation/classicClozeCorpus.ts,src/pages/user/ConjugationClozeView.tsx
+alwaysApply: false
+---
+
+# Verbox Phrases — glossaire & difficulté
+
+Audience: enfants **10–16 ans**. Source of truth: `src/conjugation/classicClozeCorpus.ts` (`TEXT_META` + `text(...)`).
+
+When **adding or editing** classic excerpts, keep the same system.
+
+## Every new text must have
+
+1. **5 paragraphs** with conjugation blanks (`expected` + infinitive `hint`).
+2. **`TEXT_META[id]`** with:
+   - `difficulty`: `facile` | `moyen` | `difficile`
+   - `glossary`: only **truly rare** words/verbs for this age (kid-friendly FR definitions)
+3. Enrichment already stars glossary terms in prose and marks matching blanks as `rare` (`*`).
+
+## Difficulty criteria (same rubric)
+
+| Level | Lexique | Structure |
+| --- | --- | --- |
+| **facile** | Everyday verbs/nouns; ≤ ~2 rare items | Mostly short SVO / simple narrative |
+| **moyen** | Several literary / period words; some rare verbs | Relatives, passé simple density, mild subordination |
+| **difficile** | Archaic, poetic, or dense rare lexicon | Inversions, poetic syntax, imparfait du subjonctif, heavy subordination |
+
+Classify from **both** rare vocab **and** sentence structure — not story familiarity alone.
+
+## Glossary rules
+
+- **Include** only words/verbs / short fixed expressions that a typical 10–16 reader may not know (`alléché`, `seoir`, `eût`, `breuvage`, `mugir`, …).
+- **Do not** gloss common school words (`maison`, `balcon`, `vers`, `aimer`, …) just to fill a list.
+- Definitions: plain French, one short idea, no academic fluff.
+- Terms in `glossary` must appear in the excerpt (prose and/or blank `expected` / `hint`) so `*` and the “Mots rares (*)” block stay useful.
+- Prefer listing both a rare conjugated form and its infinitive when the blank uses that verb (`seyait` + `seoir`).
+
+## UI (do not regress)
+
+- Catalog grouped **Facile → Moyen → Difficile**.
+- Under the passage: **Mots rares (*)** with definitions for terms in the selected paragraphs.
+- Score copy: **formes correctes** (not “trous”).
+
+## Do not
+
+- Invent generic filler sentences unrelated to a real classic excerpt.
+- Drop the glossary for a new text “because it’s easy” — use a short glossary or genuinely rare items only; empty glossary is OK only if nothing is rare.
+- Reintroduce difficulty labels without updating `TEXT_META`.

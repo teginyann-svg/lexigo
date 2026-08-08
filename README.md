@@ -29,6 +29,8 @@ Setup Supabase / Stripe : [`docs/etape-0-comptes-et-outils.md`](docs/etape-0-com
 
 Intégration espace parent (connexion, mot de passe oublié, redirects Supabase) : [`docs/integration-espace-parent-skolia.md`](docs/integration-espace-parent-skolia.md).
 
+**Playbook produit (phases 1–15, adapté de BassBird)** : [`docs/Building-an-Educational-Platform-Playbook-Lexigo.md`](docs/Building-an-Educational-Platform-Playbook-Lexigo.md).
+
 ## Production (skolia.ch)
 
 Build et déploiement Infomaniak (nginx + Node + Supabase + Stripe) :
@@ -71,6 +73,9 @@ Voir `.env.example`. Principales :
 
 - **Skolia** : espace parent (`/login`, `/app`), mot de passe oublié / réinitialisation, profils enfants, abonnement Stripe, catalogue cours.
 - **Lexigo** : listes de vocabulaire, **Défi** (saisie), **Swipe** (glisser).
+- **Français** (tous niveaux **6ème–11ème**) :
+  - Hub **Conjugaison** (`?view=conjugaison`) → **Verbox**, **Verbox Entraînement**, **Verbox Phrases** (textes à trous) ; API `/api/conjugation`.
+  - Hub **Orthographe** (`?view=orthographe`) → **Dictées** (`?view=dictees`) : textes classiques classés par difficulté + glossaire des mots rares (`*`), lecture à voix haute (navigateur).
 - **Tables de multiplication** (menu Cours → Mathématiques) :
   - **Hub** (`?view=multiplication`) — **Calculy** (apprendre) et **Space Quest** (réviser).
   - **Calculy** (`?view=calculy`) — landing hero → catalogue **Fabrique** (`?view=fabrique`) : tables 2–12 selon la classe, 3 niveaux par table (`/math/fabrique?table=&tier=&annee=`).

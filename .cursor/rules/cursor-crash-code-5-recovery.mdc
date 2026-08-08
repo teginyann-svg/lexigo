@@ -1,0 +1,32 @@
+---
+description: Cursor crash exit code 5 — ask before backing up Application Support
+alwaysApply: true
+---
+
+# Cursor crash (exit code 5)
+
+## When this applies
+
+If **Cursor crashes with exit code 5** more than **3 times in the same session** (dev server restarts, terminal tasks, or user reports), treat it as an IDE/environment issue — not an app code bug.
+
+Do **not** keep retrying the same dev/build loop indefinitely; suggest this recovery path instead.
+
+## Fix (Mac — user must approve first)
+
+**Never run these commands without explicit user approval.** Explain what they do, ask, and **wait for their reply** before executing.
+
+```bash
+cd ~/Library
+cd "Application Support"
+mv Cursor CursorBackup
+```
+
+This renames the Cursor app data folder to `CursorBackup` (fresh state on next launch). The user may need to sign in again or reconfigure Cursor.
+
+## Agent behavior
+
+1. **Track** code-5 crashes mentioned in the session (terminal exit code 5, SIGKILL after Cursor instability, user saying “Cursor crashed code 5”).
+2. **After the 3rd occurrence**, stop assuming a code fix — propose the backup-folder steps above.
+3. **Ask** clearly: “Want me to run the Cursor Application Support backup (`mv Cursor CursorBackup`)?”
+4. **Wait** for yes/no. Do not run on “finish”, “go on”, or unrelated approvals.
+5. If the user declines, continue with other workarounds (single dev server, avoid parallel browser + heavy builds) and do not nag unless crashes continue.

@@ -94,6 +94,9 @@ const FabriqueTablesPage = lazyWithRetry(() =>
 const DevScreensPage = lazyWithRetry(() =>
   import("./pages/dev/DevScreensPage").then((m) => ({ default: m.DevScreensPage })),
 );
+const DevFigmaPalettePage = lazyWithRetry(() =>
+  import("./pages/dev/DevFigmaPalettePage").then((m) => ({ default: m.DevFigmaPalettePage })),
+);
 
 /** Anciens liens `/play/:id` (flashcards) et `/apword/:id` → Swipe. */
 function PlaySwipeLegacyRedirect() {
@@ -221,7 +224,10 @@ export function App() {
               {playRoutes}
             </Route>
             {import.meta.env.DEV ? (
-              <Route path="/dev/screens" element={<DevScreensPage />} />
+              <>
+                <Route path="/dev/screens" element={<DevScreensPage />} />
+                <Route path="/dev/palette" element={<DevFigmaPalettePage />} />
+              </>
             ) : null}
             <Route path="*" element={<Navigate to={USER_HOME_PATH} replace />} />
           </Routes>

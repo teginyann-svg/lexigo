@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Bakbak+One&family=Figtree:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Bakbak+One&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Figtree:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap");
 
 html,
 body {
@@ -7099,5 +7099,2017 @@ body.lexigo-fabrique-carrying .lexigo-fabrique-build-slots .lexigo-fabrique-chip
   padding: 24px 16px 48px;
   background: #f6f7fb;
   min-height: 100vh;
+}
+
+/* —— Verbox (conjugaison FR) —— accent: Daybreak Blue · row 4 —— */
+.lexigo-conjugation-ref {
+  width: 100%;
+  /* Match the comfortable Verbox column width (measured on screen). */
+  max-width: 675px;
+  margin: 0 auto;
+  padding: 8px 16px 56px;
+  box-sizing: border-box;
+  align-self: stretch;
+  --verbox-accent: var(--palette-blue-4, #69b1ff);
+  --verbox-accent-soft: var(--palette-blue-1, #e6f4ff);
+  --verbox-accent-strong: var(--palette-blue-6, #1677ff);
+  --verbox-gold: var(--palette-gold-3, #ffe58f);
+  --verbox-gold-deep: var(--palette-gold-5, #ffc53d);
+}
+
+@keyframes lexigo-verbox-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.lexigo-conjugation-hero {
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0 0 16px;
+  padding: 16px 20px 28px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid #e6e9ef;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+}
+
+.lexigo-conjugation-breadcrumb {
+  margin-bottom: 12px;
+}
+
+.lexigo-conjugation-hero-inner {
+  margin-bottom: 18px;
+}
+
+.lexigo-conjugation-hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--verbox-accent-strong);
+  background: color-mix(in srgb, var(--verbox-accent-soft) 85%, #fff);
+  border: 1px solid color-mix(in srgb, var(--verbox-accent) 55%, #fff);
+}
+
+.lexigo-conjugation-hero-copy .lexigo-math-catalog-header-title-row {
+  align-items: center;
+  gap: 10px;
+}
+
+.lexigo-conjugation-hero-copy .lexigo-math-catalog-header-title-row > *:not(h2) {
+  display: inline-flex;
+  align-items: center;
+  align-self: center;
+}
+
+.lexigo-conjugation-hero-title.ant-typography {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  background: linear-gradient(
+    105deg,
+    var(--palette-blue-7, #0958d9) 0%,
+    var(--palette-blue-5, #4096ff) 45%,
+    var(--palette-blue-4, #69b1ff) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.lexigo-conjugation-settings-btn.ant-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #676879;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 8px;
+  font-size: 20px;
+  line-height: 1;
+}
+
+.lexigo-conjugation-settings-btn.ant-btn .anticon {
+  font-size: 20px;
+}
+
+.lexigo-conjugation-settings-btn.ant-btn:hover {
+  color: var(--palette-blue-7, #0958d9) !important;
+  background: var(--verbox-accent-soft) !important;
+}
+
+.lexigo-conjugation-grade-settings {
+  width: min(280px, 78vw);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.lexigo-conjugation-grade-settings-lead {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: #676879;
+}
+
+.lexigo-conjugation-grade-settings-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0;
+  font-size: 14px;
+  color: #323338;
+  cursor: pointer;
+}
+
+.lexigo-conjugation-help-btn.ant-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--verbox-accent-strong);
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 8px;
+  font-size: 22px;
+  line-height: 1;
+}
+
+.lexigo-conjugation-help-btn.ant-btn .anticon {
+  font-size: 22px;
+}
+
+.lexigo-conjugation-help-btn.ant-btn:hover {
+  color: var(--palette-blue-7, #0958d9) !important;
+  background: var(--verbox-accent-soft) !important;
+}
+
+.lexigo-conjugation-help {
+  max-width: 260px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: #323338;
+}
+
+.lexigo-conjugation-help p {
+  margin: 0 0 8px;
+}
+
+.lexigo-conjugation-help p:last-child {
+  margin-bottom: 0;
+}
+
+.lexigo-conjugation-help em {
+  font-style: normal;
+  font-weight: 600;
+  color: var(--verbox-accent-strong);
+}
+
+/* Shared help popover controls (all modules) — see help-button-presentation.mdc */
+.lexigo-help {
+  max-width: 292px;
+}
+
+.lexigo-help-controls {
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border-radius: 10px;
+  border: 1px solid #e6e9ef;
+  background: #f6f7fb;
+}
+
+.lexigo-help-controls li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 36px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(50, 51, 56, 0.04);
+}
+
+.lexigo-help-chip {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: rgba(97, 97, 255, 0.1);
+  color: #6161ff;
+  font-size: 14px;
+}
+
+.lexigo-help-chip--pair {
+  gap: 1px;
+  font-size: 11px;
+}
+
+.lexigo-help-chip--accent {
+  background: rgba(226, 68, 92, 0.1);
+  color: #e2445c;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.lexigo-help-control-text {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+  gap: 1px;
+  font-size: 12px;
+  line-height: 1.25;
+  color: #676879;
+}
+
+.lexigo-help-control-text strong {
+  font-size: 13px;
+  font-weight: 650;
+  color: #323338;
+}
+
+.lexigo-help-keys {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 4px;
+}
+
+.lexigo-help-controls kbd {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.4rem;
+  height: 1.4rem;
+  padding: 0 5px;
+  border-radius: 5px;
+  border: 1px solid #c3c6d4;
+  background: #f6f7fb;
+  font-family: Figtree, system-ui, sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+  color: #323338;
+  box-shadow: 0 1px 0 #e6e9ef;
+}
+
+.lexigo-conjugation-search-wrap {
+  width: 100%;
+  margin-top: 4px;
+  margin-bottom: 4px;
+}
+
+.lexigo-conjugation-result {
+  margin-top: 28px;
+}
+
+/* AutoComplete + custom Input: keep the field in normal flow (not absolute-shifted). */
+.lexigo-conjugation-search.ant-select {
+  width: 100% !important;
+  max-width: none;
+  display: block;
+}
+
+.lexigo-conjugation-search .ant-select-selector {
+  position: relative !important;
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.lexigo-conjugation-search .ant-select-selection-wrap {
+  display: flex !important;
+  align-items: center !important;
+  width: 100% !important;
+  inset: auto !important;
+}
+
+.lexigo-conjugation-search .ant-select-selection-search {
+  position: static !important;
+  inset: auto !important;
+  display: block !important;
+  flex: 1 1 auto;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.lexigo-conjugation-search .ant-select-selection-search-input,
+.lexigo-conjugation-search .ant-input-affix-wrapper {
+  width: 100% !important;
+  max-width: none !important;
+}
+
+.lexigo-conjugation-search .ant-input-affix-wrapper {
+  display: flex !important;
+  align-items: center;
+  border: 1px solid color-mix(in srgb, var(--verbox-accent) 45%, #e6e9ef) !important;
+  background: rgba(255, 255, 255, 0.72);
+  border-radius: 10px;
+  min-height: 48px;
+  height: 48px;
+  padding-inline: 14px;
+  font-size: 16px;
+  line-height: 1.4;
+  box-shadow: none;
+}
+
+.lexigo-conjugation-search .ant-input-affix-wrapper > input.ant-input {
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.lexigo-conjugation-search .ant-input-affix-wrapper:hover,
+.lexigo-conjugation-search .ant-input-affix-wrapper-focused,
+.lexigo-conjugation-search .ant-input-affix-wrapper:focus-within {
+  border-color: var(--verbox-accent-strong) !important;
+  background: #fff;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--verbox-accent) 28%, transparent);
+}
+
+.lexigo-conjugation-search .ant-input-affix-wrapper .anticon {
+  color: var(--verbox-accent-strong);
+  font-size: 16px;
+}
+
+.lexigo-conjugation-hit {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.lexigo-conjugation-hit-inf {
+  font-weight: 600;
+  color: #323338;
+}
+
+.lexigo-conjugation-loading {
+  display: flex;
+  justify-content: center;
+  padding: 56px 0;
+}
+
+.lexigo-conjugation-empty {
+  padding: 28px 20px 32px;
+  border-radius: 12px;
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--verbox-accent-soft) 70%, #fff), #fff 70%);
+  border: 1px dashed color-mix(in srgb, var(--verbox-accent) 55%, #e6e9ef);
+  animation: lexigo-verbox-fade-up 0.45s ease-out both;
+}
+
+.lexigo-conjugation-empty .ant-empty-description {
+  color: #676879;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.lexigo-conjugation-empty .ant-empty-description em {
+  font-style: normal;
+  font-weight: 600;
+  color: var(--verbox-accent-strong);
+}
+
+.lexigo-conjugation-verb {
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+  background: #ffffff;
+  border-radius: 12px;
+  border: 1px solid #e6e9ef;
+  box-shadow: 0 8px 28px rgba(50, 51, 56, 0.07);
+  padding: 22px 22px 28px;
+  overflow: hidden;
+  animation: lexigo-verbox-fade-up 0.4s ease-out both;
+}
+
+.lexigo-conjugation-verb::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(
+    90deg,
+    var(--palette-blue-7, #0958d9),
+    var(--palette-blue-5, #4096ff),
+    var(--palette-blue-4, #69b1ff)
+  );
+}
+
+.lexigo-conjugation-verb-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 22px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #eef0f5;
+}
+
+.lexigo-conjugation-verb-title-block {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px;
+  min-width: 0;
+}
+
+.lexigo-conjugation-verb-infinitive.ant-typography {
+  display: inline-block;
+  margin: 0;
+  padding: 8px 18px;
+  /* Daybreak Blue · column/row 5, texte blanc */
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--palette-blue-5, #4096ff), var(--palette-blue-6, #1677ff));
+  color: #ffffff;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  box-shadow: 0 6px 16px rgba(22, 119, 255, 0.28);
+}
+
+.lexigo-conjugation-verb-group {
+  font-size: 13px;
+  font-weight: 600;
+  color: #676879;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: #f5f6f8;
+  border: 1px solid #e6e9ef;
+}
+
+.lexigo-conjugation-verb-aux {
+  margin-inline-end: 0;
+  flex-shrink: 0;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+/* Avoir → Daybreak Blue */
+.lexigo-conjugation-verb-aux--avoir {
+  color: var(--palette-blue-7, #0958d9);
+  background: var(--palette-blue-1, #e6f4ff);
+  border-color: var(--palette-blue-3, #91caff);
+}
+
+/* Être → Cyan */
+.lexigo-conjugation-verb-aux--etre {
+  color: var(--palette-cyan-7, #08979c);
+  background: var(--palette-cyan-1, #e6fffb);
+  border-color: var(--palette-cyan-3, #87e8de);
+}
+
+/* Avoir / être → Purple */
+.lexigo-conjugation-verb-aux--mixed {
+  color: var(--palette-purple-7, #531dab);
+  background: var(--palette-purple-1, #f9f0ff);
+  border-color: var(--palette-purple-3, #d3adf7);
+}
+
+.lexigo-conjugation-mode {
+  margin-bottom: 30px;
+  animation: lexigo-verbox-fade-up 0.45s ease-out both;
+}
+
+.lexigo-conjugation-mode:nth-child(2) {
+  animation-delay: 0.04s;
+}
+.lexigo-conjugation-mode:nth-child(3) {
+  animation-delay: 0.08s;
+}
+.lexigo-conjugation-mode:nth-child(4) {
+  animation-delay: 0.12s;
+}
+.lexigo-conjugation-mode:nth-child(5) {
+  animation-delay: 0.16s;
+}
+.lexigo-conjugation-mode:nth-child(6) {
+  animation-delay: 0.2s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lexigo-conjugation-empty,
+  .lexigo-conjugation-verb,
+  .lexigo-conjugation-mode {
+    animation: none;
+  }
+}
+
+.lexigo-conjugation-mode-title.ant-typography {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0 0 14px;
+  padding: 9px 16px 9px 14px;
+  /* Calendula Gold · column/row 3 fond (modes) */
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(90deg, var(--verbox-gold), color-mix(in srgb, var(--verbox-gold) 35%, #fff));
+  color: #323338;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.3;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.lexigo-conjugation-tense-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 14px;
+}
+
+/* Ordre / colonnes type Bescherelle (simples | composés). */
+.lexigo-conjugation-book-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 18px;
+  align-items: start;
+}
+
+.lexigo-conjugation-book-col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+@media (max-width: 720px) {
+  .lexigo-conjugation-book-cols {
+    grid-template-columns: 1fr;
+  }
+
+  .lexigo-conjugation-hero {
+    padding: 14px 14px 24px;
+  }
+}
+
+.lexigo-conjugation-tense-card {
+  background: #fff;
+  border: 1px solid #e6e9ef;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    border-color 0.18s ease;
+}
+
+.lexigo-conjugation-tense-card:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--verbox-accent) 55%, #e6e9ef);
+  box-shadow: 0 8px 20px rgba(22, 119, 255, 0.1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lexigo-conjugation-tense-card {
+    transition: none;
+  }
+
+  .lexigo-conjugation-tense-card:hover {
+    transform: none;
+  }
+}
+
+.lexigo-conjugation-tense-card .ant-card-head {
+  min-height: 42px;
+  padding: 0 14px;
+  border-bottom: 1px solid #eef0f5;
+  font-weight: 600;
+  color: var(--palette-blue-6, #1677ff);
+  background: linear-gradient(180deg, #fafbff 0%, #fff 100%);
+  border-radius: 10px 10px 0 0;
+}
+
+.lexigo-conjugation-tense-card .ant-card-head-title {
+  color: var(--palette-blue-6, #1677ff);
+}
+
+.lexigo-conjugation-tense-card .ant-card-body {
+  padding: 8px 10px 12px;
+}
+
+.lexigo-conjugation-tense-card .ant-table-tbody > tr > td {
+  font-variant-numeric: tabular-nums;
+}
+
+.lexigo-conjugation-form {
+  font-weight: 600;
+  color: #323338;
+}
+
+.lexigo-conjugation-form-hard {
+  /* Dust Red · row 6 (Figma palette) */
+  color: var(--palette-red-6, #f5222d);
+  font-weight: 700;
+}
+
+/* —— Conjugaison hub —— */
+.lexigo-conjugation-hub .lexigo-conjugation-hub-card {
+  background: #fff;
+  border: 1px solid #e6e9ef;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+/* —— Verbox Entraînement —— */
+.lexigo-conjugation-practice-setup,
+.lexigo-conjugation-practice-play,
+.lexigo-conjugation-practice-score {
+  margin-top: 8px;
+}
+
+.lexigo-conjugation-practice-panel {
+  background: #fff;
+  border: 1px solid #e6e9ef;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+  padding: 20px 20px 8px;
+}
+
+.lexigo-dictation-modality-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.lexigo-dictation-prep-instruction {
+  margin: 0 0 14px !important;
+  font-size: 15px;
+  color: #323338;
+}
+
+.lexigo-dictation-prep-text {
+  font-family: "EB Garamond", Garamond, Georgia, "Times New Roman", serif;
+  font-size: 20px;
+  line-height: 1.7;
+}
+
+.lexigo-dictation-length-slider {
+  max-width: 36rem;
+  margin: 8px 0 4px;
+  padding: 0 8px 8px;
+}
+
+.lexigo-dictation-length-slider .ant-slider-mark-text {
+  font-size: 12px;
+  color: #676879;
+}
+
+.lexigo-dictation-length-value {
+  display: block;
+  margin-top: 4px;
+  font-size: 14px;
+}
+
+.lexigo-dictation-play-card {
+  position: relative;
+}
+
+.lexigo-dictation-settings-modal-body {
+  display: flex;
+  flex-direction: column;
+  max-height: min(70vh, 640px);
+  overflow: auto;
+  padding-right: 4px;
+}
+
+.lexigo-dictation-settings-section-title.ant-typography {
+  margin: 0 0 6px !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  color: #323338;
+}
+
+.lexigo-dictation-settings-section-title .anticon {
+  color: #6161ff;
+}
+
+.lexigo-dictation-settings-section-lead {
+  margin: 0 0 12px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: #676879;
+}
+
+.lexigo-dictation-speech-settings {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.lexigo-dictation-speech-settings--modal {
+  max-width: none;
+}
+
+.lexigo-dictation-speech-settings .lexigo-dictation-option-pair {
+  grid-column: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.lexigo-conjugation-grade-settings--modal {
+  width: 100%;
+  max-width: none;
+}
+
+.lexigo-dictation-correction-rules {
+  width: 100%;
+}
+
+.lexigo-dictation-correction-rules .ant-typography {
+  font-size: 13px;
+}
+
+.lexigo-dictation-correction-rules .ant-flex {
+  width: 100%;
+}
+
+.lexigo-dictation-correction-rules .ant-flex > div:first-child {
+  min-width: 0;
+  flex: 1 1 auto;
+  padding-right: 8px;
+}
+
+.lexigo-dictation-listen {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.lexigo-dictation-player {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 18px 18px 16px;
+  border-radius: 14px;
+  border: 1px solid #e0e4f0;
+  background:
+    linear-gradient(165deg, rgba(97, 97, 255, 0.08) 0%, rgba(255, 255, 255, 0.96) 42%),
+    #ffffff;
+  box-shadow: 0 8px 24px rgba(50, 51, 56, 0.06);
+  overflow: hidden;
+  position: relative;
+}
+
+.lexigo-dictation-player::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 4px;
+  background: linear-gradient(180deg, #6161ff 0%, #579bfc 100%);
+}
+
+.lexigo-dictation-player--write::before {
+  background: linear-gradient(180deg, #00c875 0%, #6161ff 100%);
+}
+
+.lexigo-dictation-player--live {
+  border-color: rgba(97, 97, 255, 0.35);
+  box-shadow:
+    0 8px 24px rgba(50, 51, 56, 0.06),
+    0 0 0 3px rgba(97, 97, 255, 0.08);
+}
+
+.lexigo-dictation-player-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 12px 16px;
+  padding-left: 8px;
+}
+
+.lexigo-dictation-player-badge {
+  flex: 0 0 auto;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #6161ff;
+  background: rgba(97, 97, 255, 0.12);
+}
+
+.lexigo-dictation-player--write .lexigo-dictation-player-badge {
+  color: #0b7a45;
+  background: rgba(0, 200, 117, 0.14);
+}
+
+.lexigo-dictation-player-head-copy {
+  flex: 1 1 200px;
+  min-width: 0;
+}
+
+.lexigo-dictation-player-title {
+  margin: 0 !important;
+  font-size: 18px !important;
+  font-weight: 700 !important;
+  color: #323338 !important;
+}
+
+.lexigo-dictation-player-lead {
+  margin: 4px 0 0 !important;
+  font-size: 13px !important;
+  line-height: 1.45 !important;
+  color: #676879 !important;
+}
+
+.lexigo-dictation-player-wave {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 28px;
+  margin-left: auto;
+  opacity: 0.35;
+}
+
+.lexigo-dictation-player-wave span {
+  display: block;
+  width: 3px;
+  height: 8px;
+  border-radius: 2px;
+  background: #6161ff;
+}
+
+.lexigo-dictation-player-wave--on {
+  opacity: 1;
+}
+
+.lexigo-dictation-player-wave--on span {
+  animation: lexigo-dictation-wave 0.9s ease-in-out infinite;
+}
+
+.lexigo-dictation-player-wave--on span:nth-child(2) {
+  animation-delay: 0.1s;
+}
+.lexigo-dictation-player-wave--on span:nth-child(3) {
+  animation-delay: 0.2s;
+}
+.lexigo-dictation-player-wave--on span:nth-child(4) {
+  animation-delay: 0.3s;
+}
+.lexigo-dictation-player-wave--on span:nth-child(5) {
+  animation-delay: 0.15s;
+}
+
+@keyframes lexigo-dictation-wave {
+  0%,
+  100% {
+    height: 7px;
+  }
+  50% {
+    height: 24px;
+  }
+}
+
+.lexigo-dictation-player-meter {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  margin-left: auto;
+  min-width: 72px;
+}
+
+.lexigo-dictation-player-meter-num {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1;
+  color: #6161ff;
+  font-variant-numeric: tabular-nums;
+}
+
+.lexigo-dictation-player-meter-num small {
+  font-size: 14px;
+  font-weight: 600;
+  color: #676879;
+  margin-left: 2px;
+}
+
+.lexigo-dictation-player-meter-cap {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #676879;
+}
+
+.lexigo-dictation-player-meter-sub {
+  margin-top: 2px;
+  font-size: 12px;
+  color: #676879;
+}
+
+.lexigo-dictation-player-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  padding-left: 8px;
+}
+
+.lexigo-dictation-player-options--single {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.lexigo-dictation-option-tile--wide {
+  grid-column: 1 / -1;
+}
+
+.lexigo-dictation-option-pair {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (max-width: 640px) {
+  .lexigo-dictation-option-pair {
+    grid-template-columns: 1fr;
+  }
+}
+
+.lexigo-dictation-option-tile--disabled {
+  opacity: 0.55;
+}
+
+@media (max-width: 640px) {
+  .lexigo-dictation-player-options {
+    grid-template-columns: 1fr;
+  }
+}
+
+.lexigo-dictation-option-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 12px 12px 10px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid #e6e9ef;
+  box-shadow: 0 1px 2px rgba(50, 51, 56, 0.03);
+}
+
+.lexigo-dictation-option-tile-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #676879;
+}
+
+.lexigo-dictation-option-tile-label .anticon {
+  color: #6161ff;
+}
+
+.lexigo-dictation-option-tile-value {
+  font-size: 14px;
+  font-weight: 700;
+  color: #323338;
+}
+
+.lexigo-dictation-option-tile-hint {
+  display: block;
+  margin-top: 2px;
+  font-size: 11px;
+  line-height: 1.4;
+  font-weight: 500;
+  color: #676879;
+}
+
+.lexigo-dictation-option-tile-hint-btn {
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  color: #6161ff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.lexigo-dictation-option-tile-hint-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.lexigo-dictation-option-tile .ant-slider {
+  margin: 2px 4px 0;
+}
+
+.lexigo-dictation-option-tile .ant-segmented {
+  width: 100%;
+}
+
+.lexigo-dictation-voice-select {
+  width: 100%;
+}
+
+.lexigo-dictation-player-deck {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 8px 4px;
+  border-top: 1px solid #e6e9ef;
+}
+
+.lexigo-dictation-player-play.ant-btn {
+  min-width: 220px;
+  height: 44px;
+  font-weight: 650;
+  box-shadow: 0 6px 16px rgba(97, 97, 255, 0.22);
+}
+
+.lexigo-dictation-write {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 14px;
+  padding: 14px 16px 12px;
+  border-radius: 12px;
+  border: 1px solid #e6e9ef;
+  background:
+    linear-gradient(#ffffff 0, #ffffff 28px),
+    repeating-linear-gradient(
+      transparent,
+      transparent 27px,
+      #eef1f8 27px,
+      #eef1f8 28px
+    );
+  box-shadow: 0 4px 14px rgba(50, 51, 56, 0.04);
+}
+
+.lexigo-dictation-write-bar {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+}
+
+.lexigo-dictation-write-actions {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+  min-width: 0;
+}
+
+.lexigo-dictation-write-phrase-nav {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border-radius: 10px;
+  border: 1px solid #e6e9ef;
+  background: #f6f7fb;
+}
+
+.lexigo-dictation-write-phrase-nav .ant-btn {
+  min-width: 36px;
+  min-height: 36px;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+}
+
+.lexigo-dictation-write-phrase-count {
+  min-width: 2.75rem;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #323338;
+}
+
+.lexigo-dictation-write-listen-btns {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  margin-left: 2px;
+  padding-left: 12px;
+  border-left: 1px solid #e6e9ef;
+}
+
+.lexigo-dictation-write-listen-btns .lexigo-dictation-player-play.ant-btn,
+.lexigo-dictation-write-listen-btns .lexigo-dictation-write-replay.ant-btn {
+  min-width: 0 !important;
+  width: auto;
+  height: 40px;
+  min-height: 40px;
+  padding-inline: 12px;
+  box-shadow: none;
+}
+
+@media (max-width: 767px) {
+  .lexigo-dictation-write-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .lexigo-dictation-write-actions {
+    width: 100%;
+    margin-left: 0;
+    justify-content: flex-start;
+    gap: 8px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .lexigo-dictation-write-actions::-webkit-scrollbar {
+    display: none;
+  }
+
+  .lexigo-dictation-write-phrase-nav .ant-btn {
+    min-width: 40px;
+    min-height: 40px;
+    width: 40px;
+    height: 40px;
+  }
+
+  .lexigo-dictation-write-listen-btns {
+    gap: 6px;
+    padding-left: 10px;
+  }
+
+  .lexigo-dictation-write-listen-btns .lexigo-dictation-player-play.ant-btn,
+  .lexigo-dictation-write-listen-btns .lexigo-dictation-write-replay.ant-btn {
+    height: 40px;
+    min-height: 40px;
+    padding-inline: 10px;
+    font-size: 13px;
+  }
+
+  .lexigo-dictation-write-listen-btns .lexigo-dictation-write-replay-key {
+    display: none;
+  }
+}
+
+.lexigo-dictation-write-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #323338;
+}
+
+.lexigo-dictation-write-label .anticon {
+  color: #6161ff;
+}
+
+.lexigo-dictation-write-replay.ant-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-weight: 650;
+}
+
+.lexigo-dictation-write-replay-key {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 5px;
+  border-radius: 5px;
+  border: 1px solid #c3c6d4;
+  background: #f6f7fb;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1;
+  color: #323338;
+}
+
+@media (max-width: 640px) {
+  .lexigo-dictation-player-play.ant-btn {
+    flex: 1 1 auto;
+    min-width: min(100%, 220px);
+    min-height: 48px;
+  }
+
+  .lexigo-dictation-write-replay.ant-btn {
+    flex: 1 1 auto;
+    min-height: 48px;
+  }
+}
+
+.lexigo-dictation-answer.ant-input {
+  font-size: 16px;
+  line-height: 1.7;
+  margin-bottom: 0;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 4px 2px 8px !important;
+  resize: vertical;
+}
+
+.lexigo-dictation-answer.ant-input:focus {
+  box-shadow: none !important;
+}
+
+.lexigo-dictation-answer-review {
+  min-height: 10rem;
+  margin: 4px 2px 8px;
+  padding: 4px 2px 8px;
+  font-family: "EB Garamond", Garamond, Georgia, "Times New Roman", serif;
+  font-size: 20px;
+  line-height: 1.7;
+  color: #323338;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.lexigo-dictation-answer-word--error {
+  color: #e2445c;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+
+.lexigo-dictation-answer-review--correcting {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  /* ~ one normal space between words; boxes add their own padding */
+  column-gap: 0.28em;
+  row-gap: 0.35em;
+}
+
+.lexigo-dictation-answer-word-input {
+  box-sizing: content-box;
+  width: auto;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  /* Flush like body text when the word is correct */
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  font: inherit;
+  color: #323338;
+  line-height: 1.4;
+  outline: none;
+  text-decoration: none;
+  field-sizing: content;
+}
+
+.lexigo-dictation-answer-word-input:focus {
+  box-shadow: 0 0 0 2px rgba(22, 104, 220, 0.18);
+}
+
+.lexigo-dictation-answer-word-input--error {
+  padding: 2px 8px;
+  color: #e2445c;
+  font-weight: 600;
+  border: 1px solid rgba(226, 68, 92, 0.55);
+  background: #fff7f8;
+  text-decoration: none;
+}
+
+.lexigo-dictation-answer-word-input--error:focus {
+  border-color: #e2445c;
+  box-shadow: 0 0 0 2px rgba(226, 68, 92, 0.14);
+}
+
+.lexigo-dictation-error-list {
+  margin: 0 0 16px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid #e6e9ef;
+  background: #fff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+.lexigo-dictation-error-rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lexigo-dictation-error-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #f6f7fb;
+}
+
+.lexigo-dictation-error-pair {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+  font-family: "EB Garamond", Garamond, Georgia, "Times New Roman", serif;
+  font-size: 18px;
+  line-height: 1.35;
+}
+
+.lexigo-dictation-error-student {
+  color: #e2445c;
+  font-weight: 600;
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+}
+
+.lexigo-dictation-error-arrow {
+  color: #c3c6d4;
+  font-family: Figtree, system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.lexigo-dictation-error-expected {
+  color: #323338;
+  font-weight: 600;
+}
+
+.lexigo-dictation-error-kind {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-family: Figtree, system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* Category colors: no green / orange / red */
+.lexigo-dictation-error-kind--orthographe {
+  color: #531dab;
+  background: #f9f0ff;
+  border-color: #d3adf7;
+}
+
+.lexigo-dictation-error-kind--grammaire {
+  color: #0958d9;
+  background: #e6f4ff;
+  border-color: #91caff;
+}
+
+.lexigo-dictation-error-kind--ponctuation {
+  color: #08979c;
+  background: #e6fffb;
+  border-color: #87e8de;
+}
+
+.lexigo-dictation-error-kind--conjugaison {
+  color: #9e1068;
+  background: #fff0f6;
+  border-color: #ffadd2;
+}
+
+.lexigo-dictation-reference {
+  margin: 8px 0 12px;
+  padding: 14px 16px 14px 12px;
+  text-align: left;
+  border-radius: 10px;
+  background: #fff;
+  border: 1px solid #e6e9ef;
+  font-family: "EB Garamond", Garamond, Georgia, "Times New Roman", serif;
+  counter-reset: dictation-line;
+}
+
+.lexigo-dictation-reference-p {
+  position: relative;
+  margin: 0 0 12px;
+  padding-left: 1.75rem;
+  font-family: inherit;
+  font-size: 20px;
+  line-height: 1.7;
+  color: #323338;
+  counter-increment: dictation-line;
+}
+
+.lexigo-dictation-reference-p::before {
+  content: counter(dictation-line);
+  position: absolute;
+  left: 0;
+  top: 0.35em;
+  min-width: 1.25rem;
+  font-family: Figtree, system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  color: #c3c6d4;
+  user-select: none;
+  pointer-events: none;
+}
+
+.lexigo-dictation-reference-p:last-child {
+  margin-bottom: 0;
+}
+
+.lexigo-conjugation-cloze-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.lexigo-conjugation-cloze-difficulty-block {
+  margin-bottom: 20px;
+}
+
+.lexigo-conjugation-cloze-difficulty-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.lexigo-conjugation-cloze-glossary {
+  margin: 8px 0 4px;
+  padding: 14px 16px;
+  text-align: left;
+  border-radius: 10px;
+  background: #f6f7fb;
+  border: 1px solid #e6e9ef;
+}
+
+.lexigo-conjugation-cloze-glossary-title.ant-typography {
+  margin: 0 0 10px;
+  font-size: 14px;
+  color: #323338;
+}
+
+.lexigo-conjugation-cloze-glossary-list {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lexigo-conjugation-cloze-glossary-item {
+  display: grid;
+  grid-template-columns: minmax(7rem, 30%) 1fr;
+  gap: 8px 12px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.lexigo-conjugation-cloze-glossary-item dt {
+  margin: 0;
+  font-weight: 700;
+  color: var(--palette-blue-7, #0958d9);
+}
+
+.lexigo-conjugation-cloze-glossary-item dd {
+  margin: 0;
+  color: #676879;
+}
+
+.lexigo-conjugation-cloze-text-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 10px;
+}
+
+.lexigo-conjugation-cloze-text-card {
+  border: 1px solid #e6e9ef;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.lexigo-conjugation-cloze-text-card .ant-card-body {
+  position: relative;
+}
+
+.lexigo-conjugation-cloze-text-card--selected {
+  border-color: var(--palette-blue-5, #4096ff);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--palette-blue-5, #4096ff) 25%, transparent);
+}
+
+.lexigo-conjugation-cloze-text-card--selected .ant-card-body {
+  padding-right: 36px;
+}
+
+.lexigo-conjugation-cloze-text-card-check {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  font-size: 18px;
+  color: #00c875;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.lexigo-conjugation-cloze-text-meta {
+  margin-top: 4px;
+  font-size: 12px;
+  color: #676879;
+}
+
+.lexigo-conjugation-cloze-passage {
+  text-align: left;
+}
+
+.lexigo-conjugation-cloze-paragraph {
+  margin: 0 0 16px;
+  font-size: 16px;
+  line-height: 1.75;
+  color: #323338;
+}
+
+.lexigo-conjugation-cloze-blank-wrap {
+  display: inline;
+  white-space: nowrap;
+}
+
+.lexigo-conjugation-practice-cloze-input.ant-input {
+  display: inline-block;
+  width: 8.5rem;
+  margin: 0 4px;
+  font-size: 16px;
+  font-weight: 600;
+  text-align: center;
+  border-style: dashed;
+  vertical-align: baseline;
+}
+
+.lexigo-conjugation-cloze-input--ok.ant-input {
+  border-color: #00c875;
+  background: #f6ffed;
+}
+
+.lexigo-conjugation-cloze-input--ko.ant-input {
+  border-color: #e2445c;
+  background: #fff1f0;
+}
+
+.lexigo-conjugation-cloze-hint {
+  font-size: 13px;
+  color: #676879;
+  white-space: nowrap;
+}
+
+.lexigo-conjugation-cloze-expected {
+  margin-left: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #820014;
+  white-space: nowrap;
+}
+
+.lexigo-conjugation-practice-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-height: 48px;
+  margin-top: 24px;
+  justify-content: center;
+  align-items: center;
+}
+
+.lexigo-conjugation-practice-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 8px 8px 10px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: grab;
+  color: var(--palette-blue-7, #0958d9);
+  background: var(--palette-blue-1, #e6f4ff);
+  border: 1px solid var(--palette-blue-3, #91caff);
+  user-select: none;
+  -webkit-user-drag: element;
+  touch-action: none;
+}
+
+.lexigo-conjugation-practice-pill:active {
+  cursor: grabbing;
+}
+
+.lexigo-conjugation-practice-pill--dragging {
+  opacity: 0.45;
+  box-shadow: 0 6px 16px rgba(22, 119, 255, 0.22);
+}
+
+.lexigo-conjugation-practice-pill--drop-target {
+  border-color: var(--palette-blue-6, #1677ff);
+  background: #fff;
+}
+
+.lexigo-conjugation-practice-pill-handle {
+  display: inline-flex;
+  align-items: center;
+  color: var(--palette-blue-5, #4096ff);
+  font-size: 14px;
+  pointer-events: none;
+}
+
+.lexigo-conjugation-practice-pill-label {
+  padding-inline: 2px 4px;
+  pointer-events: none;
+}
+
+.lexigo-conjugation-practice-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #676879;
+  cursor: pointer;
+  line-height: 1;
+  font-size: 12px;
+}
+
+.lexigo-conjugation-practice-pill-btn:hover {
+  background: color-mix(in srgb, var(--palette-blue-3, #91caff) 45%, #fff);
+  color: var(--palette-blue-7, #0958d9);
+}
+
+.lexigo-conjugation-practice-pill-btn--close {
+  color: #676879;
+}
+
+.lexigo-conjugation-practice-modes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-top: 10px;
+}
+
+.lexigo-conjugation-practice-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 20px;
+  padding-top: 16px;
+  padding-bottom: 16px;
+  border-top: 1px solid #eef0f5;
+}
+
+.lexigo-dictation-play-actions {
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.lexigo-conjugation-practice-progress {
+  margin-bottom: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #676879;
+}
+
+.lexigo-conjugation-practice-card .lexigo-conjugation-mode-title {
+  margin-bottom: 12px !important;
+}
+
+.lexigo-conjugation-practice-tense {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--palette-blue-6, #1677ff);
+  margin-bottom: 16px;
+}
+
+.lexigo-conjugation-practice-prompt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 16px;
+  font-size: 20px;
+}
+
+.lexigo-conjugation-practice-pronoun {
+  font-weight: 700;
+  color: #323338;
+}
+
+.lexigo-conjugation-practice-inf {
+  font-size: 15px;
+  color: #676879;
+}
+
+.lexigo-conjugation-practice-answer.ant-input {
+  margin-bottom: 12px;
+}
+
+.lexigo-conjugation-practice-feedback {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.lexigo-conjugation-practice-feedback .anticon {
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.lexigo-conjugation-practice-feedback--ok {
+  color: #135200;
+  background: #f6ffed;
+  border: 1px solid #b7eb8f;
+}
+
+.lexigo-conjugation-practice-feedback--ko {
+  color: #820014;
+  background: #fff1f0;
+  border: 1px solid #ffa39e;
+}
+
+.lexigo-conjugation-practice-score-card {
+  text-align: center;
+  padding-top: 28px;
+  padding-bottom: 8px;
+}
+
+.lexigo-conjugation-practice-score-heading.ant-typography {
+  margin: 0 0 20px;
+}
+
+.lexigo-conjugation-practice-score-donut {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.lexigo-conjugation-practice-score-donut .ant-progress-text {
+  font-weight: 700;
+  font-size: 28px !important;
+  color: #323338 !important;
+}
+
+.lexigo-conjugation-practice-score-fraction.ant-typography {
+  margin: 0 0 16px;
+  font-size: 16px;
+  color: #676879;
+}
+
+.lexigo-conjugation-practice-score-title.ant-typography {
+  margin: 0 0 8px;
+  color: #323338;
+}
+
+.lexigo-conjugation-practice-score-body.ant-typography {
+  margin: 0 auto 8px;
+  max-width: 28rem;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #676879;
+}
+
+.lexigo-conjugation-practice-score-actions {
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  border-top: none;
+  margin-top: 8px;
+}
+
+.lexigo-conjugation-practice-score-card--excellent .lexigo-conjugation-practice-score-title {
+  color: #00C875;
+}
+
+.lexigo-conjugation-practice-score-card--strong .lexigo-conjugation-practice-score-title {
+  color: var(--palette-blue-6, #1677ff);
+}
+
+.lexigo-conjugation-practice-score-card--solid .lexigo-conjugation-practice-score-title {
+  color: #323338;
+}
+
+.lexigo-conjugation-practice-score-card--growing .lexigo-conjugation-practice-score-title,
+.lexigo-conjugation-practice-score-card--start .lexigo-conjugation-practice-score-title {
+  color: #d48806;
+}
+
+.lexigo-conjugation-practice-revision {
+  margin: 20px auto 0;
+  max-width: 28rem;
+  text-align: left;
+  padding: 16px 18px;
+  border-radius: 10px;
+  background: #f6f7fb;
+  border: 1px solid #e6e9ef;
+}
+
+.lexigo-conjugation-practice-revision-title.ant-typography {
+  margin: 0 0 6px;
+  font-size: 15px;
+  color: #323338;
+}
+
+.lexigo-conjugation-practice-revision-lead.ant-typography {
+  margin: 0 0 12px;
+  font-size: 14px;
+  color: #676879;
+}
+
+.lexigo-conjugation-practice-revision-block + .lexigo-conjugation-practice-revision-block {
+  margin-top: 12px;
+}
+
+.lexigo-conjugation-practice-revision-label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #676879;
+  margin-bottom: 6px;
+}
+
+.lexigo-conjugation-practice-revision-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.lexigo-conjugation-practice-revision-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 14px;
+  color: #323338;
+}
+
+.lexigo-conjugation-practice-revision-count {
+  font-size: 12px;
+  color: #676879;
+}
+
+.lexigo-conjugation-practice-revision-list--examples li {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+.lexigo-conjugation-practice-revision-list--examples em {
+  font-style: normal;
+  font-weight: 700;
+  color: var(--palette-blue-6, #1677ff);
+}
+
+.lexigo-conjugation-practice-revision-context {
+  font-size: 12px;
+  color: #676879;
+}
+
+.lexigo-conjugation-practice-revision-tip.ant-typography {
+  margin: 14px 0 0;
+  font-size: 13px;
+  color: #676879;
+}
+
+/* —— Figma Colors palette (dev) —— */
+.lexigo-figma-palette-page {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+  background: #ffffff;
+  min-height: 100vh;
+}
+
+.lexigo-figma-palette-page-header {
+  margin-bottom: 20px;
+}
+
+.lexigo-figma-palette {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.lexigo-figma-palette-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.lexigo-figma-palette-name {
+  width: 160px;
+  flex-shrink: 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: rgba(0, 0, 0, 0.88);
+}
+
+.lexigo-figma-palette-swatches {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.lexigo-figma-palette-swatch-label {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  font-size: 14px;
+  line-height: 20px;
+  color: rgba(0, 0, 0, 0.65);
+  box-sizing: border-box;
+}
+
+.lexigo-figma-palette-swatch {
+  width: 40px;
+  height: 40px;
+  border-radius: 6px;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+
+@media (max-width: 720px) {
+  .lexigo-figma-palette-name {
+    width: 120px;
+  }
+
+  .lexigo-figma-palette-swatches {
+    gap: 8px;
+  }
+
+  .lexigo-figma-palette-swatch,
+  .lexigo-figma-palette-swatch-label {
+    width: 32px;
+    height: 32px;
+  }
 }
 

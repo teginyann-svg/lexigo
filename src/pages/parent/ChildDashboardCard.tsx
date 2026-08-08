@@ -178,7 +178,7 @@ export function ChildDashboardCard({ summary }: Props) {
 
       {!hasAnyActivity ? (
         <Typography.Text type="secondary" style={{ fontSize: 13 }}>
-          Aucune activité enregistrée — vocabulaire via <strong>Je suis un élève</strong>, Calculy
+          Aucune activité enregistrée — vocabulaire via <strong>Je suis un(e) élève</strong>, Calculy
           via l&apos;accueil Skolia (Cours → Math → Calculy, même année que l&apos;enfant).
         </Typography.Text>
       ) : null}
