@@ -1,0 +1,18 @@
+---
+description: Terminologie grammaticale suisse (CVD / CVI) pour les cours Français
+globs: src/francais/**/*
+alwaysApply: false
+---
+
+# Terminologie grammaticale (Suisse / Harmos)
+
+Dans les cours et exercices de **Français** (Grammaire, L’écrit, etc.), utiliser la notation suisse :
+
+| Abréviation | Terme | Ne pas utiliser |
+|---|---|---|
+| **CVD** | complément de verbe direct | COD, COI « direct » |
+| **CVI** | complément de verbe indirect | COI |
+
+À la première occurrence d’un cours, écrire souvent **CVD (complément de verbe direct)** / **CVI (complément de verbe indirect)**, puis **CVD** / **CVI**.
+
+Le passif se forme surtout avec un verbe qui a un **CVD**.

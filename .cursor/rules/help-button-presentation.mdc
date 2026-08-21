@@ -9,9 +9,10 @@ When adding “how to use” / contextual help next to a page or module title, f
 
 ## Placement
 
-- Put the control in the **title row**, immediately after the page/module `Typography.Title` (same row as the name).
-- Vertically center it with the title (`align-items: center` on the title row).
+- Put the control **inside** the page/module `Typography.Title`, wrapped in `<span className="lexigo-title-help-slot">`, immediately after the title text.
+- Layout: **inline** after the last character (including when the H2 wraps), with a space (`margin-left` on the slot). The slot uses `inline-flex` + `height: 1lh` + `align-items: center` so the `?` stays **vertically centered** on that line.
 - Do **not** replace the title with help copy; keep a short `?` affordance only.
+- **Exercices** : ne **jamais** afficher `quiz.intro` / consignes générales en sous-titre sous le titre. Ces textes vont **uniquement** dans le popover `?` (lead + étapes). Le titre seul + `?` suffisent dans le header.
 
 ## Control
 

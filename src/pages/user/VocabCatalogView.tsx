@@ -3,7 +3,6 @@ import { Link } from "react-router-dom";
 import { App, Breadcrumb, Card, Empty, Flex, Modal, Spin, Typography } from "antd";
 import { HomeOutlined } from "@ant-design/icons";
 import type { VocabList } from "../../api/types";
-import { LEXIGO_NAME } from "../../brand";
 import { listLists } from "../../api/lists";
 import { bundledPublicUrl } from "../../bundledPublicUrl";
 import { useUserCourseSelection } from "../../userCourseSelectionContext";
@@ -149,10 +148,6 @@ export function VocabCatalogView() {
   return (
     <div className="lexigo-vocab-catalog">
       <div
-        className="lexigo-vocab-catalog-side-deco lexigo-vocab-catalog-side-deco--left"
-        aria-hidden
-      />
-      <div
         className="lexigo-vocab-catalog-side-deco lexigo-vocab-catalog-side-deco--right"
         aria-hidden
       />
@@ -171,7 +166,7 @@ export function VocabCatalogView() {
             { title: selection.classe.label },
             { title: groupeLabel },
             { title: selection.matiere.label },
-            { title: <span className="lexigo-vocab-catalog-breadcrumb-current">{LEXIGO_NAME}</span> },
+            { title: <span className="lexigo-vocab-catalog-breadcrumb-current">Vocabulaire</span> },
           ]}
         />
         <div className="lexigo-vocab-catalog-divider" aria-hidden />

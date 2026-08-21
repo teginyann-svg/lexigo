@@ -53,7 +53,10 @@ import {
   practiceScoreRingColor,
 } from "../../conjugation/practiceScoreFeedback";
 import { buildPracticeRevisionAdvice } from "../../conjugation/practiceRevisionTips";
-import { conjugationHubSearchParams, verboxSearchParams } from "./conjugationNav";
+import {
+  conjugationHubSearchParams,
+  verboxSearchParams,
+} from "./conjugationNav";
 
 const PRACTICE_MODES: { id: PracticeModeId; label: string }[] = [
   { id: "indicative", label: "Indicatif" },
@@ -67,7 +70,14 @@ const QUESTION_COUNTS = [10, 20, 30, 40, 50] as const;
 type Phase = "setup" | "play" | "score";
 
 function moveItem<T>(list: T[], from: number, to: number): T[] {
-  if (from === to || from < 0 || to < 0 || from >= list.length || to >= list.length) return list;
+  if (
+    from === to ||
+    from < 0 ||
+    to < 0 ||
+    from >= list.length ||
+    to >= list.length
+  )
+    return list;
   const next = [...list];
   const [item] = next.splice(from, 1);
   next.splice(to, 0, item!);
@@ -77,7 +87,8 @@ function moveItem<T>(list: T[], from: number, to: number): T[] {
 export function ConjugationPracticeView() {
   const selection = useUserCourseSelection();
   const groupeLabel =
-    USER_GROUPES.find((g) => g.key === selection?.groupe.key)?.label ?? selection?.groupe.label;
+    USER_GROUPES.find((g) => g.key === selection?.groupe.key)?.label ??
+    selection?.groupe.label;
 
   const [phase, setPhase] = useState<Phase>("setup");
   const [setupStep, setSetupStep] = useState(0);
@@ -102,10 +113,12 @@ export function ConjugationPracticeView() {
   const [answer, setAnswer] = useState("");
   const [revealed, setRevealed] = useState(false);
   const [correctCount, setCorrectCount] = useState(0);
-  const [missedQuestions, setMissedQuestions] = useState<PracticeQuestion[]>([]);
+  const [missedQuestions, setMissedQuestions] = useState<PracticeQuestion[]>(
+    [],
+  );
   const [lastOk, setLastOk] = useState<boolean | null>(null);
-  const [gradeOptions, setGradeOptions] = useState<ConjugationGradeOptions>(() =>
-    loadPracticeGradeOptions(),
+  const [gradeOptions, setGradeOptions] = useState<ConjugationGradeOptions>(
+    () => loadPracticeGradeOptions(),
   );
   const primaryActionRef = useRef<HTMLButtonElement | null>(null);
   const answerInputRef = useRef<InputRef | null>(null);
@@ -171,7 +184,12 @@ export function ConjugationPracticeView() {
   const scorePercent =
     scoreTotal > 0 ? Math.round((100 * correctCount) / scoreTotal) : 0;
   const scoreFeedback = useMemo(
-    () => getPracticeScoreFeedback(correctCount, scoreTotal, correctCount * 17 + scoreTotal * 3),
+    () =>
+      getPracticeScoreFeedback(
+        correctCount,
+        scoreTotal,
+        correctCount * 17 + scoreTotal * 3,
+      ),
     [correctCount, scoreTotal],
   );
   const revisionAdvice = useMemo(
@@ -225,7 +243,9 @@ export function ConjugationPracticeView() {
       setLastOk(null);
       setPhase("play");
     } catch (err: unknown) {
-      void message.error(err instanceof Error ? err.message : "Génération impossible");
+      void message.error(
+        err instanceof Error ? err.message : "Génération impossible",
+      );
     } finally {
       setGenerating(false);
     }
@@ -248,7 +268,9 @@ export function ConjugationPracticeView() {
     const ok = gradeConjugationAnswer(answer, current.expected, gradeOptions);
     setLastOk(ok);
     if (ok) {
-      setCorrectCount((n) => Math.min(n + 1, sessionTotal > 0 ? sessionTotal : n + 1));
+      setCorrectCount((n) =>
+        Math.min(n + 1, sessionTotal > 0 ? sessionTotal : n + 1),
+      );
     } else {
       setMissedQuestions((prev) => [...prev, current]);
     }
@@ -313,7 +335,12 @@ export function ConjugationPracticeView() {
           { title: selection.matiere.label },
           {
             title: (
-              <Link to={{ pathname: "/", search: `?${conjugationHubSearchParams(selection).toString()}` }}>
+              <Link
+                to={{
+                  pathname: "/",
+                  search: `?${conjugationHubSearchParams(selection).toString()}`,
+                }}
+              >
                 {CONJUGATION_TOPIC.label}
               </Link>
             ),
@@ -330,14 +357,17 @@ export function ConjugationPracticeView() {
           content={
             <div className="lexigo-conjugation-grade-settings">
               <p className="lexigo-conjugation-grade-settings-lead">
-                Par défaut, la réponse doit être exacte. Active une tolérance si tu veux.
+                Par défaut, la réponse doit être exacte. Active une tolérance si
+                tu veux.
               </p>
               <label className="lexigo-conjugation-grade-settings-row">
                 <span>Ignorer les accents</span>
                 <Switch
                   size="small"
                   checked={gradeOptions.ignoreAccents}
-                  onChange={(checked) => setGradeOption("ignoreAccents", checked)}
+                  onChange={(checked) =>
+                    setGradeOption("ignoreAccents", checked)
+                  }
                 />
               </label>
               <label className="lexigo-conjugation-grade-settings-row">
@@ -353,7 +383,9 @@ export function ConjugationPracticeView() {
                 <Switch
                   size="small"
                   checked={gradeOptions.ignoreExtraSpaces}
-                  onChange={(checked) => setGradeOption("ignoreExtraSpaces", checked)}
+                  onChange={(checked) =>
+                    setGradeOption("ignoreExtraSpaces", checked)
+                  }
                 />
               </label>
             </div>
@@ -374,62 +406,72 @@ export function ConjugationPracticeView() {
               Français · exercices
             </span>
             <div className="lexigo-math-catalog-header-title-row">
-              <Typography.Title level={2} className="lexigo-conjugation-hero-title" style={{ margin: 0 }}>
-                {CONJUGATION_PRACTICE.label}
-              </Typography.Title>
-              <Popover
-                trigger="click"
-                placement="bottomLeft"
-                title="Comment utiliser Verbox Entraînement"
-                content={
-                  <div className="lexigo-conjugation-help lexigo-help">
-                    <p>
-                      1. Prépare ta série : verbes, modes, puis nombre de questions — génère et
-                      tape chaque forme.
-                    </p>
-                    <ul className="lexigo-help-controls" aria-label="Contrôles">
-                      <li>
-                        <span className="lexigo-help-chip" aria-hidden>
-                          <SearchOutlined />
-                        </span>
-                        <span className="lexigo-help-control-text">
-                          <strong>Verbes</strong>
-                          <span>Ajouter, retirer</span>
-                        </span>
-                      </li>
-                      <li>
-                        <span className="lexigo-help-chip" aria-hidden>
-                          <HolderOutlined />
-                        </span>
-                        <span className="lexigo-help-control-text">
-                          <strong>Réordonner</strong>
-                          <span>Glisser les pills</span>
-                        </span>
-                      </li>
-                      <li>
-                        <span className="lexigo-help-chip" aria-hidden>
-                          <SettingOutlined />
-                        </span>
-                        <span className="lexigo-help-control-text">
-                          <strong>Réglages</strong>
-                          <span>Tolérances de correction</span>
-                        </span>
-                      </li>
-                    </ul>
-                    <p>
-                      2. Choisis les modes et simples / composés, puis valide chaque réponse.
-                    </p>
-                  </div>
-                }
+              <Typography.Title
+                level={2}
+                className="lexigo-conjugation-hero-title"
+                style={{ margin: 0 }}
               >
-                <Button
-                  type="text"
-                  size="small"
-                  className="lexigo-conjugation-help-btn"
-                  icon={<QuestionCircleOutlined />}
-                  aria-label="Comment utiliser Verbox Entraînement"
-                />
-              </Popover>
+                {CONJUGATION_PRACTICE.label}
+                <span className="lexigo-title-help-slot">
+                  <Popover
+                    trigger="click"
+                    placement="bottomLeft"
+                    title="Comment utiliser Verbox Entraînement"
+                    content={
+                      <div className="lexigo-conjugation-help lexigo-help">
+                        <p>
+                          1. Prépare ta série : verbes, modes, puis nombre de
+                          questions — génère et tape chaque forme.
+                        </p>
+                        <ul
+                          className="lexigo-help-controls"
+                          aria-label="Contrôles"
+                        >
+                          <li>
+                            <span className="lexigo-help-chip" aria-hidden>
+                              <SearchOutlined />
+                            </span>
+                            <span className="lexigo-help-control-text">
+                              <strong>Verbes</strong>
+                              <span>Ajouter, retirer</span>
+                            </span>
+                          </li>
+                          <li>
+                            <span className="lexigo-help-chip" aria-hidden>
+                              <HolderOutlined />
+                            </span>
+                            <span className="lexigo-help-control-text">
+                              <strong>Réordonner</strong>
+                              <span>Glisser les pills</span>
+                            </span>
+                          </li>
+                          <li>
+                            <span className="lexigo-help-chip" aria-hidden>
+                              <SettingOutlined />
+                            </span>
+                            <span className="lexigo-help-control-text">
+                              <strong>Réglages</strong>
+                              <span>Tolérances de correction</span>
+                            </span>
+                          </li>
+                        </ul>
+                        <p>
+                          2. Choisis les modes et simples / composés, puis
+                          valide chaque réponse.
+                        </p>
+                      </div>
+                    }
+                  >
+                    <Button
+                      type="text"
+                      size="small"
+                      className="lexigo-conjugation-help-btn"
+                      icon={<QuestionCircleOutlined />}
+                      aria-label="Comment utiliser Verbox Entraînement"
+                    />
+                  </Popover>
+                </span>
+              </Typography.Title>
             </div>
           </div>
         </div>
@@ -493,7 +535,9 @@ export function ConjugationPracticeView() {
                       key={verb}
                       className={[
                         "lexigo-conjugation-practice-pill",
-                        dragIndex === i ? "lexigo-conjugation-practice-pill--dragging" : "",
+                        dragIndex === i
+                          ? "lexigo-conjugation-practice-pill--dragging"
+                          : "",
                         dragIndex != null && dragIndex !== i
                           ? "lexigo-conjugation-practice-pill--drop-target"
                           : "",
@@ -535,10 +579,15 @@ export function ConjugationPracticeView() {
                         setDragIndex(null);
                       }}
                     >
-                      <span className="lexigo-conjugation-practice-pill-handle" aria-hidden>
+                      <span
+                        className="lexigo-conjugation-practice-pill-handle"
+                        aria-hidden
+                      >
                         <HolderOutlined />
                       </span>
-                      <span className="lexigo-conjugation-practice-pill-label">{verb}</span>
+                      <span className="lexigo-conjugation-practice-pill-label">
+                        {verb}
+                      </span>
                       <button
                         type="button"
                         className="lexigo-conjugation-practice-pill-btn lexigo-conjugation-practice-pill-btn--close"
@@ -561,7 +610,11 @@ export function ConjugationPracticeView() {
                 )}
               </div>
               <div className="lexigo-conjugation-practice-actions">
-                <Button type="primary" disabled={verbs.length === 0} onClick={() => setSetupStep(1)}>
+                <Button
+                  type="primary"
+                  disabled={verbs.length === 0}
+                  onClick={() => setSetupStep(1)}
+                >
                   Continuer
                 </Button>
               </div>
@@ -575,14 +628,22 @@ export function ConjugationPracticeView() {
                 className="lexigo-conjugation-practice-modes"
                 value={modes}
                 onChange={(vals) => setModes(vals as PracticeModeId[])}
-                options={PRACTICE_MODES.map((m) => ({ label: m.label, value: m.id }))}
+                options={PRACTICE_MODES.map((m) => ({
+                  label: m.label,
+                  value: m.id,
+                }))}
               />
-              <Typography.Text strong style={{ display: "block", marginTop: 16 }}>
+              <Typography.Text
+                strong
+                style={{ display: "block", marginTop: 16 }}
+              >
                 Temps
               </Typography.Text>
               <Radio.Group
                 value={aspect}
-                onChange={(e) => setAspect(e.target.value as PracticeAspectFilter)}
+                onChange={(e) =>
+                  setAspect(e.target.value as PracticeAspectFilter)
+                }
                 options={[
                   { label: "Simples", value: "simple" },
                   { label: "Composés", value: "compound" },
@@ -611,17 +672,33 @@ export function ConjugationPracticeView() {
                 style={{ display: "block", marginTop: 12 }}
                 value={count}
                 onChange={(e) => setCount(e.target.value)}
-                options={QUESTION_COUNTS.map((n) => ({ label: String(n), value: n }))}
+                options={QUESTION_COUNTS.map((n) => ({
+                  label: String(n),
+                  value: n,
+                }))}
               />
-              <Typography.Paragraph type="secondary" style={{ marginTop: 16, marginBottom: 0 }}>
-                {verbs.length} verbe{verbs.length > 1 ? "s" : ""} · {modes.length} mode
+              <Typography.Paragraph
+                type="secondary"
+                style={{ marginTop: 16, marginBottom: 0 }}
+              >
+                {verbs.length} verbe{verbs.length > 1 ? "s" : ""} ·{" "}
+                {modes.length} mode
                 {modes.length > 1 ? "s" : ""} ·{" "}
-                {aspect === "both" ? "simples et composés" : aspect === "simple" ? "simples" : "composés"}
+                {aspect === "both"
+                  ? "simples et composés"
+                  : aspect === "simple"
+                    ? "simples"
+                    : "composés"}
               </Typography.Paragraph>
               <div className="lexigo-conjugation-practice-actions">
                 <Space>
                   <Button onClick={() => setSetupStep(1)}>Retour</Button>
-                  <Button type="primary" loading={generating} disabled={!canGenerate} onClick={() => void onGenerate()}>
+                  <Button
+                    type="primary"
+                    loading={generating}
+                    disabled={!canGenerate}
+                    onClick={() => void onGenerate()}
+                  >
                     Générer
                   </Button>
                 </Space>
@@ -634,16 +711,27 @@ export function ConjugationPracticeView() {
       {phase === "play" && current ? (
         <div className="lexigo-conjugation-practice-play">
           <div className="lexigo-conjugation-practice-progress">
-            {isRetry ? "Rattrapage" : "Question"} {index + 1} / {questions.length}
+            {isRetry ? "Rattrapage" : "Question"} {index + 1} /{" "}
+            {questions.length}
           </div>
           <div className="lexigo-conjugation-verb lexigo-conjugation-practice-card">
-            <Typography.Title level={4} className="lexigo-conjugation-mode-title" style={{ margin: "0 0 12px" }}>
+            <Typography.Title
+              level={4}
+              className="lexigo-conjugation-mode-title"
+              style={{ margin: "0 0 12px" }}
+            >
               {current.modeLabel}
             </Typography.Title>
-            <div className="lexigo-conjugation-practice-tense">{current.tenseLabel}</div>
+            <div className="lexigo-conjugation-practice-tense">
+              {current.tenseLabel}
+            </div>
             <div className="lexigo-conjugation-practice-prompt">
-              <span className="lexigo-conjugation-practice-pronoun">{current.pronoun}</span>
-              <span className="lexigo-conjugation-practice-inf">({current.infinitive})</span>
+              <span className="lexigo-conjugation-practice-pronoun">
+                {current.pronoun}
+              </span>
+              <span className="lexigo-conjugation-practice-inf">
+                ({current.infinitive})
+              </span>
             </div>
             <form
               className="lexigo-conjugation-practice-form"
@@ -713,7 +801,10 @@ export function ConjugationPracticeView() {
               `lexigo-conjugation-practice-score-card--${scoreFeedback.tone}`,
             ].join(" ")}
           >
-            <Typography.Title level={3} className="lexigo-conjugation-practice-score-heading">
+            <Typography.Title
+              level={3}
+              className="lexigo-conjugation-practice-score-heading"
+            >
               Résultat
             </Typography.Title>
             <div className="lexigo-conjugation-practice-score-donut">
@@ -732,7 +823,10 @@ export function ConjugationPracticeView() {
               <strong>{correctCount}</strong> / {scoreTotal} correct
               {correctCount > 1 ? "s" : ""}
             </Typography.Paragraph>
-            <Typography.Title level={4} className="lexigo-conjugation-practice-score-title">
+            <Typography.Title
+              level={4}
+              className="lexigo-conjugation-practice-score-title"
+            >
               {scoreFeedback.title}
             </Typography.Title>
             <Typography.Paragraph className="lexigo-conjugation-practice-score-body">
@@ -740,7 +834,10 @@ export function ConjugationPracticeView() {
             </Typography.Paragraph>
 
             <div className="lexigo-conjugation-practice-revision">
-              <Typography.Title level={5} className="lexigo-conjugation-practice-revision-title">
+              <Typography.Title
+                level={5}
+                className="lexigo-conjugation-practice-revision-title"
+              >
                 À réviser
               </Typography.Title>
               <Typography.Paragraph className="lexigo-conjugation-practice-revision-lead">
@@ -749,7 +846,9 @@ export function ConjugationPracticeView() {
 
               {revisionAdvice.tenses.length > 0 ? (
                 <div className="lexigo-conjugation-practice-revision-block">
-                  <div className="lexigo-conjugation-practice-revision-label">Temps</div>
+                  <div className="lexigo-conjugation-practice-revision-label">
+                    Temps
+                  </div>
                   <ul className="lexigo-conjugation-practice-revision-list">
                     {revisionAdvice.tenses.map((row) => (
                       <li key={row.label}>
@@ -765,7 +864,9 @@ export function ConjugationPracticeView() {
 
               {revisionAdvice.verbs.length > 0 ? (
                 <div className="lexigo-conjugation-practice-revision-block">
-                  <div className="lexigo-conjugation-practice-revision-label">Verbes</div>
+                  <div className="lexigo-conjugation-practice-revision-label">
+                    Verbes
+                  </div>
                   <ul className="lexigo-conjugation-practice-revision-list">
                     {revisionAdvice.verbs.map((row) => (
                       <li key={row.infinitive}>
@@ -781,12 +882,16 @@ export function ConjugationPracticeView() {
 
               {revisionAdvice.examples.length > 0 ? (
                 <div className="lexigo-conjugation-practice-revision-block">
-                  <div className="lexigo-conjugation-practice-revision-label">Formes à revoir</div>
+                  <div className="lexigo-conjugation-practice-revision-label">
+                    Formes à revoir
+                  </div>
                   <ul className="lexigo-conjugation-practice-revision-list lexigo-conjugation-practice-revision-list--examples">
                     {revisionAdvice.examples.map((ex) => (
                       <li key={`${ex.context}-${ex.form}`}>
                         <em>{ex.form}</em>
-                        <span className="lexigo-conjugation-practice-revision-context">{ex.context}</span>
+                        <span className="lexigo-conjugation-practice-revision-context">
+                          {ex.context}
+                        </span>
                       </li>
                     ))}
                   </ul>
@@ -799,7 +904,10 @@ export function ConjugationPracticeView() {
                   {verboxSearch ? (
                     <>
                       {" "}
-                      — ou ouvre <Link to={{ pathname: "/", search: verboxSearch }}>Verbox</Link>{" "}
+                      — ou ouvre{" "}
+                      <Link to={{ pathname: "/", search: verboxSearch }}>
+                        Verbox
+                      </Link>{" "}
                       pour les revoir d’abord
                     </>
                   ) : null}

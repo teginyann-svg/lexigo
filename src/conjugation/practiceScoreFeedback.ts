@@ -4,7 +4,7 @@ export type PracticeScoreFeedback = {
   tone: PracticeScoreTone;
   /** Short heading under the donut. */
   title: string;
-  /** Kind, varied encouragement for ages ~10–16. */
+  /** Kind, varied encouragement for ages ~10–16 — sujet-neutre. */
   body: string;
 };
 
@@ -22,8 +22,9 @@ export function practiceScoreRingColor(percent: number): string {
 }
 
 /**
- * Kind evaluation + varied copy for Verbox Entraînement score screen.
- * `seed` picks a stable variant for a given session result.
+ * Encouragement varié pour l’écran de score (exercices).
+ * Copy sujet-neutre : pas de conjugaison / Verbox / dictée dans le texte.
+ * `seed` choisit une variante stable pour un résultat donné.
  */
 export function getPracticeScoreFeedback(
   correct: number,
@@ -42,9 +43,9 @@ export function getPracticeScoreFeedback(
       ),
       body: pickFrom(
         [
-          "Tu as tout trouvé. Tu maîtrises vraiment ces formes — continue comme ça !",
+          "Tu as tout trouvé. Continue comme ça !",
           "Impressionnant : aucune erreur. Tu peux être fier de ce travail.",
-          "Carton plein ! Avec ce niveau, tu es prêt pour des défis encore plus costauds.",
+          "Carton plein ! Avec ce niveau, tu es prêt pour la suite.",
           "Excellent travail. Garde cette concentration pour la prochaine série.",
         ],
         seed + 1,
@@ -63,7 +64,7 @@ export function getPracticeScoreFeedback(
         [
           "Encore un petit effort et ce sera parfait. Relance une série pour viser les 100 %.",
           "Tu es tout près du sans-faute. Une nouvelle manche et tu peux tout rattraper.",
-          "Très beau score. Vise l’excellence : refais un tour sur les formes qui résistent.",
+          "Très beau score. Vise l’excellence : refais un tour sur ce qui résiste.",
           "Tu joues dans la cour des grands. Un dernier push et ce sera nickel.",
         ],
         seed + 1,
@@ -80,7 +81,7 @@ export function getPracticeScoreFeedback(
       ),
       body: pickFrom(
         [
-          "Tu tiens déjà une bonne partie des formes. Un nouvel entraînement va encore solidifier ça.",
+          "Tu tiens déjà une bonne partie. Un nouvel essai va encore solidifier ça.",
           "C’est solide. Regarde les erreurs, puis recommence — tu vas monter vite.",
           "Tu es sur la bonne voie. Continue : chaque série te rend plus à l’aise.",
           "Beau travail. Avec un peu de pratique en plus, tu vas viser plus haut sans stress.",
@@ -101,7 +102,7 @@ export function getPracticeScoreFeedback(
         [
           "Personne ne réussit tout du premier coup. Reprends calmement : tu vas voir la différence.",
           "Tu as déjà des bonnes réponses. Une nouvelle série, sans pression, et ça va coller.",
-          "Les conjugaisons, ça se muscle. Tu as le droit de te tromper — l’important, c’est de réessayer.",
+          "Tu as le droit de te tromper — l’important, c’est de réessayer.",
           "Beau courage d’être allé jusqu’au bout. Entraîne-toi encore un peu, tu progresses déjà.",
         ],
         seed + 1,
@@ -117,10 +118,10 @@ export function getPracticeScoreFeedback(
     ),
     body: pickFrom(
       [
-        "Ce n’est pas grave. Choisis moins de temps ou moins de questions, puis remonte progressivement.",
-        "Les verbes irréguliers sont costauds pour tout le monde. Reviens-y : tu vas t’améliorer.",
+        "Ce n’est pas grave. Reprends plus doucement, puis remonte progressivement.",
+        "Tout le monde a besoin de plusieurs essais. Reviens-y : tu vas t’améliorer.",
         "Tu as terminé la série, c’est déjà super. Un nouvel essai, plus léger, et tu gagnes en confiance.",
-        "Pas de stress. Regarde Verbox pour revoir un verbe, puis refais un petit entraînement.",
+        "Pas de stress. Relis calmement, puis refais un petit tour.",
       ],
       seed + 1,
     ),

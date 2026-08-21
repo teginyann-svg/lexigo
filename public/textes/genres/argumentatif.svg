@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 280" role="img" aria-label="Page de journal dopinion">
+  <rect width="220" height="280" fill="#ece7dc"/>
+  <rect x="6" y="6" width="208" height="268" fill="#faf7f0" stroke="#b8b0a0" stroke-width="1"/>
+  <text x="110" y="28" text-anchor="middle" fill="#1a1a1a" font-family="Georgia, serif" font-size="13" font-weight="700" letter-spacing="1">LA GAZETTE</text>
+  <line x1="16" y1="36" x2="204" y2="36" stroke="#1a1a1a" stroke-width="2"/>
+  <text x="16" y="54" fill="#666" font-family="Georgia, serif" font-size="8">Opinion � Pamphlet</text>
+  <text x="16" y="78" fill="#111" font-family="Georgia, serif" font-size="15" font-weight="700">De la tol�rance</text>
+  <line x1="16" y1="86" x2="120" y2="86" stroke="#111" stroke-width="1"/>
+  <!-- colonnes journal -->
+  <rect x="16" y="98" width="88" height="5" rx="1" fill="#d0c9ba"/>
+  <rect x="16" y="110" width="84" height="5" rx="1" fill="#d0c9ba"/>
+  <rect x="16" y="122" width="88" height="5" rx="1" fill="#d0c9ba"/>
+  <rect x="16" y="134" width="76" height="5" rx="1" fill="#d0c9ba"/>
+  <rect x="16" y="146" width="86" height="5" rx="1" fill="#d0c9ba"/>
+  <rect x="16" y="158" width="80" height="5" rx="1" fill="#d0c9ba"/>
+  <rect x="16" y="170" width="88" height="5" rx="1" fill="#d0c9ba"/>
+  <rect x="16" y="182" width="70" height="5" rx="1" fill="#d0c9ba"/>
+  <rect x="114" y="98" width="88" height="5" rx="1" fill="#d0c9ba"/>
+  <rect x="114" y="110" width="82" height="5" rx="1" fill="#d0c9ba"/>
+  <rect x="114" y="122" width="88" height="5" rx="1" fill="#d0c9ba"/>
+  <rect x="114" y="134" width="74" height="5" rx="1" fill="#d0c9ba"/>
+  <rect x="114" y="146" width="86" height="5" rx="1" fill="#d0c9ba"/>
+  <rect x="114" y="158" width="80" height="5" rx="1" fill="#d0c9ba"/>
+  <rect x="114" y="170" width="88" height="5" rx="1" fill="#d0c9ba"/>
+  <rect x="114" y="182" width="68" height="5" rx="1" fill="#d0c9ba"/>
+  <!-- encadr� citation -->
+  <rect x="16" y="200" width="186" height="48" fill="#f0ebe0" stroke="#c4bba8" stroke-width="1"/>
+  <text x="110" y="222" text-anchor="middle" fill="#333" font-family="Georgia, serif" font-size="10" font-style="italic">� La tol�rance na jamais</text>
+  <text x="110" y="236" text-anchor="middle" fill="#333" font-family="Georgia, serif" font-size="10" font-style="italic">excit� de guerre civile& �</text>
+  <text x="110" y="262" text-anchor="middle" fill="#777" font-family="Georgia, serif" font-size="9">Voltaire � 1763</text>
+</svg>

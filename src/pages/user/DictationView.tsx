@@ -78,11 +78,11 @@ import {
   defaultRepeatPauseMs,
   defaultSentencePauseMs,
   expandPunctuationForSpeech,
+  applySpeechPronunciations,
   formatPauseDuration,
   handwritingPauseHint,
-  listFrenchVoices,
   loadDictationSpeechSettings,
-  pickFrenchVoice,
+  resolveEdgeDictationVoiceId,
   REPEAT_PAUSE_MAX_MS,
   REPEAT_PAUSE_MIN_MS,
   REPEAT_PAUSE_STEP_MS,
@@ -95,6 +95,11 @@ import {
   type DictationAdvanceMode,
   type DictationSpeechSettings,
 } from "../../dictation/dictationSpeech";
+import { EDGE_DICTATION_VOICES } from "../../dictation/edgeVoices";
+import {
+  fetchDictationEdgeTtsMp3,
+  playDictationMp3Blob,
+} from "../../api/dictationTts";
 import {
   CLASSIC_DIFFICULTY_LABELS,
   CLASSIC_DIFFICULTY_ORDER,
@@ -115,7 +120,8 @@ export type DictationModality = "preparation" | "dictee";
 export function DictationView() {
   const selection = useUserCourseSelection();
   const groupeLabel =
-    USER_GROUPES.find((g) => g.key === selection?.groupe.key)?.label ?? selection?.groupe.label;
+    USER_GROUPES.find((g) => g.key === selection?.groupe.key)?.label ??
+    selection?.groupe.label;
 
   const classeProfile = useMemo(
     () => dictationProfileForClasse(selection?.classe.key),
@@ -153,15 +159,16 @@ export function DictationView() {
   const [speaking, setSpeaking] = useState(false);
   /** 1 = lecture continue · 2 = lecture contrôlée (phrases + options) */
   const [listenStep, setListenStep] = useState<1 | 2>(1);
-  const [speechMode, setSpeechMode] = useState<"idle" | "continuous" | "controlled">("idle");
+  const [speechMode, setSpeechMode] = useState<
+    "idle" | "continuous" | "controlled"
+  >("idle");
   const [sentenceIndex, setSentenceIndex] = useState(0);
   const [sentenceTotal, setSentenceTotal] = useState(0);
   const [repeatIndex, setRepeatIndex] = useState(0);
   /** 0-based — phrase sélectionnée dans le navigateur (étape 2). */
   const [navSentenceIndex, setNavSentenceIndex] = useState(0);
-  const [frenchVoices, setFrenchVoices] = useState<SpeechSynthesisVoice[]>([]);
-  const [speechSettings, setSpeechSettings] = useState<DictationSpeechSettings>(() =>
-    loadDictationSpeechSettings(undefined),
+  const [speechSettings, setSpeechSettings] = useState<DictationSpeechSettings>(
+    () => loadDictationSpeechSettings(undefined),
   );
 
   const [correctionRules, setCorrectionRules] = useState<CorrectionRules>(() =>
@@ -172,6 +179,8 @@ export function DictationView() {
   const answerRef = useRef<HTMLTextAreaElement | null>(null);
   const speechStopRef = useRef(false);
   const pauseTimerRef = useRef<number | null>(null);
+  const speakAbortRef = useRef<AbortController | null>(null);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
   const speakControlledRef = useRef<
     (opts?: { replayOnce?: boolean; fromIndex?: number }) => void
   >(() => {});
@@ -179,18 +188,17 @@ export function DictationView() {
   const navSentenceIndexRef = useRef(0);
   const playSentencesLenRef = useRef(0);
 
-  const selectedMeta = catalog.find((t) => t.id === textId) ?? null;
-  const selectedFull = selectedMeta ? getClassicDictationText(selectedMeta.id) : null;
-  const selectedWordCount = selectedFull
-    ? dictationTextWordCountForClasse(selectedFull, selection?.classe.key)
-    : 0;
-  const expectedPlain = useMemo(() => plainDictationExpected(paragraphs), [paragraphs]);
+  const expectedPlain = useMemo(
+    () => plainDictationExpected(paragraphs),
+    [paragraphs],
+  );
   const playSentences = useMemo(
     () => splitDictationSentences(expectedPlain.trim()),
     [expectedPlain],
   );
   const activeGlossary = useMemo(
-    () => (activeText ? glossaryForDictationParagraphs(activeText, paragraphs) : []),
+    () =>
+      activeText ? glossaryForDictationParagraphs(activeText, paragraphs) : [],
     [activeText, paragraphs],
   );
 
@@ -208,7 +216,9 @@ export function DictationView() {
 
   useEffect(() => {
     const preferred =
-      catalog.find((t) => t.difficulty === classeProfile.difficulty) ?? catalog[0] ?? null;
+      catalog.find((t) => t.difficulty === classeProfile.difficulty) ??
+      catalog[0] ??
+      null;
     setTextId((prev) => {
       if (prev && catalog.some((t) => t.id === prev)) return prev;
       return preferred?.id ?? null;
@@ -224,7 +234,9 @@ export function DictationView() {
       if (!needsSentence && !needsRepeat) return prev;
       const next: DictationSpeechSettings = {
         ...prev,
-        pauseMs: needsSentence ? defaultSentencePauseMs(classeKey) : clampPause(prev.pauseMs),
+        pauseMs: needsSentence
+          ? defaultSentencePauseMs(classeKey)
+          : clampPause(prev.pauseMs),
         repeatPauseMs: needsRepeat
           ? defaultRepeatPauseMs(classeKey)
           : clampRepeatPause(prev.repeatPauseMs),
@@ -237,7 +249,12 @@ export function DictationView() {
   const scorePercent =
     totalWords > 0 ? Math.round((100 * correctWords) / totalWords) : 0;
   const scoreFeedback = useMemo(
-    () => getPracticeScoreFeedback(correctWords, totalWords, correctWords * 17 + totalWords * 3),
+    () =>
+      getPracticeScoreFeedback(
+        correctWords,
+        totalWords,
+        correctWords * 17 + totalWords * 3,
+      ),
     [correctWords, totalWords],
   );
 
@@ -263,20 +280,18 @@ export function DictationView() {
   };
 
   useEffect(() => {
-    if (typeof window === "undefined" || !window.speechSynthesis) return;
-    const refreshVoices = () => {
-      setFrenchVoices(listFrenchVoices());
-    };
-    refreshVoices();
-    window.speechSynthesis.addEventListener("voiceschanged", refreshVoices);
     return () => {
-      window.speechSynthesis.removeEventListener("voiceschanged", refreshVoices);
       speechStopRef.current = true;
+      speakAbortRef.current?.abort();
+      speakAbortRef.current = null;
       if (pauseTimerRef.current != null) {
         window.clearTimeout(pauseTimerRef.current);
         pauseTimerRef.current = null;
       }
-      window.speechSynthesis.cancel();
+      if (audioRef.current) {
+        audioRef.current.pause();
+        audioRef.current = null;
+      }
     };
   }, []);
 
@@ -285,12 +300,14 @@ export function DictationView() {
       const next: DictationSpeechSettings = {
         voiceName: patch.voiceName ?? prev.voiceName,
         rate: patch.rate != null ? clampRate(patch.rate) : prev.rate,
-        pauseMs: patch.pauseMs != null ? clampPause(patch.pauseMs) : prev.pauseMs,
+        pauseMs:
+          patch.pauseMs != null ? clampPause(patch.pauseMs) : prev.pauseMs,
         repeatPauseMs:
           patch.repeatPauseMs != null
             ? clampRepeatPause(patch.repeatPauseMs)
             : prev.repeatPauseMs,
-        repeats: patch.repeats != null ? clampRepeats(patch.repeats) : prev.repeats,
+        repeats:
+          patch.repeats != null ? clampRepeats(patch.repeats) : prev.repeats,
         advanceMode:
           patch.advanceMode != null
             ? clampAdvanceMode(patch.advanceMode)
@@ -303,12 +320,15 @@ export function DictationView() {
 
   const stopSpeech = () => {
     speechStopRef.current = true;
+    speakAbortRef.current?.abort();
+    speakAbortRef.current = null;
     if (pauseTimerRef.current != null) {
       window.clearTimeout(pauseTimerRef.current);
       pauseTimerRef.current = null;
     }
-    if (typeof window !== "undefined" && window.speechSynthesis) {
-      window.speechSynthesis.cancel();
+    if (audioRef.current) {
+      audioRef.current.pause();
+      audioRef.current = null;
     }
     setSpeaking(false);
     setSpeechMode("idle");
@@ -318,31 +338,63 @@ export function DictationView() {
   };
 
   const prepareSpeechEngine = () => {
-    if (typeof window === "undefined" || !window.speechSynthesis) {
-      void message.warning("La lecture à voix haute n’est pas disponible sur cet appareil.");
-      return null;
-    }
     const plain = expectedPlain.trim();
     if (!plain) return null;
 
     speechStopRef.current = true;
+    speakAbortRef.current?.abort();
     if (pauseTimerRef.current != null) {
       window.clearTimeout(pauseTimerRef.current);
       pauseTimerRef.current = null;
     }
-    window.speechSynthesis.cancel();
-    speechStopRef.current = false;
+    if (audioRef.current) {
+      audioRef.current.pause();
+      audioRef.current = null;
+    }
 
-    const voices = frenchVoices.length > 0 ? frenchVoices : listFrenchVoices();
-    const voice = pickFrenchVoice(voices, speechSettings.voiceName);
-    return { plain, voice, rate: clampRate(speechSettings.rate) };
+    speechStopRef.current = false;
+    const abort = new AbortController();
+    speakAbortRef.current = abort;
+    const voiceId = resolveEdgeDictationVoiceId(speechSettings.voiceName);
+    return {
+      plain,
+      voiceId,
+      rate: clampRate(speechSettings.rate),
+      signal: abort.signal,
+    };
   };
+
+  const playEdgeUtterance = async (
+    text: string,
+    voiceId: string,
+    rate: number,
+    signal: AbortSignal,
+  ) => {
+    const blob = await fetchDictationEdgeTtsMp3({
+      text: applySpeechPronunciations(text),
+      voice: voiceId,
+      rate,
+      signal,
+    });
+    if (speechStopRef.current || signal.aborted) return;
+    await playDictationMp3Blob(blob, {
+      signal,
+      onAudio: (audio) => {
+        audioRef.current = audio;
+      },
+    });
+  };
+
+  const isAbortError = (err: unknown) =>
+    err instanceof DOMException
+      ? err.name === "AbortError"
+      : err instanceof Error && err.name === "AbortError";
 
   /** Étape 1 — tout le texte d’une traite (sans pause ni répétitions). */
   const speakContinuous = () => {
     const engine = prepareSpeechEngine();
     if (!engine) return;
-    const { plain, voice, rate } = engine;
+    const { plain, voiceId, rate, signal } = engine;
 
     setListenStep(1);
     setSpeechMode("continuous");
@@ -351,21 +403,31 @@ export function DictationView() {
     setRepeatIndex(0);
     setSpeaking(true);
 
-    const utter = new SpeechSynthesisUtterance(plain);
-    if (voice) utter.voice = voice;
-    utter.lang = voice?.lang ?? "fr-FR";
-    utter.rate = rate;
-    utter.onend = () => {
-      if (speechStopRef.current) return;
-      setSpeaking(false);
-      setSpeechMode("idle");
-    };
-    utter.onerror = () => {
-      if (speechStopRef.current) return;
-      setSpeaking(false);
-      setSpeechMode("idle");
-    };
-    window.speechSynthesis.speak(utter);
+    void (async () => {
+      try {
+        const chunks =
+          plain.length <= 2_400
+            ? [plain]
+            : splitDictationSentences(plain).filter(Boolean);
+        for (const chunk of chunks) {
+          if (speechStopRef.current || signal.aborted) return;
+          await playEdgeUtterance(chunk, voiceId, rate, signal);
+        }
+      } catch (err) {
+        if (!isAbortError(err) && !speechStopRef.current) {
+          void message.warning(
+            err instanceof Error
+              ? err.message
+              : "Lecture Microsoft Edge indisponible.",
+          );
+        }
+      } finally {
+        if (!speechStopRef.current) {
+          setSpeaking(false);
+          setSpeechMode("idle");
+        }
+      }
+    })();
   };
 
   /**
@@ -380,7 +442,7 @@ export function DictationView() {
   }) => {
     const engine = prepareSpeechEngine();
     if (!engine) return;
-    const { plain, voice, rate } = engine;
+    const { plain, voiceId, rate, signal } = engine;
 
     const sentences = splitDictationSentences(plain);
     if (sentences.length === 0) return;
@@ -424,7 +486,7 @@ export function DictationView() {
     };
 
     const speakAt = (index: number, pass: number) => {
-      if (speechStopRef.current) return;
+      if (speechStopRef.current || signal.aborted) return;
       if (index >= sentences.length) {
         finishSpeech(sentences.length - 1);
         return;
@@ -433,12 +495,21 @@ export function DictationView() {
       setNavSentenceIndex(index);
       setRepeatIndex(pass + 1);
       const spoken = expandPunctuationForSpeech(sentences[index]!);
-      const utter = new SpeechSynthesisUtterance(spoken);
-      if (voice) utter.voice = voice;
-      utter.lang = voice?.lang ?? "fr-FR";
-      utter.rate = rate;
-      utter.onend = () => {
-        if (speechStopRef.current) return;
+
+      void (async () => {
+        try {
+          await playEdgeUtterance(spoken, voiceId, rate, signal);
+        } catch (err) {
+          if (isAbortError(err) || speechStopRef.current) return;
+          void message.warning(
+            err instanceof Error
+              ? err.message
+              : "Lecture Microsoft Edge indisponible.",
+          );
+          finishSpeech(index);
+          return;
+        }
+        if (speechStopRef.current || signal.aborted) return;
         const nextPass = pass + 1;
         if (nextPass < repeats) {
           pauseTimerRef.current = window.setTimeout(() => {
@@ -459,12 +530,7 @@ export function DictationView() {
           pauseTimerRef.current = null;
           speakAt(index + 1, 0);
         }, pauseMs);
-      };
-      utter.onerror = () => {
-        if (speechStopRef.current) return;
-        finishSpeech(index);
-      };
-      window.speechSynthesis.speak(utter);
+      })();
     };
 
     speakAt(startIndex, 0);
@@ -559,20 +625,24 @@ export function DictationView() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [phase, listenStep, speechSettings.advanceMode, revealed, speaking]);
 
-  const onStart = () => {
-    if (!textId) {
+  const onStart = (chosenTextId?: string | null) => {
+    const id = chosenTextId ?? textId;
+    if (!id) {
       void message.warning("Choisis un texte.");
       return;
     }
-    const full = getClassicDictationText(textId);
+    const full = getClassicDictationText(id);
     if (!full) {
       void message.error("Texte introuvable.");
       return;
     }
+    setTextId(id);
     stopSpeech();
     setListenStep(1);
     setActiveText(full);
-    setParagraphs(sliceDictationForClasse(full.paragraphs, selection?.classe.key));
+    setParagraphs(
+      sliceDictationForClasse(full.paragraphs, selection?.classe.key),
+    );
     setAnswer("");
     setRevealed(false);
     setCorrectWords(0);
@@ -583,7 +653,10 @@ export function DictationView() {
     window.setTimeout(() => answerRef.current?.focus(), 0);
   };
 
-  const applyGradeResult = (result: ReturnType<typeof gradeDictation>, rawAnswer: string) => {
+  const applyGradeResult = (
+    result: ReturnType<typeof gradeDictation>,
+    rawAnswer: string,
+  ) => {
     setAnswer(rawAnswer);
     setCorrectWords(result.correctWords);
     setTotalWords(result.totalWords);
@@ -602,7 +675,9 @@ export function DictationView() {
     applyGradeResult(result, answer);
     setRevealed(true);
     if (result.diffs.some((d) => !d.ok)) {
-      void message.info("Corrige les mots en rouge, puis valide la correction.");
+      void message.info(
+        "Corrige les mots en rouge, puis valide la correction.",
+      );
     }
   };
 
@@ -619,7 +694,9 @@ export function DictationView() {
     const result = gradeDictation(nextAnswer, expectedPlain, correctionRules);
     applyGradeResult(result, nextAnswer);
     if (result.diffs.some((d) => !d.ok)) {
-      void message.warning("Il reste des fautes — les mots encore faux restent en rouge.");
+      void message.warning(
+        "Il reste des fautes — les mots encore faux restent en rouge.",
+      );
     } else {
       void message.success("Correction validée — bravo !");
     }
@@ -670,7 +747,10 @@ export function DictationView() {
           {
             title: (
               <Link
-                to={{ pathname: "/", search: `?${orthographeHubSearchParams(selection).toString()}` }}
+                to={{
+                  pathname: "/",
+                  search: `?${orthographeHubSearchParams(selection).toString()}`,
+                }}
               >
                 {ORTHOGRAPHE_TOPIC.label}
               </Link>
@@ -707,11 +787,15 @@ export function DictationView() {
         >
           <div className="lexigo-dictation-settings-modal-body">
             <section className="lexigo-dictation-settings-section">
-              <Typography.Title level={5} className="lexigo-dictation-settings-section-title">
+              <Typography.Title
+                level={5}
+                className="lexigo-dictation-settings-section-title"
+              >
                 <CustomerServiceOutlined /> Écoute
               </Typography.Title>
               <p className="lexigo-dictation-settings-section-lead">
-                Voix, débit et rythme pour la modalité Dictée (étape 2 phrase par phrase).
+                Voix Microsoft Edge (neurales), débit et rythme pour la modalité
+                Dictée (étape 2 phrase par phrase).
               </p>
               <div className="lexigo-dictation-speech-settings lexigo-dictation-speech-settings--modal">
                 <label className="lexigo-dictation-option-tile">
@@ -728,15 +812,20 @@ export function DictationView() {
                       })
                     }
                     options={[
-                      { value: "__auto__", label: "Auto (meilleure FR)" },
-                      ...frenchVoices.map((v) => ({
-                        value: v.name,
-                        label: `${v.name} (${v.lang})`,
+                      {
+                        value: "__auto__",
+                        label: "Auto (Denise · France)",
+                      },
+                      ...EDGE_DICTATION_VOICES.map((v) => ({
+                        value: v.id,
+                        label: `${v.label} · Microsoft Edge`,
                       })),
                     ]}
                     disabled={speaking || revealed}
-                    aria-label="Voix de lecture"
-                    getPopupContainer={(node) => node.parentElement ?? document.body}
+                    aria-label="Voix Microsoft Edge"
+                    getPopupContainer={(node) =>
+                      node.parentElement ?? document.body
+                    }
                   />
                 </label>
                 <label className="lexigo-dictation-option-tile">
@@ -766,7 +855,9 @@ export function DictationView() {
                       size="middle"
                       value={speechSettings.repeats}
                       onChange={(v) =>
-                        updateSpeechSettings({ repeats: clampRepeats(Number(v)) })
+                        updateSpeechSettings({
+                          repeats: clampRepeats(Number(v)),
+                        })
                       }
                       options={[
                         { value: 1, label: "1×" },
@@ -786,7 +877,9 @@ export function DictationView() {
                       value={speechSettings.advanceMode}
                       onChange={(v) =>
                         updateSpeechSettings({
-                          advanceMode: clampAdvanceMode(v as DictationAdvanceMode),
+                          advanceMode: clampAdvanceMode(
+                            v as DictationAdvanceMode,
+                          ),
                         })
                       }
                       options={[
@@ -816,7 +909,9 @@ export function DictationView() {
                       max={SENTENCE_PAUSE_MAX_MS}
                       step={SENTENCE_PAUSE_STEP_MS}
                       value={speechSettings.pauseMs}
-                      onChange={(v) => updateSpeechSettings({ pauseMs: Number(v) })}
+                      onChange={(v) =>
+                        updateSpeechSettings({ pauseMs: Number(v) })
+                      }
                       disabled={speaking || revealed}
                       tooltip={{
                         formatter: (v) => formatPauseDuration(Number(v)),
@@ -831,8 +926,12 @@ export function DictationView() {
                         disabled={speaking || revealed}
                         onClick={() =>
                           updateSpeechSettings({
-                            pauseMs: defaultSentencePauseMs(selection?.classe.key),
-                            repeatPauseMs: defaultRepeatPauseMs(selection?.classe.key),
+                            pauseMs: defaultSentencePauseMs(
+                              selection?.classe.key,
+                            ),
+                            repeatPauseMs: defaultRepeatPauseMs(
+                              selection?.classe.key,
+                            ),
                           })
                         }
                       >
@@ -865,7 +964,9 @@ export function DictationView() {
                     onChange={(v) =>
                       updateSpeechSettings({ repeatPauseMs: Number(v) })
                     }
-                    disabled={speaking || revealed || speechSettings.repeats <= 1}
+                    disabled={
+                      speaking || revealed || speechSettings.repeats <= 1
+                    }
                     tooltip={{
                       formatter: (v) => formatPauseDuration(Number(v)),
                     }}
@@ -879,7 +980,10 @@ export function DictationView() {
 
             <section className="lexigo-dictation-settings-section">
               <Flex justify="space-between" align="center" gap={8} wrap="wrap">
-                <Typography.Title level={5} className="lexigo-dictation-settings-section-title">
+                <Typography.Title
+                  level={5}
+                  className="lexigo-dictation-settings-section-title"
+                >
                   <EditOutlined /> Correction
                 </Typography.Title>
                 <Button type="text" size="small" onClick={resetCorrectionRules}>
@@ -887,8 +991,8 @@ export function DictationView() {
                 </Button>
               </Flex>
               <p className="lexigo-dictation-settings-section-lead">
-                Mêmes options que pour les listes Lexigo. Pour les dictées, tout est désactivé
-                par défaut (correction stricte).
+                Mêmes options que pour les listes Lexigo. Pour les dictées, tout
+                est désactivé par défaut (correction stricte).
               </p>
               <Space
                 direction="vertical"
@@ -898,7 +1002,9 @@ export function DictationView() {
               >
                 <Flex justify="space-between" align="center" gap={12}>
                   <div>
-                    <Typography.Text strong>Ignorer les espaces</Typography.Text>
+                    <Typography.Text strong>
+                      Ignorer les espaces
+                    </Typography.Text>
                     <div>
                       <Typography.Text type="secondary">
                         Trim début/fin avant comparaison
@@ -907,16 +1013,21 @@ export function DictationView() {
                   </div>
                   <Switch
                     checked={Boolean(correctionRules.trim)}
-                    onChange={(checked) => patchCorrectionRules({ trim: checked })}
+                    onChange={(checked) =>
+                      patchCorrectionRules({ trim: checked })
+                    }
                   />
                 </Flex>
 
                 <Flex justify="space-between" align="center" gap={12}>
                   <div>
-                    <Typography.Text strong>Ignorer la ponctuation</Typography.Text>
+                    <Typography.Text strong>
+                      Ignorer la ponctuation
+                    </Typography.Text>
                     <div>
                       <Typography.Text type="secondary">
-                        Points, virgules, guillemets… ignorés pour la comparaison
+                        Points, virgules, guillemets… ignorés pour la
+                        comparaison
                       </Typography.Text>
                     </div>
                   </div>
@@ -930,11 +1041,13 @@ export function DictationView() {
 
                 <Flex justify="space-between" align="center" gap={12}>
                   <div>
-                    <Typography.Text strong>Ignorer majuscules / minuscules</Typography.Text>
+                    <Typography.Text strong>
+                      Ignorer majuscules / minuscules
+                    </Typography.Text>
                     <div>
                       <Typography.Text type="secondary">
-                        Activé : « Maison » et « maison » comptent pareil. Désactivé :
-                        majuscules/minuscules comptent.
+                        Activé : « Maison » et « maison » comptent pareil.
+                        Désactivé : majuscules/minuscules comptent.
                       </Typography.Text>
                     </div>
                   </div>
@@ -948,11 +1061,13 @@ export function DictationView() {
 
                 <Flex justify="space-between" align="center" gap={12}>
                   <div>
-                    <Typography.Text strong>Ignorer les accents</Typography.Text>
+                    <Typography.Text strong>
+                      Ignorer les accents
+                    </Typography.Text>
                     <div>
                       <Typography.Text type="secondary">
-                        Diacritiques (FR / IT / DE / EN / latin) ; ligatures œ, æ ; allemand ß =
-                        ss
+                        Diacritiques (FR / IT / DE / EN / latin) ; ligatures œ,
+                        æ ; allemand ß = ss
                       </Typography.Text>
                     </div>
                   </div>
@@ -1012,7 +1127,9 @@ export function DictationView() {
                     </div>
                   </div>
                   <Switch
-                    checked={(correctionRules.fuzzyMode ?? "exact") === "jaroWinkler"}
+                    checked={
+                      (correctionRules.fuzzyMode ?? "exact") === "jaroWinkler"
+                    }
                     onChange={(checked) =>
                       patchCorrectionRules({
                         fuzzyMode: checked ? "jaroWinkler" : "exact",
@@ -1031,82 +1148,100 @@ export function DictationView() {
               Français · orthographe
             </span>
             <div className="lexigo-math-catalog-header-title-row">
-              <Typography.Title level={2} className="lexigo-conjugation-hero-title" style={{ margin: 0 }}>
-                {DICTATION_MODULE.label}
-              </Typography.Title>
-              <Popover
-                trigger="click"
-                placement="bottomLeft"
-                title={`Comment utiliser ${DICTATION_MODULE.label}`}
-                content={
-                  <div className="lexigo-conjugation-help lexigo-help">
-                    <p>
-                      1. Choisis la modalité — <em>Préparation</em> (recopier sur le cahier) ou{" "}
-                      <em>Dictée</em> (écouter) — puis un texte (
-                      {wordsInRangeLabel(classeProfile.minWords, classeProfile.maxWords)} pour la{" "}
-                      {selection?.classe.label}).
-                    </p>
-                    <p>
-                      2. En Dictée : étape 1 lecture en continu, puis étape 2 phrase par phrase.
-                    </p>
-                    <ul className="lexigo-help-controls" aria-label="Contrôles">
-                      <li>
-                        <span className="lexigo-help-chip" aria-hidden>
-                          <SettingOutlined />
-                        </span>
-                        <span className="lexigo-help-control-text">
-                          <strong>Réglages</strong>
-                          <span>Écoute et correction</span>
-                        </span>
-                      </li>
-                      <li>
-                        <span className="lexigo-help-chip" aria-hidden>
-                          <PlayCircleOutlined />
-                        </span>
-                        <span className="lexigo-help-control-text">
-                          <strong>Phrase suivante</strong>
-                        </span>
-                        <kbd>Espace</kbd>
-                      </li>
-                      <li>
-                        <span className="lexigo-help-chip" aria-hidden>
-                          <SoundOutlined />
-                        </span>
-                        <span className="lexigo-help-control-text">
-                          <strong>Relire</strong>
-                        </span>
-                        <kbd>R</kbd>
-                      </li>
-                      <li>
-                        <span className="lexigo-help-chip lexigo-help-chip--pair" aria-hidden>
-                          <LeftOutlined />
-                          <RightOutlined />
-                        </span>
-                        <span className="lexigo-help-control-text">
-                          <strong>Changer de phrase</strong>
-                        </span>
-                        <span className="lexigo-help-keys">
-                          <kbd>←</kbd>
-                          <kbd>→</kbd>
-                        </span>
-                      </li>
-                    </ul>
-                    <p>
-                      3. Après validation, corrige les mots en rouge dans le texte, puis{" "}
-                      <em>Valider la correction</em>. Les fautes restent rouges si elles sont
-                      encore fausses. Types : orthographe, grammaire, ponctuation, conjugaison.
-                    </p>
-                  </div>
-                }
+              <Typography.Title
+                level={2}
+                className="lexigo-conjugation-hero-title"
+                style={{ margin: 0 }}
               >
-                <Button
-                  type="text"
-                  size="small"
-                  className="lexigo-conjugation-help-btn"
-                  icon={<QuestionCircleOutlined />}
-                  aria-label={`Comment utiliser ${DICTATION_MODULE.label}`}
-                />
-              </Popover>
+                {DICTATION_MODULE.label}
+                <span className="lexigo-title-help-slot">
+                  <Popover
+                    trigger="click"
+                    placement="bottomLeft"
+                    title={`Comment utiliser ${DICTATION_MODULE.label}`}
+                    content={
+                      <div className="lexigo-conjugation-help lexigo-help">
+                        <p>
+                          1. Clique une modalité (<em>Préparation</em> ou{" "}
+                          <em>Dictée</em>), puis un texte (
+                          {wordsInRangeLabel(
+                            classeProfile.minWords,
+                            classeProfile.maxWords,
+                          )}{" "}
+                          pour la {selection?.classe.label}) : un clic sur le
+                          texte démarre.
+                        </p>
+                        <p>
+                          2. En Dictée : étape 1 lecture en continu, puis étape
+                          2 phrase par phrase.
+                        </p>
+                        <ul
+                          className="lexigo-help-controls"
+                          aria-label="Contrôles"
+                        >
+                          <li>
+                            <span className="lexigo-help-chip" aria-hidden>
+                              <SettingOutlined />
+                            </span>
+                            <span className="lexigo-help-control-text">
+                              <strong>Réglages</strong>
+                              <span>Écoute et correction</span>
+                            </span>
+                          </li>
+                          <li>
+                            <span className="lexigo-help-chip" aria-hidden>
+                              <PlayCircleOutlined />
+                            </span>
+                            <span className="lexigo-help-control-text">
+                              <strong>Phrase suivante</strong>
+                            </span>
+                            <kbd>Espace</kbd>
+                          </li>
+                          <li>
+                            <span className="lexigo-help-chip" aria-hidden>
+                              <SoundOutlined />
+                            </span>
+                            <span className="lexigo-help-control-text">
+                              <strong>Relire</strong>
+                            </span>
+                            <kbd>R</kbd>
+                          </li>
+                          <li>
+                            <span
+                              className="lexigo-help-chip lexigo-help-chip--pair"
+                              aria-hidden
+                            >
+                              <LeftOutlined />
+                              <RightOutlined />
+                            </span>
+                            <span className="lexigo-help-control-text">
+                              <strong>Changer de phrase</strong>
+                            </span>
+                            <span className="lexigo-help-keys">
+                              <kbd>←</kbd>
+                              <kbd>→</kbd>
+                            </span>
+                          </li>
+                        </ul>
+                        <p>
+                          3. Après validation, corrige les mots en rouge dans le
+                          texte, puis <em>Valider la correction</em>. Les fautes
+                          restent rouges si elles sont encore fausses. Types :
+                          orthographe, grammaire, ponctuation, conjugaison.
+                        </p>
+                      </div>
+                    }
+                  >
+                    <Button
+                      type="text"
+                      size="small"
+                      className="lexigo-conjugation-help-btn"
+                      icon={<QuestionCircleOutlined />}
+                      aria-label={`Comment utiliser ${DICTATION_MODULE.label}`}
+                    />
+                  </Popover>
+                </span>
+              </Typography.Title>
             </div>
           </div>
         </div>
@@ -1115,10 +1250,16 @@ export function DictationView() {
       {phase === "setup" ? (
         <div className="lexigo-conjugation-practice-setup">
           <div className="lexigo-conjugation-cloze-steps">
-            <Button type={setupStep === 0 ? "primary" : "default"} onClick={() => setSetupStep(0)}>
+            <Button
+              type={setupStep === 0 ? "primary" : "default"}
+              onClick={() => setSetupStep(0)}
+            >
               1. Modalité
             </Button>
-            <Button type={setupStep === 1 ? "primary" : "default"} onClick={() => setSetupStep(1)}>
+            <Button
+              type={setupStep === 1 ? "primary" : "default"}
+              onClick={() => setSetupStep(1)}
+            >
               2. Texte
             </Button>
           </div>
@@ -1140,7 +1281,10 @@ export function DictationView() {
                   ]
                     .filter(Boolean)
                     .join(" ")}
-                  onClick={() => setModality("preparation")}
+                  onClick={() => {
+                    setModality("preparation");
+                    setSetupStep(1);
+                  }}
                 >
                   {modality === "preparation" ? (
                     <CheckCircleFilled
@@ -1152,7 +1296,8 @@ export function DictationView() {
                     <BookOutlined /> Préparation
                   </Typography.Text>
                   <div className="lexigo-conjugation-cloze-text-meta">
-                    Le texte s’affiche : tu le recopies soigneusement sur ton cahier.
+                    Le texte s’affiche : tu le recopies soigneusement sur ton
+                    cahier.
                   </div>
                 </Card>
                 <Card
@@ -1160,11 +1305,16 @@ export function DictationView() {
                   hoverable
                   className={[
                     "lexigo-conjugation-cloze-text-card",
-                    modality === "dictee" ? "lexigo-conjugation-cloze-text-card--selected" : "",
+                    modality === "dictee"
+                      ? "lexigo-conjugation-cloze-text-card--selected"
+                      : "",
                   ]
                     .filter(Boolean)
                     .join(" ")}
-                  onClick={() => setModality("dictee")}
+                  onClick={() => {
+                    setModality("dictee");
+                    setSetupStep(1);
+                  }}
                 >
                   {modality === "dictee" ? (
                     <CheckCircleFilled
@@ -1180,11 +1330,6 @@ export function DictationView() {
                   </div>
                 </Card>
               </div>
-              <div className="lexigo-conjugation-practice-actions">
-                <Button type="primary" onClick={() => setSetupStep(1)}>
-                  Continuer
-                </Button>
-              </div>
             </section>
           ) : null}
 
@@ -1192,14 +1337,20 @@ export function DictationView() {
             <section className="lexigo-conjugation-practice-panel">
               <Typography.Paragraph type="secondary" style={{ marginTop: 0 }}>
                 {catalog.length} textes pour la {selection.classe.label} —{" "}
-                {wordsInRangeLabel(classeProfile.minWords, classeProfile.maxWords)}.{" "}
-                {classeProfile.focus}
+                {wordsInRangeLabel(
+                  classeProfile.minWords,
+                  classeProfile.maxWords,
+                )}
+                . {classeProfile.focus} Un clic démarre.
               </Typography.Paragraph>
               {CLASSIC_DIFFICULTY_ORDER.map((level) => {
                 const items = catalogByDifficulty[level];
                 if (items.length === 0) return null;
                 return (
-                  <div key={level} className="lexigo-conjugation-cloze-difficulty-block">
+                  <div
+                    key={level}
+                    className="lexigo-conjugation-cloze-difficulty-block"
+                  >
                     <div className="lexigo-conjugation-cloze-difficulty-heading">
                       <Tag color={difficultyTagColor(level)}>
                         {CLASSIC_DIFFICULTY_LABELS[level]}
@@ -1212,7 +1363,10 @@ export function DictationView() {
                       {items.map((item) => {
                         const full = getClassicDictationText(item.id);
                         const words = full
-                          ? dictationTextWordCountForClasse(full, selection.classe.key)
+                          ? dictationTextWordCountForClasse(
+                              full,
+                              selection.classe.key,
+                            )
                           : item.wordCount;
                         return (
                           <Card
@@ -1227,7 +1381,7 @@ export function DictationView() {
                             ]
                               .filter(Boolean)
                               .join(" ")}
-                            onClick={() => setTextId(item.id)}
+                            onClick={() => onStart(item.id)}
                           >
                             {textId === item.id ? (
                               <CheckCircleFilled
@@ -1235,7 +1389,9 @@ export function DictationView() {
                                 aria-label="Texte sélectionné"
                               />
                             ) : null}
-                            <Typography.Text strong>{item.title}</Typography.Text>
+                            <Typography.Text strong>
+                              {item.title}
+                            </Typography.Text>
                             <div className="lexigo-conjugation-cloze-text-meta">
                               {item.author}
                               <span aria-hidden> · </span>
@@ -1251,13 +1407,7 @@ export function DictationView() {
                 );
               })}
               <div className="lexigo-conjugation-practice-actions">
-                <Space>
-                  <Button onClick={() => setSetupStep(0)}>Retour</Button>
-                  <Button type="primary" disabled={!textId} onClick={onStart}>
-                    Commencer
-                    {selectedMeta ? ` · ${selectedWordCount} mots` : ""}
-                  </Button>
-                </Space>
+                <Button onClick={() => setSetupStep(0)}>Retour</Button>
               </div>
             </section>
           ) : null}
@@ -1276,12 +1426,15 @@ export function DictationView() {
               <Tag>Préparation</Tag>
               <Tag>{countDictationWords(expectedPlain)} mots</Tag>
             </Typography.Title>
-            <Typography.Paragraph type="secondary" style={{ margin: "0 0 12px" }}>
+            <Typography.Paragraph
+              type="secondary"
+              style={{ margin: "0 0 12px" }}
+            >
               {activeText.author} — {activeText.work}
             </Typography.Paragraph>
             <Typography.Paragraph className="lexigo-dictation-prep-instruction">
-              Recopie soigneusement ce texte sur ton cahier. Prends ton temps, soigne
-              l’orthographe et la ponctuation.
+              Recopie soigneusement ce texte sur ton cahier. Prends ton temps,
+              soigne l’orthographe et la ponctuation.
             </Typography.Paragraph>
 
             <div className="lexigo-dictation-reference lexigo-dictation-prep-text">
@@ -1294,12 +1447,18 @@ export function DictationView() {
 
             {activeGlossary.length > 0 ? (
               <div className="lexigo-conjugation-cloze-glossary">
-                <Typography.Title level={5} className="lexigo-conjugation-cloze-glossary-title">
+                <Typography.Title
+                  level={5}
+                  className="lexigo-conjugation-cloze-glossary-title"
+                >
                   Mots rares (*)
                 </Typography.Title>
                 <dl className="lexigo-conjugation-cloze-glossary-list">
                   {activeGlossary.map((g) => (
-                    <div key={g.term} className="lexigo-conjugation-cloze-glossary-item">
+                    <div
+                      key={g.term}
+                      className="lexigo-conjugation-cloze-glossary-item"
+                    >
                       <dt>
                         {g.term}
                         <span aria-hidden>*</span>
@@ -1332,7 +1491,10 @@ export function DictationView() {
               <Tag>Dictée</Tag>
               <Tag>{countDictationWords(expectedPlain)} mots</Tag>
             </Typography.Title>
-            <Typography.Paragraph type="secondary" style={{ margin: "0 0 16px" }}>
+            <Typography.Paragraph
+              type="secondary"
+              style={{ margin: "0 0 16px" }}
+            >
               {activeText.author} — {activeText.work}
             </Typography.Paragraph>
 
@@ -1349,13 +1511,19 @@ export function DictationView() {
                     .join(" ")}
                 >
                   <header className="lexigo-dictation-player-head">
-                    <div className="lexigo-dictation-player-badge">Étape 1 / 2</div>
+                    <div className="lexigo-dictation-player-badge">
+                      Étape 1 / 2
+                    </div>
                     <div className="lexigo-dictation-player-head-copy">
-                      <Typography.Title level={5} className="lexigo-dictation-player-title">
+                      <Typography.Title
+                        level={5}
+                        className="lexigo-dictation-player-title"
+                      >
                         Lecture en continu
                       </Typography.Title>
                       <Typography.Paragraph className="lexigo-dictation-player-lead">
-                        Tout le texte d’une traite — pour te faire une idée. Tu écriras ensuite.
+                        Tout le texte d’une traite — pour te faire une idée. Tu
+                        écriras ensuite.
                       </Typography.Paragraph>
                     </div>
                     <div
@@ -1391,7 +1559,9 @@ export function DictationView() {
                       }
                       loading={speaking && speechMode === "continuous"}
                       onClick={speakContinuous}
-                      disabled={revealed || (speaking && speechMode !== "continuous")}
+                      disabled={
+                        revealed || (speaking && speechMode !== "continuous")
+                      }
                     >
                       {speaking && speechMode === "continuous"
                         ? "Lecture en cours…"
@@ -1429,7 +1599,8 @@ export function DictationView() {
                     <span>Ta dictée</span>
                   </div>
                   <div className="lexigo-dictation-write-actions">
-                    {speechSettings.advanceMode === "spacebar" && playSentences.length > 0 ? (
+                    {speechSettings.advanceMode === "spacebar" &&
+                    playSentences.length > 0 ? (
                       <div
                         className="lexigo-dictation-write-phrase-nav"
                         aria-label="Choisir la phrase"
@@ -1438,7 +1609,9 @@ export function DictationView() {
                           type="default"
                           size="large"
                           icon={<LeftOutlined />}
-                          disabled={revealed || speaking || navSentenceIndex <= 0}
+                          disabled={
+                            revealed || speaking || navSentenceIndex <= 0
+                          }
                           onClick={() => goToSentence(navSentenceIndex - 1)}
                           aria-label="Phrase précédente"
                         />
@@ -1521,7 +1694,10 @@ export function DictationView() {
                             aria-label="Relire la phrase actuelle"
                           >
                             Relire
-                            <span className="lexigo-dictation-write-replay-key" aria-hidden>
+                            <span
+                              className="lexigo-dictation-write-replay-key"
+                              aria-hidden
+                            >
                               R
                             </span>
                           </Button>
@@ -1552,59 +1728,63 @@ export function DictationView() {
                         : "Ta dictée corrigée"
                     }
                   >
-                    {needsCorrection ? (
-                      answerDiffs.map((d) => {
-                        const value = correctionTokens[d.index] ?? "";
-                        const liveOk = isCorrectionTokenOk(d.expected, value);
-                        return (
-                          <input
-                            key={`ans-${d.index}`}
-                            type="text"
-                            className={
-                              liveOk
-                                ? "lexigo-dictation-answer-word-input"
-                                : "lexigo-dictation-answer-word-input lexigo-dictation-answer-word-input--error"
-                            }
-                            value={value}
-                            size={
-                              liveOk
-                                ? Math.max(value.length, 1)
-                                : Math.max(value.length, d.expected?.length ?? 1, 1)
-                            }
-                            spellCheck={false}
-                            autoComplete="off"
-                            aria-invalid={!liveOk}
-                            aria-label={
-                              liveOk
-                                ? value || `Mot ${d.index + 1}`
-                                : `Corriger le mot ${d.index + 1}${
-                                    d.expected ? ` (attendu : ${d.expected})` : ""
-                                  }`
-                            }
-                            onChange={(e) => {
-                              const next = e.target.value;
-                              setCorrectionTokens((prev) => {
-                                const copy = prev.slice();
-                                while (copy.length <= d.index) copy.push("");
-                                copy[d.index] = next;
-                                return copy;
-                              });
-                            }}
-                          />
-                        );
-                      })
-                    ) : (
-                      answerDiffs
-                        .filter((d) => d.student != null)
-                        .map((d) => (
-                          <span
-                            key={`ans-${d.index}`}
-                            className="lexigo-dictation-answer-word"
-                          >
-                            {d.student}{" "}
-                          </span>
-                        ))
-                    )}
+                    {needsCorrection
+                      ? answerDiffs.map((d) => {
+                          const value = correctionTokens[d.index] ?? "";
+                          const liveOk = isCorrectionTokenOk(d.expected, value);
+                          return (
+                            <input
+                              key={`ans-${d.index}`}
+                              type="text"
+                              className={
+                                liveOk
+                                  ? "lexigo-dictation-answer-word-input"
+                                  : "lexigo-dictation-answer-word-input lexigo-dictation-answer-word-input--error"
+                              }
+                              value={value}
+                              size={
+                                liveOk
+                                  ? Math.max(value.length, 1)
+                                  : Math.max(
+                                      value.length,
+                                      d.expected?.length ?? 1,
+                                      1,
+                                    )
+                              }
+                              spellCheck={false}
+                              autoComplete="off"
+                              aria-invalid={!liveOk}
+                              aria-label={
+                                liveOk
+                                  ? value || `Mot ${d.index + 1}`
+                                  : `Corriger le mot ${d.index + 1}${
+                                      d.expected
+                                        ? ` (attendu : ${d.expected})`
+                                        : ""
+                                    }`
+                              }
+                              onChange={(e) => {
+                                const next = e.target.value;
+                                setCorrectionTokens((prev) => {
+                                  const copy = prev.slice();
+                                  while (copy.length <= d.index) copy.push("");
+                                  copy[d.index] = next;
+                                  return copy;
+                                });
+                              }}
+                            />
+                          );
+                        })
+                      : answerDiffs
+                          .filter((d) => d.student != null)
+                          .map((d) => (
+                            <span
+                              key={`ans-${d.index}`}
+                              className="lexigo-dictation-answer-word"
+                            >
+                              {d.student}{" "}
+                            </span>
+                          ))}
                   </div>
                 ) : (
                   <Input.TextArea
@@ -1628,23 +1808,33 @@ export function DictationView() {
               <>
                 {needsCorrection ? (
                   <div className="lexigo-dictation-error-list">
-                    <Typography.Paragraph type="secondary" style={{ margin: "0 0 10px" }}>
-                      Corrige les mots en rouge dans le texte ci-dessus, puis valide la
-                      correction.
+                    <Typography.Paragraph
+                      type="secondary"
+                      style={{ margin: "0 0 10px" }}
+                    >
+                      Corrige les mots en rouge dans le texte ci-dessus, puis
+                      valide la correction.
                     </Typography.Paragraph>
                     <Typography.Title level={5} style={{ margin: "0 0 10px" }}>
                       Fautes ({errorDiffs.length})
                     </Typography.Title>
                     <ul className="lexigo-dictation-error-rows">
                       {errorDiffs.map((d) => {
-                        const kind = (d.kind ?? "orthographe") as DictationErrorKind;
+                        const kind = (d.kind ??
+                          "orthographe") as DictationErrorKind;
                         return (
-                          <li key={`err-${d.index}`} className="lexigo-dictation-error-row">
+                          <li
+                            key={`err-${d.index}`}
+                            className="lexigo-dictation-error-row"
+                          >
                             <span className="lexigo-dictation-error-pair">
                               <span className="lexigo-dictation-error-student">
                                 {d.student ?? "—"}
                               </span>
-                              <span className="lexigo-dictation-error-arrow" aria-hidden>
+                              <span
+                                className="lexigo-dictation-error-arrow"
+                                aria-hidden
+                              >
                                 →
                               </span>
                               <span className="lexigo-dictation-error-expected">
@@ -1662,7 +1852,10 @@ export function DictationView() {
                     </ul>
                   </div>
                 ) : (
-                  <Typography.Paragraph type="secondary" style={{ margin: "0 0 12px" }}>
+                  <Typography.Paragraph
+                    type="secondary"
+                    style={{ margin: "0 0 12px" }}
+                  >
                     Aucune faute détectée — bravo.
                   </Typography.Paragraph>
                 )}
@@ -1671,12 +1864,18 @@ export function DictationView() {
 
             {listenStep === 2 && activeGlossary.length > 0 ? (
               <div className="lexigo-conjugation-cloze-glossary">
-                <Typography.Title level={5} className="lexigo-conjugation-cloze-glossary-title">
+                <Typography.Title
+                  level={5}
+                  className="lexigo-conjugation-cloze-glossary-title"
+                >
                   Mots rares (*)
                 </Typography.Title>
                 <dl className="lexigo-conjugation-cloze-glossary-list">
                   {activeGlossary.map((g) => (
-                    <div key={g.term} className="lexigo-conjugation-cloze-glossary-item">
+                    <div
+                      key={g.term}
+                      className="lexigo-conjugation-cloze-glossary-item"
+                    >
                       <dt>
                         {g.term}
                         <span aria-hidden>*</span>
@@ -1706,11 +1905,19 @@ export function DictationView() {
                     Valider
                   </Button>
                 ) : needsCorrection ? (
-                  <Button type="primary" size="large" onClick={onValidateCorrection}>
+                  <Button
+                    type="primary"
+                    size="large"
+                    onClick={onValidateCorrection}
+                  >
                     Valider la correction
                   </Button>
                 ) : (
-                  <Button type="primary" size="large" onClick={() => setPhase("score")}>
+                  <Button
+                    type="primary"
+                    size="large"
+                    onClick={() => setPhase("score")}
+                  >
                     Voir le score
                   </Button>
                 )}
@@ -1723,15 +1930,21 @@ export function DictationView() {
       {phase === "score" && modality === "preparation" ? (
         <div className="lexigo-conjugation-practice-score">
           <div className="lexigo-conjugation-verb lexigo-conjugation-practice-score-card lexigo-conjugation-practice-score-card--solid">
-            <Typography.Title level={3} className="lexigo-conjugation-practice-score-heading">
+            <Typography.Title
+              level={3}
+              className="lexigo-conjugation-practice-score-heading"
+            >
               Préparation terminée
             </Typography.Title>
-            <Typography.Title level={4} className="lexigo-conjugation-practice-score-title">
+            <Typography.Title
+              level={4}
+              className="lexigo-conjugation-practice-score-title"
+            >
               Bien joué !
             </Typography.Title>
             <Typography.Paragraph className="lexigo-conjugation-practice-score-body">
-              Tu as recopié le texte. Quand tu te sens prêt, refais le même extrait en modalité
-              Dictée pour t’entraîner sans le voir.
+              Tu as recopié le texte. Quand tu te sens prêt, refais le même
+              extrait en modalité Dictée pour t’entraîner sans le voir.
             </Typography.Paragraph>
             <div className="lexigo-conjugation-practice-actions lexigo-conjugation-practice-score-actions">
               <Button
@@ -1762,7 +1975,10 @@ export function DictationView() {
               `lexigo-conjugation-practice-score-card--${scoreFeedback.tone}`,
             ].join(" ")}
           >
-            <Typography.Title level={3} className="lexigo-conjugation-practice-score-heading">
+            <Typography.Title
+              level={3}
+              className="lexigo-conjugation-practice-score-heading"
+            >
               Résultat
             </Typography.Title>
             <div className="lexigo-conjugation-practice-score-donut">
@@ -1782,7 +1998,10 @@ export function DictationView() {
               {totalWords > 1 ? "s" : ""} correct
               {totalWords > 1 ? "s" : ""}
             </Typography.Paragraph>
-            <Typography.Title level={4} className="lexigo-conjugation-practice-score-title">
+            <Typography.Title
+              level={4}
+              className="lexigo-conjugation-practice-score-title"
+            >
               {scoreFeedback.title}
             </Typography.Title>
             <Typography.Paragraph className="lexigo-conjugation-practice-score-body">

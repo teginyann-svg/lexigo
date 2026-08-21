@@ -50,7 +50,10 @@ import {
   getPracticeScoreFeedback,
   practiceScoreRingColor,
 } from "../../conjugation/practiceScoreFeedback";
-import { conjugationHubSearchParams, verboxSearchParams } from "./conjugationNav";
+import {
+  conjugationHubSearchParams,
+  verboxSearchParams,
+} from "./conjugationNav";
 
 type Phase = "setup" | "play" | "score";
 
@@ -59,7 +62,8 @@ const PARAGRAPH_COUNTS = [2, 3, 4, 5] as const;
 export function ConjugationClozeView() {
   const selection = useUserCourseSelection();
   const groupeLabel =
-    USER_GROUPES.find((g) => g.key === selection?.groupe.key)?.label ?? selection?.groupe.label;
+    USER_GROUPES.find((g) => g.key === selection?.groupe.key)?.label ??
+    selection?.groupe.label;
 
   const catalog = useMemo(() => listClassicClozeTexts(), []);
   const catalogByDifficulty = useMemo(() => {
@@ -86,12 +90,14 @@ export function ConjugationClozeView() {
   const [sessionTotal, setSessionTotal] = useState(0);
   const [missedBlanks, setMissedBlanks] = useState<ClassicClozeBlank[]>([]);
 
-  const [gradeOptions, setGradeOptions] = useState<ConjugationGradeOptions>(() =>
-    loadPracticeGradeOptions(),
+  const [gradeOptions, setGradeOptions] = useState<ConjugationGradeOptions>(
+    () => loadPracticeGradeOptions(),
   );
 
   const selectedMeta = catalog.find((t) => t.id === textId) ?? null;
-  const verboxSearch = selection ? `?${verboxSearchParams(selection).toString()}` : "";
+  const verboxSearch = selection
+    ? `?${verboxSearchParams(selection).toString()}`
+    : "";
   const activeGlossary = useMemo(
     () => (activeText ? glossaryForParagraphs(activeText, paragraphs) : []),
     [activeText, paragraphs],
@@ -106,7 +112,12 @@ export function ConjugationClozeView() {
   const scorePercent =
     sessionTotal > 0 ? Math.round((100 * correctCount) / sessionTotal) : 0;
   const scoreFeedback = useMemo(
-    () => getPracticeScoreFeedback(correctCount, sessionTotal, correctCount * 17 + sessionTotal * 3),
+    () =>
+      getPracticeScoreFeedback(
+        correctCount,
+        sessionTotal,
+        correctCount * 17 + sessionTotal * 3,
+      ),
     [correctCount, sessionTotal],
   );
 
@@ -236,7 +247,12 @@ export function ConjugationClozeView() {
           { title: selection.matiere.label },
           {
             title: (
-              <Link to={{ pathname: "/", search: `?${conjugationHubSearchParams(selection).toString()}` }}>
+              <Link
+                to={{
+                  pathname: "/",
+                  search: `?${conjugationHubSearchParams(selection).toString()}`,
+                }}
+              >
                 {CONJUGATION_TOPIC.label}
               </Link>
             ),
@@ -253,14 +269,17 @@ export function ConjugationClozeView() {
           content={
             <div className="lexigo-conjugation-grade-settings">
               <p className="lexigo-conjugation-grade-settings-lead">
-                Par défaut, la réponse doit être exacte. Active une tolérance si tu veux.
+                Par défaut, la réponse doit être exacte. Active une tolérance si
+                tu veux.
               </p>
               <label className="lexigo-conjugation-grade-settings-row">
                 <span>Ignorer les accents</span>
                 <Switch
                   size="small"
                   checked={gradeOptions.ignoreAccents}
-                  onChange={(checked) => setGradeOption("ignoreAccents", checked)}
+                  onChange={(checked) =>
+                    setGradeOption("ignoreAccents", checked)
+                  }
                 />
               </label>
               <label className="lexigo-conjugation-grade-settings-row">
@@ -276,7 +295,9 @@ export function ConjugationClozeView() {
                 <Switch
                   size="small"
                   checked={gradeOptions.ignoreExtraSpaces}
-                  onChange={(checked) => setGradeOption("ignoreExtraSpaces", checked)}
+                  onChange={(checked) =>
+                    setGradeOption("ignoreExtraSpaces", checked)
+                  }
                 />
               </label>
             </div>
@@ -297,70 +318,93 @@ export function ConjugationClozeView() {
               Français · textes classiques
             </span>
             <div className="lexigo-math-catalog-header-title-row">
-              <Typography.Title level={2} className="lexigo-conjugation-hero-title" style={{ margin: 0 }}>
-                {CONJUGATION_CLOZE.label}
-              </Typography.Title>
-              <Popover
-                trigger="click"
-                placement="bottomLeft"
-                title={`Comment utiliser ${CONJUGATION_CLOZE.label}`}
-                content={
-                  <div className="lexigo-conjugation-help lexigo-help">
-                    <p>
-                      1. Choisis un extrait (difficulté selon mots rares et structure), puis 2 à 5
-                      paragraphes.
-                    </p>
-                    <ul className="lexigo-help-controls" aria-label="Contrôles">
-                      <li>
-                        <span className="lexigo-help-chip" aria-hidden>
-                          <BookOutlined />
-                        </span>
-                        <span className="lexigo-help-control-text">
-                          <strong>Texte</strong>
-                          <span>Extrait classé par difficulté</span>
-                        </span>
-                      </li>
-                      <li>
-                        <span className="lexigo-help-chip" aria-hidden>
-                          <FormOutlined />
-                        </span>
-                        <span className="lexigo-help-control-text">
-                          <strong>Trous</strong>
-                          <span>Complète les formes manquantes</span>
-                        </span>
-                      </li>
-                      <li>
-                        <span className="lexigo-help-chip" aria-hidden>
-                          <SettingOutlined />
-                        </span>
-                        <span className="lexigo-help-control-text">
-                          <strong>Réglages</strong>
-                          <span>Tolérances de correction</span>
-                        </span>
-                      </li>
-                      <li>
-                        <span className="lexigo-help-chip lexigo-help-chip--accent" aria-hidden>
-                          *
-                        </span>
-                        <span className="lexigo-help-control-text">
-                          <strong>Mots rares</strong>
-                          <span>Définitions sous le texte</span>
-                        </span>
-                      </li>
-                    </ul>
-                    <p>2. Remplis les trous, puis valide pour voir ton score.</p>
-                  </div>
-                }
+              <Typography.Title
+                level={2}
+                className="lexigo-conjugation-hero-title"
+                style={{ margin: 0 }}
               >
-                <Button
-                  type="text"
-                  size="small"
-                  className="lexigo-conjugation-help-btn"
-                  icon={<QuestionCircleOutlined />}
-                  aria-label={`Comment utiliser ${CONJUGATION_CLOZE.label}`}
-                />
-              </Popover>
+                {CONJUGATION_CLOZE.label}
+                <span className="lexigo-title-help-slot">
+                  <Popover
+                    trigger="click"
+                    placement="bottomLeft"
+                    title={`Comment utiliser ${CONJUGATION_CLOZE.label}`}
+                    content={
+                      <div className="lexigo-conjugation-help lexigo-help">
+                        <p>
+                          1. Clique un extrait (difficulté selon mots rares et
+                          structure) : tu passes directement au choix des
+                          paragraphes (2 à 5).
+                        </p>
+                        <ul
+                          className="lexigo-help-controls"
+                          aria-label="Contrôles"
+                        >
+                          <li>
+                            <span className="lexigo-help-chip" aria-hidden>
+                              <BookOutlined />
+                            </span>
+                            <span className="lexigo-help-control-text">
+                              <strong>Texte</strong>
+                              <span>Extrait classé par difficulté</span>
+                            </span>
+                          </li>
+                          <li>
+                            <span className="lexigo-help-chip" aria-hidden>
+                              <FormOutlined />
+                            </span>
+                            <span className="lexigo-help-control-text">
+                              <strong>Trous</strong>
+                              <span>Infinitif · temps indiqué</span>
+                            </span>
+                          </li>
+                          <li>
+                            <span className="lexigo-help-chip" aria-hidden>
+                              <SettingOutlined />
+                            </span>
+                            <span className="lexigo-help-control-text">
+                              <strong>Réglages</strong>
+                              <span>Tolérances de correction</span>
+                            </span>
+                          </li>
+                          <li>
+                            <span
+                              className="lexigo-help-chip lexigo-help-chip--accent"
+                              aria-hidden
+                            >
+                              *
+                            </span>
+                            <span className="lexigo-help-control-text">
+                              <strong>Mots rares</strong>
+                              <span>Définitions sous le texte</span>
+                            </span>
+                          </li>
+                        </ul>
+                        <p>
+                          2. Remplis les trous (verbe + temps), puis valide pour
+                          voir ton score.
+                        </p>
+                      </div>
+                    }
+                  >
+                    <Button
+                      type="text"
+                      size="small"
+                      className="lexigo-conjugation-help-btn"
+                      icon={<QuestionCircleOutlined />}
+                      aria-label={`Comment utiliser ${CONJUGATION_CLOZE.label}`}
+                    />
+                  </Popover>
+                </span>
+              </Typography.Title>
             </div>
+            <Typography.Paragraph
+              type="secondary"
+              style={{ margin: "8px 0 0", fontSize: 15 }}
+            >
+              Chaque trou indique l’infinitif et le temps (présent, imparfait,
+              passé simple…).
+            </Typography.Paragraph>
           </div>
         </div>
       </div>
@@ -368,7 +412,10 @@ export function ConjugationClozeView() {
       {phase === "setup" ? (
         <div className="lexigo-conjugation-practice-setup">
           <div className="lexigo-conjugation-cloze-steps">
-            <Button type={setupStep === 0 ? "primary" : "default"} onClick={() => setSetupStep(0)}>
+            <Button
+              type={setupStep === 0 ? "primary" : "default"}
+              onClick={() => setSetupStep(0)}
+            >
               1. Texte
             </Button>
             <Button
@@ -383,8 +430,8 @@ export function ConjugationClozeView() {
           {setupStep === 0 ? (
             <section className="lexigo-conjugation-practice-panel">
               <Typography.Paragraph type="secondary" style={{ marginTop: 0 }}>
-                Classement selon les mots/verbes rares et la structure des phrases — choisis un
-                extrait.
+                Classement selon les mots/verbes rares et la structure des
+                phrases — un clic ouvre le choix des paragraphes.
               </Typography.Paragraph>
               {CLASSIC_CLOZE_DIFFICULTY_ORDER.map((level) => {
                 const items = catalogByDifficulty[level];
@@ -396,13 +443,17 @@ export function ConjugationClozeView() {
                       ? "Relatives, passé simple, quelques mots littéraires"
                       : "Poésie, archaïsmes, tournures complexes";
                 return (
-                  <div key={level} className="lexigo-conjugation-cloze-difficulty-block">
+                  <div
+                    key={level}
+                    className="lexigo-conjugation-cloze-difficulty-block"
+                  >
                     <div className="lexigo-conjugation-cloze-difficulty-heading">
                       <Tag color={difficultyTagColor(level)}>
                         {CLASSIC_CLOZE_DIFFICULTY_LABELS[level]}
                       </Tag>
                       <Typography.Text type="secondary">
-                        {blurb} · {items.length} texte{items.length > 1 ? "s" : ""}
+                        {blurb} · {items.length} texte
+                        {items.length > 1 ? "s" : ""}
                       </Typography.Text>
                     </div>
                     <div className="lexigo-conjugation-cloze-text-grid">
@@ -413,11 +464,16 @@ export function ConjugationClozeView() {
                           hoverable
                           className={[
                             "lexigo-conjugation-cloze-text-card",
-                            textId === item.id ? "lexigo-conjugation-cloze-text-card--selected" : "",
+                            textId === item.id
+                              ? "lexigo-conjugation-cloze-text-card--selected"
+                              : "",
                           ]
                             .filter(Boolean)
                             .join(" ")}
-                          onClick={() => setTextId(item.id)}
+                          onClick={() => {
+                            setTextId(item.id);
+                            setSetupStep(1);
+                          }}
                         >
                           {textId === item.id ? (
                             <CheckCircleFilled
@@ -437,11 +493,6 @@ export function ConjugationClozeView() {
                   </div>
                 );
               })}
-              <div className="lexigo-conjugation-practice-actions">
-                <Button type="primary" disabled={!textId} onClick={() => setSetupStep(1)}>
-                  Continuer
-                </Button>
-              </div>
             </section>
           ) : null}
 
@@ -492,7 +543,10 @@ export function ConjugationClozeView() {
                 {CLASSIC_CLOZE_DIFFICULTY_LABELS[activeText.difficulty]}
               </Tag>
             </Typography.Title>
-            <Typography.Paragraph type="secondary" style={{ margin: "0 0 16px" }}>
+            <Typography.Paragraph
+              type="secondary"
+              style={{ margin: "0 0 16px" }}
+            >
               {activeText.author} — {activeText.work}
             </Typography.Paragraph>
 
@@ -505,26 +559,43 @@ export function ConjugationClozeView() {
                     }
                     const ok = resultById[seg.blank.id];
                     return (
-                      <span key={seg.blank.id} className="lexigo-conjugation-cloze-blank-wrap">
+                      <span
+                        key={seg.blank.id}
+                        className="lexigo-conjugation-cloze-blank-wrap"
+                      >
                         <Input
                           className={[
                             "lexigo-conjugation-practice-cloze-input",
-                            revealed && ok === true ? "lexigo-conjugation-cloze-input--ok" : "",
-                            revealed && ok === false ? "lexigo-conjugation-cloze-input--ko" : "",
+                            revealed && ok === true
+                              ? "lexigo-conjugation-cloze-input--ok"
+                              : "",
+                            revealed && ok === false
+                              ? "lexigo-conjugation-cloze-input--ko"
+                              : "",
                           ]
                             .filter(Boolean)
                             .join(" ")}
                           size="middle"
                           value={answers[seg.blank.id] ?? ""}
                           onChange={(e) =>
-                            setAnswers((prev) => ({ ...prev, [seg.blank.id]: e.target.value }))
+                            setAnswers((prev) => ({
+                              ...prev,
+                              [seg.blank.id]: e.target.value,
+                            }))
                           }
                           readOnly={revealed}
                           placeholder="…"
-                          aria-label={`Trou : verbe ${seg.blank.hint}`}
+                          aria-label={
+                            seg.blank.tenseLabel
+                              ? `Trou : verbe ${seg.blank.hint}, ${seg.blank.tenseLabel}`
+                              : `Trou : verbe ${seg.blank.hint}`
+                          }
                         />
                         <span className="lexigo-conjugation-cloze-hint">
                           ({seg.blank.hint}
+                          {seg.blank.tenseLabel
+                            ? ` · ${seg.blank.tenseLabel}`
+                            : ""}
                           {seg.blank.rare ? "*" : ""})
                         </span>
                         {revealed && ok === false ? (
@@ -542,12 +613,18 @@ export function ConjugationClozeView() {
 
             {activeGlossary.length > 0 ? (
               <div className="lexigo-conjugation-cloze-glossary">
-                <Typography.Title level={5} className="lexigo-conjugation-cloze-glossary-title">
+                <Typography.Title
+                  level={5}
+                  className="lexigo-conjugation-cloze-glossary-title"
+                >
                   Mots rares (*)
                 </Typography.Title>
                 <dl className="lexigo-conjugation-cloze-glossary-list">
                   {activeGlossary.map((g) => (
-                    <div key={g.term} className="lexigo-conjugation-cloze-glossary-item">
+                    <div
+                      key={g.term}
+                      className="lexigo-conjugation-cloze-glossary-item"
+                    >
                       <dt>
                         {g.term}
                         <span aria-hidden>*</span>
@@ -577,7 +654,8 @@ export function ConjugationClozeView() {
                     <CloseCircleFilled aria-hidden />
                     <span>
                       {correctCount} / {sessionTotal} juste
-                      {correctCount > 1 ? "s" : ""} — regarde les corrections en rouge.
+                      {correctCount > 1 ? "s" : ""} — regarde les corrections en
+                      rouge.
                     </span>
                   </>
                 )}
@@ -608,7 +686,10 @@ export function ConjugationClozeView() {
               `lexigo-conjugation-practice-score-card--${scoreFeedback.tone}`,
             ].join(" ")}
           >
-            <Typography.Title level={3} className="lexigo-conjugation-practice-score-heading">
+            <Typography.Title
+              level={3}
+              className="lexigo-conjugation-practice-score-heading"
+            >
               Résultat
             </Typography.Title>
             <div className="lexigo-conjugation-practice-score-donut">
@@ -628,7 +709,10 @@ export function ConjugationClozeView() {
               {sessionTotal > 1 ? "s" : ""} correcte
               {sessionTotal > 1 ? "s" : ""}
             </Typography.Paragraph>
-            <Typography.Title level={4} className="lexigo-conjugation-practice-score-title">
+            <Typography.Title
+              level={4}
+              className="lexigo-conjugation-practice-score-title"
+            >
               {scoreFeedback.title}
             </Typography.Title>
             <Typography.Paragraph className="lexigo-conjugation-practice-score-body">
@@ -637,7 +721,10 @@ export function ConjugationClozeView() {
 
             {missedBlanks.length > 0 ? (
               <div className="lexigo-conjugation-practice-revision">
-                <Typography.Title level={5} className="lexigo-conjugation-practice-revision-title">
+                <Typography.Title
+                  level={5}
+                  className="lexigo-conjugation-practice-revision-title"
+                >
                   À réviser
                 </Typography.Title>
                 <ul className="lexigo-conjugation-practice-revision-list lexigo-conjugation-practice-revision-list--examples">
@@ -653,8 +740,10 @@ export function ConjugationClozeView() {
                 {verboxSearch ? (
                   <Typography.Paragraph className="lexigo-conjugation-practice-revision-tip">
                     Astuce : ouvre{" "}
-                    <Link to={{ pathname: "/", search: verboxSearch }}>Verbox</Link> pour revoir
-                    ces verbes.
+                    <Link to={{ pathname: "/", search: verboxSearch }}>
+                      Verbox
+                    </Link>{" "}
+                    pour revoir ces verbes.
                   </Typography.Paragraph>
                 ) : null}
               </div>

@@ -3,6 +3,8 @@
  * Shortened for ages ~10–16; blanks are conjugated verb forms.
  */
 
+import { clozeTenseLabel } from "./clozeTenseLabel";
+
 export type ClassicClozeDifficulty = "facile" | "moyen" | "difficile";
 
 export const CLASSIC_CLOZE_DIFFICULTY_ORDER: ClassicClozeDifficulty[] = [
@@ -29,6 +31,8 @@ export type ClassicClozeBlank = {
   expected: string;
   /** Infinitive shown as hint. */
   hint: string;
+  /** Temps / mode affiché à côté de l’infinitif (ex. « Imparfait »). */
+  tenseLabel?: string;
   /** Rare verb/word — marked with * next to the hint. */
   rare?: boolean;
 };
@@ -59,6 +63,69 @@ type TextMeta = {
   glossary: ClassicClozeGloss[];
 };
 
+function plainFromChunks(chunks: Chunk[]): string {
+  return chunks.map((c) => (typeof c === "string" ? c : c.expected)).join("");
+}
+
+/** True when the passage ends on a sentence boundary (. ! ? …), ignoring glossary *. */
+export function clozePlainEndsAtSentence(plain: string): boolean {
+  const t = String(plain ?? "")
+    .replace(/\*/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+  return /[.!?…]\s*[»"”')]*\s*$/u.test(t);
+}
+
+function joinChunkLists(a: Chunk[], b: Chunk[]): Chunk[] {
+  if (a.length === 0) return [...b];
+  if (b.length === 0) return [...a];
+  const last = a[a.length - 1]!;
+  const first = b[0]!;
+  if (typeof last === "string" && typeof first === "string") {
+    const needSpace =
+      !/\s$/u.test(last) && !/^\s|^[,.;:!?…»"”')]/u.test(first);
+    return [
+      ...a.slice(0, -1),
+      `${last}${needSpace ? " " : ""}${first}`,
+      ...b.slice(1),
+    ];
+  }
+  if (typeof last === "object" && typeof first === "string") {
+    if (/^\s|^[,.;:!?…»"”')]/u.test(first)) return [...a, ...b];
+    return [...a, ` ${first}`, ...b.slice(1)];
+  }
+  if (typeof last === "string" && typeof first === "object") {
+    if (/\s$/u.test(last)) return [...a, ...b];
+    return [...a.slice(0, -1), `${last} `, ...b];
+  }
+  return [...a, ...b];
+}
+
+/**
+ * Merge authored paragraph slices so each unit ends at a full stop
+ * (never mid-sentence / trailing comma / « dit » alone).
+ */
+export function mergeClozeParagraphsToSentenceEnds(
+  paragraphs: Chunk[][],
+): Chunk[][] {
+  const out: Chunk[][] = [];
+  let buf: Chunk[] = [];
+  for (const p of paragraphs) {
+    buf = joinChunkLists(buf, p);
+    if (clozePlainEndsAtSentence(plainFromChunks(buf))) {
+      out.push(buf);
+      buf = [];
+    }
+  }
+  if (buf.length > 0) {
+    if (!clozePlainEndsAtSentence(plainFromChunks(buf))) {
+      buf = joinChunkLists(buf, ["."]);
+    }
+    out.push(buf);
+  }
+  return out;
+}
+
 function paragraph(textId: string, index: number, chunks: Chunk[]): ClassicClozeParagraph {
   let blankSeq = 0;
   const segments: ClassicClozeSegment[] = chunks.map((chunk) => {
@@ -70,6 +137,7 @@ function paragraph(textId: string, index: number, chunks: Chunk[]): ClassicCloze
         id: `${textId}-p${index}-b${blankSeq}`,
         expected: chunk.expected,
         hint: chunk.hint,
+        tenseLabel: clozeTenseLabel(chunk.hint, chunk.expected),
       },
     };
   });
@@ -83,12 +151,13 @@ function text(
   work: string,
   paragraphs: Chunk[][],
 ): Omit<ClassicClozeText, "difficulty" | "glossary"> {
+  const normalized = mergeClozeParagraphsToSentenceEnds(paragraphs);
   return {
     id,
     title,
     author,
     work,
-    paragraphs: paragraphs.map((chunks, i) => paragraph(id, i + 1, chunks)),
+    paragraphs: normalized.map((chunks, i) => paragraph(id, i + 1, chunks)),
   };
 }
 
@@ -131,7 +200,11 @@ function enrichText(
         rareKeys.has(foldKey(s.blank.expected)) || rareKeys.has(foldKey(s.blank.hint));
       return {
         type: "blank" as const,
-        blank: { ...s.blank, rare: rare || undefined },
+        blank: {
+          ...s.blank,
+          rare: rare || undefined,
+          tenseLabel: s.blank.tenseLabel ?? clozeTenseLabel(s.blank.hint, s.blank.expected),
+        },
       };
     }),
   }));

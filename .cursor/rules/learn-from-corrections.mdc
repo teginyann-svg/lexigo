@@ -30,10 +30,14 @@ When the user corrects or redirects the agent (copy, UX, pedagogy, data, structu
 | “Sauvegarde” | Update README + CHANGELOG when behavior changed — not only code |
 | Regression / cassure | Ask whether to remove, revert, or continue — don’t silently delete the change (`lexilogo-engineering-behavior.mdc`) |
 | Help / “?” next to title | Title-row `Popover` + large `QuestionCircleOutlined` text button; short numbered steps — not a tag or lead blurb (`help-button-presentation.mdc`) |
+| Help `?` placement | Inline just after the last character of the (wrapping) title, with a space — not flex-aligned to the right of the whole H2 block |
 | Aide toujours synchro | Dès qu’un flux / réglage / raccourci change, mettre à jour le popover `Comment utiliser …` du module dans le même diff |
+| Exercices — pas d’intro sous le titre | Consignes / `quiz.intro` uniquement dans le `?`, jamais en paragraphe secondaire sous le H2 (`help-button-presentation.mdc`) |
 | Help popover contrôles | Présenter icônes / raccourcis en **liste de cartes** (chip + libellé + `kbd`) comme Dictées — partout (`help-button-presentation.mdc`) |
 | Conjugaison FR levels | Hub + Verbox modules available for **all** classes 6ème–11ème — do not gate Français conjugaison by year |
 | Verbox Phrases glossaire | New classic excerpts: difficulty (lexique + structure) + glossary only for rare words/verbs with `*` (`verbox-phrases-glossary.mdc`) |
 | Dictées / Orthographe | Hub Orthographe + Dictées: **20 textes/année** + word caps + vocab par âge (`classeKeys`, pools facile/moyen/9/10–11); no « ta classe » |
 | Dictées — pas de filler | Ne jamais allonger un texte avec des phrases hors récit (« Les enfants écoutent… », « Le récit reste clair… ») — seulement la suite de l’histoire |
 | Correction langagière | Module complet `CorrectionRules` + `answerGrading` (listes / Dictées) — réutiliser tel quel, ne pas inventer un sous-ensemble parallèle (`language-correction-module.mdc`) |
+| Grammaire CH | Compléments de verbe : **CVD** / **CVI** (pas COD / COI) — `swiss-grammar-terms.mdc` |
+| Tableaux de cours | Si le brief a un tableau Markdown, le reproduire avec `table` + `CourseLessonTableView` — `course-tables-from-source.mdc` |

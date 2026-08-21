@@ -12,11 +12,15 @@ When **adding or editing** classic excerpts, keep the same system.
 
 ## Every new text must have
 
-1. **5 paragraphs** with conjugation blanks (`expected` + infinitive `hint`).
+1. **Paragraphs** with conjugation blanks (`expected` + infinitive `hint`). Each paragraph **must end at a sentence boundary** (`.` `!` `?` `…`) — never mid-sentence or on a trailing comma. The corpus helper `mergeClozeParagraphsToSentenceEnds` enforces this when slices are authored across sentence breaks.
 2. **`TEXT_META[id]`** with:
    - `difficulty`: `facile` | `moyen` | `difficile`
    - `glossary`: only **truly rare** words/verbs for this age (kid-friendly FR definitions)
 3. Enrichment already stars glossary terms in prose and marks matching blanks as `rare` (`*`).
+4. After adding/changing blanks, regenerate tense labels for the UI:
+   - Source map: `src/conjugation/classicClozeTenseLabels.ts`
+   - Helper: `clozeTenseLabel()` in `src/conjugation/clozeTenseLabel.ts`
+   - Re-run the generator node script used previously (or extend the map by hand for edge cases). Blanks show `(infinitif · Temps)` in play.
 
 ## Difficulty criteria (same rubric)
 
@@ -39,11 +43,13 @@ Classify from **both** rare vocab **and** sentence structure — not story famil
 ## UI (do not regress)
 
 - Catalog grouped **Facile → Moyen → Difficile**.
+- Under each blank: **(infinitif · Temps)** — tense label required for clarity.
 - Under the passage: **Mots rares (*)** with definitions for terms in the selected paragraphs.
 - Score copy: **formes correctes** (not “trous”).
 
 ## Do not
 
 - Invent generic filler sentences unrelated to a real classic excerpt.
+- Cut a paragraph in the middle of a sentence (stop at a point / full stop).
 - Drop the glossary for a new text “because it’s easy” — use a short glossary or genuinely rare items only; empty glossary is OK only if nothing is rare.
 - Reintroduce difficulty labels without updating `TEXT_META`.

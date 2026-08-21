@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 280" role="img" aria-label="Couverture de livre de cuisine">
+  <rect width="200" height="280" rx="4" fill="#5d4037"/>
+  <rect x="10" y="10" width="180" height="260" rx="2" fill="#fff8e7" stroke="#3e2723" stroke-width="2"/>
+  <rect x="24" y="28" width="152" height="100" rx="2" fill="#ffe0b2"/>
+  <!-- casserole / vapeur -->
+  <ellipse cx="100" cy="95" rx="42" ry="10" fill="#8d6e63"/>
+  <rect x="62" y="70" width="76" height="28" rx="4" fill="#a1887f"/>
+  <path d="M58 78 h-14" stroke="#5d4037" stroke-width="4" stroke-linecap="round"/>
+  <path d="M80 58 q8-14 16 0" fill="none" stroke="#90a4ae" stroke-width="2"/>
+  <path d="M100 52 q8-14 16 0" fill="none" stroke="#90a4ae" stroke-width="2"/>
+  <path d="M120 58 q8-12 14 0" fill="none" stroke="#90a4ae" stroke-width="2"/>
+  <!-- consignes num�rot�es -->
+  <text x="36" y="158" fill="#5d4037" font-family="Georgia, serif" font-size="12">1. Prenez&</text>
+  <text x="36" y="178" fill="#5d4037" font-family="Georgia, serif" font-size="12">2. M�langez&</text>
+  <text x="36" y="198" fill="#5d4037" font-family="Georgia, serif" font-size="12">3. Faites cuire&</text>
+  <line x1="36" y1="214" x2="164" y2="214" stroke="#d7ccc8" stroke-width="1"/>
+  <text x="100" y="242" text-anchor="middle" fill="#5d4037" font-family="Georgia, serif" font-size="13" font-weight="700">La Cuisini�re</text>
+  <text x="100" y="260" text-anchor="middle" fill="#8d6e63" font-family="Georgia, serif" font-size="11">bourgeoise</text>
+</svg>

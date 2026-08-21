@@ -1,5 +1,3 @@
-import { Link } from "react-router-dom";
-import { Breadcrumb, Card, Tag, Typography } from "antd";
 import { BookOutlined, EditOutlined, FormOutlined, HomeOutlined } from "@ant-design/icons";
 import {
   CONJUGATION_CLOZE,
@@ -15,6 +13,7 @@ import {
   verboxPhrasesSearchParams,
   verboxSearchParams,
 } from "./conjugationNav";
+import { TopicHubCard, TopicHubShell } from "./TopicHubLayout";
 
 export function ConjugationHubView() {
   const selection = useUserCourseSelection();
@@ -27,106 +26,56 @@ export function ConjugationHubView() {
   const practiceParams = verboxEntrainementSearchParams(selection);
   const clozeParams = verboxPhrasesSearchParams(selection);
 
+  const modules = [
+    {
+      key: "verbox",
+      meta: CONJUGATION_REF,
+      params: verboxParams,
+      icon: <BookOutlined />,
+    },
+    {
+      key: "practice",
+      meta: CONJUGATION_PRACTICE,
+      params: practiceParams,
+      icon: <EditOutlined />,
+    },
+    {
+      key: "cloze",
+      meta: CONJUGATION_CLOZE,
+      params: clozeParams,
+      icon: <FormOutlined />,
+    },
+  ] as const;
+
   return (
-    <div className="lexigo-math-catalog lexigo-conjugation-hub">
-      <Breadcrumb
-        className="lexigo-math-catalog-breadcrumb"
-        items={[
-          { title: <HomeOutlined /> },
-          { title: selection.classe.label },
-          { title: groupeLabel },
-          { title: selection.matiere.label },
-          { title: CONJUGATION_TOPIC.label },
-        ]}
-      />
-
-      <div className="lexigo-math-catalog-header">
-        <Typography.Title level={2} style={{ margin: 0 }}>
-          {CONJUGATION_TOPIC.label}
-        </Typography.Title>
-        <Typography.Text type="secondary">{selection.classe.label}</Typography.Text>
-        <Typography.Paragraph type="secondary" style={{ margin: "8px 0 0", fontSize: 14 }}>
-          Disponible de la 6ème à la 11ème — Verbox, Entraînement (formes) et Phrases (textes
-          classiques à trous).
-        </Typography.Paragraph>
+    <TopicHubShell
+      className="lexigo-conjugation-hub"
+      breadcrumbItems={[
+        { title: <HomeOutlined /> },
+        { title: selection.classe.label },
+        { title: groupeLabel },
+        { title: selection.matiere.label },
+        { title: CONJUGATION_TOPIC.label },
+      ]}
+      icon={<BookOutlined />}
+      title={CONJUGATION_TOPIC.label}
+      classeLabel={selection.classe.label}
+      lead="Verbox, Entraînement (formes) et Phrases (textes classiques à trous)."
+    >
+      <div className="lexigo-topic-hub-grid">
+        {modules.map((mod, index) => (
+          <TopicHubCard
+            key={mod.key}
+            index={index}
+            title={mod.meta.label}
+            summary={mod.meta.subtitle}
+            tagLabel={getGameCategoryLabel(mod.meta.category)}
+            openTo={{ pathname: "/", search: `?${mod.params.toString()}` }}
+            openIcon={mod.icon}
+            openLabel="Ouvrir"
+          />
+        ))}
       </div>
-
-      <div className="lexigo-math-catalog-grid">
-        <Card
-          className="lexigo-math-catalog-card lexigo-conjugation-hub-card"
-          variant="borderless"
-          styles={{ body: { padding: 20 } }}
-        >
-          <div className="lexigo-math-catalog-card-inner">
-            <div className="lexigo-math-catalog-card-main">
-              <div className="lexigo-math-catalog-card-meta">
-                <div className="lexigo-math-catalog-header-title-row">
-                  <Typography.Title level={4} style={{ margin: 0 }}>
-                    {CONJUGATION_REF.label}
-                  </Typography.Title>
-                  <Tag>{getGameCategoryLabel(CONJUGATION_REF.category)}</Tag>
-                </div>
-                <Typography.Text type="secondary">{CONJUGATION_REF.subtitle}</Typography.Text>
-              </div>
-              <Link to={{ pathname: "/", search: `?${verboxParams.toString()}` }}>
-                <Typography.Link>
-                  <BookOutlined /> Ouvrir
-                </Typography.Link>
-              </Link>
-            </div>
-          </div>
-        </Card>
-
-        <Card
-          className="lexigo-math-catalog-card lexigo-conjugation-hub-card"
-          variant="borderless"
-          styles={{ body: { padding: 20 } }}
-        >
-          <div className="lexigo-math-catalog-card-inner">
-            <div className="lexigo-math-catalog-card-main">
-              <div className="lexigo-math-catalog-card-meta">
-                <div className="lexigo-math-catalog-header-title-row">
-                  <Typography.Title level={4} style={{ margin: 0 }}>
-                    {CONJUGATION_PRACTICE.label}
-                  </Typography.Title>
-                  <Tag>{getGameCategoryLabel(CONJUGATION_PRACTICE.category)}</Tag>
-                </div>
-                <Typography.Text type="secondary">{CONJUGATION_PRACTICE.subtitle}</Typography.Text>
-              </div>
-              <Link to={{ pathname: "/", search: `?${practiceParams.toString()}` }}>
-                <Typography.Link>
-                  <EditOutlined /> Ouvrir
-                </Typography.Link>
-              </Link>
-            </div>
-          </div>
-        </Card>
-
-        <Card
-          className="lexigo-math-catalog-card lexigo-conjugation-hub-card"
-          variant="borderless"
-          styles={{ body: { padding: 20 } }}
-        >
-          <div className="lexigo-math-catalog-card-inner">
-            <div className="lexigo-math-catalog-card-main">
-              <div className="lexigo-math-catalog-card-meta">
-                <div className="lexigo-math-catalog-header-title-row">
-                  <Typography.Title level={4} style={{ margin: 0 }}>
-                    {CONJUGATION_CLOZE.label}
-                  </Typography.Title>
-                  <Tag>{getGameCategoryLabel(CONJUGATION_CLOZE.category)}</Tag>
-                </div>
-                <Typography.Text type="secondary">{CONJUGATION_CLOZE.subtitle}</Typography.Text>
-              </div>
-              <Link to={{ pathname: "/", search: `?${clozeParams.toString()}` }}>
-                <Typography.Link>
-                  <FormOutlined /> Ouvrir
-                </Typography.Link>
-              </Link>
-            </div>
-          </div>
-        </Card>
-      </div>
-    </div>
+    </TopicHubShell>
   );
 }

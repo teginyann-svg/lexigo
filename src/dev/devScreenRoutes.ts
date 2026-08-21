@@ -30,6 +30,11 @@ import {
   multiplicationHubSearchParams,
   spaceQuestHomeSearchParams,
 } from "../pages/user/multiplicationNav";
+import {
+  geometrieCoursSearchParams,
+  geometrieFiguresSearchParams,
+  geometrieHubSearchParams,
+} from "../pages/user/geometryNav";
 import { devRouteLabel } from "./devNav";
 
 /** List id from `server/data/lists.json` (first entry) — change if missing locally. */
@@ -144,6 +149,20 @@ export function getDevScreenSections(): DevScreenSection[] {
         {
           label: "Hub tables de multiplication",
           to: homeWith(multiplicationHubSearchParams(math)),
+        },
+        {
+          label: "Géométrie — hub",
+          to: homeWith(geometrieHubSearchParams(math)),
+        },
+        {
+          label: "Géométrie — Figures planes (cours)",
+          to: homeWith(geometrieFiguresSearchParams(math)),
+        },
+        {
+          label: "Géométrie — leçon (point, droite…)",
+          to: homeWith(
+            geometrieCoursSearchParams(math, { lecon: "point-droite-segment" }),
+          ),
         },
         {
           label: "Calculy — landing",

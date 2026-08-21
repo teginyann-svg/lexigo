@@ -1,6 +1,11 @@
-/** Free browser TTS helpers for Dictées (Web Speech API). */
+/** Free Microsoft Edge neural TTS helpers for Dictées (via API). */
 
-const STORAGE_KEY = "lexigo.dictation.speech.v2";
+import {
+  isEdgeDictationVoiceId,
+  resolveEdgeDictationVoiceId,
+} from "./edgeVoices";
+
+const STORAGE_KEY = "lexigo.dictation.speech.v4";
 
 /**
  * Pause « entre phrases » calibrée pour l’écriture manuscrite :
@@ -19,7 +24,7 @@ export const REPEAT_PAUSE_STEP_MS = 5_000;
 export type DictationAdvanceMode = "auto" | "spacebar";
 
 export type DictationSpeechSettings = {
-  /** `SpeechSynthesisVoice.name` or empty = auto best FR. */
+  /** Edge voice id (`fr-FR-DeniseNeural`) or empty = Denise (auto). */
   voiceName: string;
   /** 0.6 – 1.1 typical for school dictation. */
   rate: number;
@@ -38,7 +43,7 @@ export type DictationSpeechSettings = {
 
 const DEFAULT_SETTINGS: DictationSpeechSettings = {
   voiceName: "",
-  rate: 0.85,
+  rate: 1.1,
   pauseMs: 90_000,
   repeatPauseMs: 30_000,
   repeats: 2,
@@ -112,6 +117,8 @@ export function loadDictationSpeechSettings(
   try {
     const raw =
       window.localStorage.getItem(STORAGE_KEY) ??
+      window.localStorage.getItem("lexigo.dictation.speech.v3") ??
+      window.localStorage.getItem("lexigo.dictation.speech.v2") ??
       window.localStorage.getItem("lexigo.dictation.speech.v1");
     if (!raw) {
       return {
@@ -132,9 +139,16 @@ export function loadDictationSpeechSettings(
       Number.isFinite(rawRepeat) && rawRepeat >= REPEAT_PAUSE_MIN_MS
         ? clampRepeatPause(rawRepeat)
         : fallbackRepeat;
+    const rawVoice =
+      typeof parsed.voiceName === "string" ? parsed.voiceName : "";
+    const rawRate = Number(parsed.rate);
+    /** Ancien défaut 0.85 → nouveau défaut 1.1 (écoute continue scolaire). */
+    const rate = !Number.isFinite(rawRate)
+      ? DEFAULT_SETTINGS.rate
+      : clampRate(rawRate === 0.85 ? DEFAULT_SETTINGS.rate : rawRate);
     return {
-      voiceName: typeof parsed.voiceName === "string" ? parsed.voiceName : "",
-      rate: clampRate(Number(parsed.rate) || DEFAULT_SETTINGS.rate),
+      voiceName: isEdgeDictationVoiceId(rawVoice) ? rawVoice : "",
+      rate,
       pauseMs,
       repeatPauseMs,
       repeats: clampRepeats(Number(parsed.repeats) || DEFAULT_SETTINGS.repeats),
@@ -188,39 +202,7 @@ export function clampRepeats(value: number): 1 | 2 | 3 {
   return 2;
 }
 
-/** Prefer neural / known FR system voices when present. */
-const PREFERRED_VOICE_NAME_RE =
-  /am[eé]lie|thomas|Audrey|Marie|google fran[cç]ais|france|français|french|hortense|denise|henri|flo|remi|rémi|claude/i;
-
-export function listFrenchVoices(): SpeechSynthesisVoice[] {
-  if (typeof window === "undefined" || !window.speechSynthesis) return [];
-  return window.speechSynthesis
-    .getVoices()
-    .filter((v) => /fr([-_]|$)/i.test(v.lang) || /french|fran[cç]ais/i.test(v.name))
-    .sort((a, b) => {
-      const ap = PREFERRED_VOICE_NAME_RE.test(a.name) ? 0 : 1;
-      const bp = PREFERRED_VOICE_NAME_RE.test(b.name) ? 0 : 1;
-      if (ap !== bp) return ap - bp;
-      return a.name.localeCompare(b.name, "fr");
-    });
-}
-
-export function pickFrenchVoice(
-  voices: SpeechSynthesisVoice[],
-  voiceName: string,
-): SpeechSynthesisVoice | null {
-  if (voiceName) {
-    const exact = voices.find((v) => v.name === voiceName);
-    if (exact) return exact;
-  }
-  return (
-    voices.find((v) => PREFERRED_VOICE_NAME_RE.test(v.name)) ??
-    voices.find((v) => v.lang.toLowerCase().startsWith("fr-fr")) ??
-    voices.find((v) => v.lang.toLowerCase().startsWith("fr-ch")) ??
-    voices[0] ??
-    null
-  );
-}
+export { resolveEdgeDictationVoiceId };
 
 export { splitDictationSentences } from "./dictationYearBands";
 
@@ -248,9 +230,42 @@ export function expandPunctuationForSpeech(text: string): string {
   return s.replace(/\s+/g, " ").trim();
 }
 
+/**
+ * Respellings for Edge neural FR voices (dictation / cloze listen only).
+ * Does not change the text shown to the student or grading.
+ * Longer matches first (e.g. « Jean Valjean » before « Valjean »).
+ */
+const SPEECH_PRONUNCIATIONS: readonly { match: RegExp; say: string }[] = [
+  { match: /\bJean\s+Valjean\b/gi, say: "Jean Val jean" },
+  { match: /\bValjean\b/gi, say: "Val jean" },
+  { match: /\bThénardiers\b/gi, say: "Ténar dié" },
+  { match: /\bThénardier\b/gi, say: "Ténar dié" },
+  { match: /\bThenardiers\b/gi, say: "Ténar dié" },
+  { match: /\bThenardier\b/gi, say: "Ténar dié" },
+  { match: /\bCosette\b/gi, say: "Cozette" },
+  { match: /\bJavert\b/gi, say: "Javère" },
+  { match: /\bNautilus\b/gi, say: "Notilus" },
+  { match: /\bHorla\b/gi, say: "Orla" },
+  { match: /\bWaterloo\b/gi, say: "Ouaterloo" },
+  { match: /\bHarfleur\b/gi, say: "Arfleur" },
+  { match: /\bQuasimodo\b/gi, say: "Cazi modo" },
+  { match: /\bEsmeralda\b/gi, say: "Èsméralda" },
+  { match: /\bValois\b/gi, say: "Valoa" },
+];
+
+/** Apply known proper-noun pronunciations for TTS. */
+export function applySpeechPronunciations(text: string): string {
+  let s = text;
+  for (const { match, say } of SPEECH_PRONUNCIATIONS) {
+    s = s.replace(match, say);
+  }
+  return s;
+}
+
 export function speechRateLabel(rate: number): string {
   if (rate <= 0.7) return "Très lent";
   if (rate <= 0.85) return "Lent";
   if (rate <= 0.95) return "Normal";
+  if (rate >= 1.1) return "1,1×";
   return "Un peu plus vite";
 }

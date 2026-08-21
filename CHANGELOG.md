@@ -8,8 +8,11 @@ Format: `MAJOR.MINOR.PATCH` (SemVer).
 
 ### Added
 
+- **Shell Cours** : 3 sélecteurs header Classe / Groupe / Matière qui filtrent le sider (modules) ; sync search params (`UserAppShell`, `buildSiderModuleItems`).
+- **Français** : sider **Grammaire** / **Orthographe** / **Conjugaison** / **Vocabulaire** / **L'écrit** (6ème–11ème) ; Grammaire 9ème **Types et formes de phrases**, **Forme active / passive** ; L'écrit **Les genres de texte** (toutes années) + 9ème **Auteur / narrateur**, **Situation d’énonciation**, **Énoncé ancré**, **Registres de langue**, **Le roman** (incipit, débuts, clôture) avec exercices.
+- **Géométrie** (Mathématiques, **tous niveaux 6ème–11ème**) : hub `?view=geometrie` → chapitre **Figures géométriques planes** (`?view=geometrie-figures`) → **Cours** (`?view=geometrie-cours&lecon=…`) — 6 leçons (point/droite, angles, triangles, quadrilatères, cercle, polygones) ; figures SVG déclaratives (`src/math/geometry/draw/`, `figuresPlanesFigures.ts`) ; question de compréhension après chaque étape (déblocage) + QCM final (`figuresPlanesQuiz.ts`).
 - **Conjugaison** (Français, **tous niveaux 6ème–11ème**) : hub `?view=conjugaison` → **Verbox**, **Verbox Entraînement**, **Verbox Phrases** (extraits classiques à trous) ; API `/api/conjugation/*`.
-- **Orthographe** (Français, **tous niveaux 6ème–11ème**) : hub `?view=orthographe` → **Dictées** (`?view=dictees`) — 9 textes classiques (facile / moyen / difficile) + glossaire mots rares (`*`), TTS navigateur, correction par mots.
+- **Orthographe** (Français, **tous niveaux 6ème–11ème**) : hub `?view=orthographe` → **Dictées** (`?view=dictees`) — textes classiques par année + glossaire mots rares (`*`), TTS **Microsoft Edge** (voix neurales FR), correction par mots avec phase de correction forcée.
 - **Palette Figma Colors** : familles nommées + rangs 1–10 (`src/styles/figmaPalette.ts`, CSS `--palette-*`) ; page dev `/dev/palette`.
 - **Hub tables de multiplication** (`?view=multiplication`) : cartes **Calculy** et **Space Quest** avec mascottes ; parcours par classe (`src/math/multiplicationCourse.ts`, `src/gameCatalog.ts`).
 - **Calculy** : landing hero (`?view=calculy`) → catalogue Fabrique (`?view=fabrique`) ; jeu **Fabrique** (`/math/fabrique`) — observation, construction, quiz ; API progression `fabrique-tables` ; assets `public/calculy/`.

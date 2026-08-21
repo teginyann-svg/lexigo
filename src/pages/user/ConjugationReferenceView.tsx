@@ -33,13 +33,21 @@ import { USER_GROUPES } from "../../userCourseNav";
 import { conjugationHubSearchParams } from "./conjugationNav";
 
 function groupTablesByMode(tables: ConjugationTable[]) {
-  const groups: { modeLabel: string; mode: string; tables: ConjugationTable[] }[] = [];
+  const groups: {
+    modeLabel: string;
+    mode: string;
+    tables: ConjugationTable[];
+  }[] = [];
   for (const table of tables) {
     const last = groups[groups.length - 1];
     if (last && last.modeLabel === table.modeLabel) {
       last.tables.push(table);
     } else {
-      groups.push({ modeLabel: table.modeLabel, mode: table.mode, tables: [table] });
+      groups.push({
+        modeLabel: table.modeLabel,
+        mode: table.mode,
+        tables: [table],
+      });
     }
   }
   return groups;
@@ -77,7 +85,8 @@ function splitBookColumns(mode: string, tables: ConjugationTable[]) {
 export function ConjugationReferenceView() {
   const selection = useUserCourseSelection();
   const groupeLabel =
-    USER_GROUPES.find((g) => g.key === selection?.groupe.key)?.label ?? selection?.groupe.label;
+    USER_GROUPES.find((g) => g.key === selection?.groupe.key)?.label ??
+    selection?.groupe.label;
 
   const [query, setQuery] = useState("");
   const [hits, setHits] = useState<ConjugationSearchHit[]>([]);
@@ -103,7 +112,9 @@ export function ConjugationReferenceView() {
         .catch((err: unknown) => {
           if (!cancelled) {
             setHits([]);
-            setError(err instanceof Error ? err.message : "Recherche impossible");
+            setError(
+              err instanceof Error ? err.message : "Recherche impossible",
+            );
           }
         })
         .finally(() => {
@@ -175,7 +186,12 @@ export function ConjugationReferenceView() {
           { title: selection.matiere.label },
           {
             title: (
-              <Link to={{ pathname: "/", search: `?${conjugationHubSearchParams(selection).toString()}` }}>
+              <Link
+                to={{
+                  pathname: "/",
+                  search: `?${conjugationHubSearchParams(selection).toString()}`,
+                }}
+              >
                 {CONJUGATION_TOPIC.label}
               </Link>
             ),
@@ -192,62 +208,77 @@ export function ConjugationReferenceView() {
               Français · conjugaison
             </span>
             <div className="lexigo-math-catalog-header-title-row">
-              <Typography.Title level={2} className="lexigo-conjugation-hero-title" style={{ margin: 0 }}>
-                {CONJUGATION_REF.label}
-              </Typography.Title>
-              <Popover
-                trigger="click"
-                placement="bottomLeft"
-                title="Comment utiliser Verbox"
-                content={
-                  <div className="lexigo-conjugation-help lexigo-help">
-                    <p>
-                      1. Cherche un verbe ou une forme conjuguée, puis ouvre le tableau des
-                      temps.
-                    </p>
-                    <ul className="lexigo-help-controls" aria-label="Contrôles">
-                      <li>
-                        <span className="lexigo-help-chip" aria-hidden>
-                          <SearchOutlined />
-                        </span>
-                        <span className="lexigo-help-control-text">
-                          <strong>Rechercher</strong>
-                          <span>
-                            Ex. <em>écrire</em>, <em>mangeons</em>
-                          </span>
-                        </span>
-                      </li>
-                      <li>
-                        <span className="lexigo-help-chip" aria-hidden>
-                          <BookOutlined />
-                        </span>
-                        <span className="lexigo-help-control-text">
-                          <strong>Tableau</strong>
-                          <span>Modes et temps du verbe</span>
-                        </span>
-                      </li>
-                      <li>
-                        <span className="lexigo-help-chip lexigo-help-chip--accent" aria-hidden>
-                          a
-                        </span>
-                        <span className="lexigo-help-control-text">
-                          <strong>Terminaisons</strong>
-                          <span>Les formes difficiles sont en rouge</span>
-                        </span>
-                      </li>
-                    </ul>
-                    <p>2. Choisis une suggestion dans la liste pour afficher la conjugaison.</p>
-                  </div>
-                }
+              <Typography.Title
+                level={2}
+                className="lexigo-conjugation-hero-title"
+                style={{ margin: 0 }}
               >
-                <Button
-                  type="text"
-                  size="small"
-                  className="lexigo-conjugation-help-btn"
-                  icon={<QuestionCircleOutlined />}
-                  aria-label="Comment utiliser Verbox"
-                />
-              </Popover>
+                {CONJUGATION_REF.label}
+                <span className="lexigo-title-help-slot">
+                  <Popover
+                    trigger="click"
+                    placement="bottomLeft"
+                    title="Comment utiliser Verbox"
+                    content={
+                      <div className="lexigo-conjugation-help lexigo-help">
+                        <p>
+                          1. Cherche un verbe ou une forme conjuguée, puis ouvre
+                          le tableau des temps.
+                        </p>
+                        <ul
+                          className="lexigo-help-controls"
+                          aria-label="Contrôles"
+                        >
+                          <li>
+                            <span className="lexigo-help-chip" aria-hidden>
+                              <SearchOutlined />
+                            </span>
+                            <span className="lexigo-help-control-text">
+                              <strong>Rechercher</strong>
+                              <span>
+                                Ex. <em>écrire</em>, <em>mangeons</em>
+                              </span>
+                            </span>
+                          </li>
+                          <li>
+                            <span className="lexigo-help-chip" aria-hidden>
+                              <BookOutlined />
+                            </span>
+                            <span className="lexigo-help-control-text">
+                              <strong>Tableau</strong>
+                              <span>Modes et temps du verbe</span>
+                            </span>
+                          </li>
+                          <li>
+                            <span
+                              className="lexigo-help-chip lexigo-help-chip--accent"
+                              aria-hidden
+                            >
+                              a
+                            </span>
+                            <span className="lexigo-help-control-text">
+                              <strong>Terminaisons</strong>
+                              <span>Les formes difficiles sont en rouge</span>
+                            </span>
+                          </li>
+                        </ul>
+                        <p>
+                          2. Choisis une suggestion dans la liste pour afficher
+                          la conjugaison.
+                        </p>
+                      </div>
+                    }
+                  >
+                    <Button
+                      type="text"
+                      size="small"
+                      className="lexigo-conjugation-help-btn"
+                      icon={<QuestionCircleOutlined />}
+                      aria-label="Comment utiliser Verbox"
+                    />
+                  </Popover>
+                </span>
+              </Typography.Title>
             </div>
           </div>
         </div>
@@ -277,7 +308,10 @@ export function ConjugationReferenceView() {
       </div>
 
       {error ? (
-        <Typography.Text type="danger" style={{ display: "block", marginTop: 12 }}>
+        <Typography.Text
+          type="danger"
+          style={{ display: "block", marginTop: 12 }}
+        >
           {error}
         </Typography.Text>
       ) : null}
@@ -295,7 +329,8 @@ export function ConjugationReferenceView() {
               image={Empty.PRESENTED_IMAGE_SIMPLE}
               description={
                 <span>
-                  Tapez un verbe — <em>écrire</em>, <em>mangeons</em>, <em>furent</em>…
+                  Tapez un verbe — <em>écrire</em>, <em>mangeons</em>,{" "}
+                  <em>furent</em>…
                   <br />
                   puis choisissez une suggestion pour ouvrir le tableau.
                 </span>
@@ -308,11 +343,18 @@ export function ConjugationReferenceView() {
           <div className="lexigo-conjugation-verb" key={payload.infinitive}>
             <div className="lexigo-conjugation-verb-header">
               <div className="lexigo-conjugation-verb-title-block">
-                <Typography.Title level={3} className="lexigo-conjugation-verb-infinitive" style={{ margin: 0 }}>
+                <Typography.Title
+                  level={3}
+                  className="lexigo-conjugation-verb-infinitive"
+                  style={{ margin: 0 }}
+                >
                   {payload.infinitive}
                 </Typography.Title>
                 {payload.groupLabel ? (
-                  <Typography.Text type="secondary" className="lexigo-conjugation-verb-group">
+                  <Typography.Text
+                    type="secondary"
+                    className="lexigo-conjugation-verb-group"
+                  >
                     {payload.groupLabel}
                   </Typography.Text>
                 ) : null}
@@ -340,7 +382,9 @@ export function ConjugationReferenceView() {
                     size="small"
                     pagination={false}
                     showHeader={false}
-                    rowKey={(row) => `${table.tense}-${row.pronounIndex}-${row.pronoun}-${row.form}`}
+                    rowKey={(row) =>
+                      `${table.tense}-${row.pronounIndex}-${row.pronoun}-${row.form}`
+                    }
                     dataSource={table.rows}
                     columns={[
                       ...(table.rows.some((r) => r.pronoun)
@@ -349,7 +393,9 @@ export function ConjugationReferenceView() {
                               dataIndex: "pronoun" as const,
                               width: "36%",
                               render: (value: string) => (
-                                <Typography.Text type="secondary">{value}</Typography.Text>
+                                <Typography.Text type="secondary">
+                                  {value}
+                                </Typography.Text>
                               ),
                             },
                           ]
@@ -357,7 +403,10 @@ export function ConjugationReferenceView() {
                       {
                         dataIndex: "form",
                         render: (value: string) => (
-                          <ConjugationHardForm infinitive={payload.infinitive} form={value} />
+                          <ConjugationHardForm
+                            infinitive={payload.infinitive}
+                            form={value}
+                          />
                         ),
                       },
                     ]}

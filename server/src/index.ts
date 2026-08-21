@@ -16,6 +16,7 @@ import { fabriqueProgressRoutes } from "./routes/fabriqueProgress";
 import { billingRoutes } from "./routes/billing";
 import { stripeWebhookRoutes } from "./routes/stripeWebhook";
 import { conjugationRoutes } from "./routes/conjugation";
+import { dictationTtsRoutes } from "./routes/dictationTts";
 import { listStoreMode } from "./store/listStore";
 import { initLexigoListsDbCapabilities, listTracksColumnEnabled } from "./store/lexigoListsDbCapabilities";
 const __filename = fileURLToPath(import.meta.url);
@@ -45,6 +46,7 @@ await app.register(progressRoutes);
 await app.register(fuseeProgressRoutes);
 await app.register(fabriqueProgressRoutes);
 await app.register(conjugationRoutes);
+await app.register(dictationTtsRoutes);
 
 const host = process.env.HOST ?? "127.0.0.1";
 const port = Number(process.env.PORT ?? "3001");

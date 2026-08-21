@@ -25,6 +25,8 @@ npm run dev          # front → http://localhost:5173
 
 App sur **`http://localhost:5173`**. En dev, le routeur utilise des **URLs sans `#`** par défaut.
 
+Shell **Cours** (`UserAppShell`) : 3 sélecteurs header (Classe → Groupe → Matière) qui filtrent le sider (modules de la matière) ; sync via search params.
+
 Setup Supabase / Stripe : [`docs/etape-0-comptes-et-outils.md`](docs/etape-0-comptes-et-outils.md).
 
 Intégration espace parent (connexion, mot de passe oublié, redirects Supabase) : [`docs/integration-espace-parent-skolia.md`](docs/integration-espace-parent-skolia.md).
@@ -75,11 +77,14 @@ Voir `.env.example`. Principales :
 - **Lexigo** : listes de vocabulaire, **Défi** (saisie), **Swipe** (glisser).
 - **Français** (tous niveaux **6ème–11ème**) :
   - Hub **Conjugaison** (`?view=conjugaison`) → **Verbox**, **Verbox Entraînement**, **Verbox Phrases** (textes à trous) ; API `/api/conjugation`.
-  - Hub **Orthographe** (`?view=orthographe`) → **Dictées** (`?view=dictees`) : textes classiques classés par difficulté + glossaire des mots rares (`*`), lecture à voix haute (navigateur).
-- **Tables de multiplication** (menu Cours → Mathématiques) :
-  - **Hub** (`?view=multiplication`) — **Calculy** (apprendre) et **Space Quest** (réviser).
-  - **Calculy** (`?view=calculy`) — landing hero → catalogue **Fabrique** (`?view=fabrique`) : tables 2–12 selon la classe, 3 niveaux par table (`/math/fabrique?table=&tier=&annee=`).
-  - **Space Quest** (`?view=space-quest`) — landing hero → catalogue missions (`?view=fusee`) → mission (`/math/fusee?niveau=&annee=`) → jeu (`&play=1`). Cockpit spatial, barre d’énergie, trajectoire, atterrissage.
+  - Hub **Orthographe** (`?view=orthographe`) → **Dictées** (`?view=dictees`) : textes classiques classés par difficulté + glossaire des mots rares (`*`), lecture à voix haute (voix neurales Microsoft Edge via API).
+  - Sider : **Grammaire**, **Orthographe**, **Conjugaison**, **Vocabulaire**, **L'écrit** (6ème–11ème) ; hub Grammaire `?view=grammaire` → cours 9ème **Types et formes de phrases**, **Forme active / passive** ; hub L'écrit `?view=textes` → **Les genres de texte** (toutes années) + cours 9ème (**Auteur / narrateur**, **Situation d’énonciation**, **Énoncé ancré**, **Registres de langue**, **Le roman**) ; exercices hors stepper.
+- **Mathématiques** (menu Cours) :
+  - Hub **Géométrie** (`?view=geometrie`) → chapitre **Figures géométriques planes** (`?view=geometrie-figures`) → **Cours** (`?view=geometrie-cours&lecon=…`) ; contenu `src/math/geometry/geometryCourse.ts` ; figures SVG (`src/math/geometry/draw/`, catalogue `figuresPlanesFigures.ts`) ; question par étape + QCM final (`figuresPlanesQuiz.ts`).
+  - **Tables de multiplication** :
+    - **Hub** (`?view=multiplication`) — **Calculy** (apprendre) et **Space Quest** (réviser).
+    - **Calculy** (`?view=calculy`) — landing hero → catalogue **Fabrique** (`?view=fabrique`) : tables 2–12 selon la classe, 3 niveaux par table (`/math/fabrique?table=&tier=&annee=`).
+    - **Space Quest** (`?view=space-quest`) — landing hero → catalogue missions (`?view=fusee`) → mission (`/math/fusee?niveau=&annee=`) → jeu (`&play=1`). Cockpit spatial, barre d’énergie, trajectoire, atterrissage.
 - **Progression maths** : API `fabrique-tables` + `fusee-multiplication` si parent connecté ; repli `localStorage` sinon.
 - **Règles de correction** (`answerGrading.ts`) : accents (fr, de, en, it, lat), casse optionnelle.
 - **Import** : texte, TXT/CSV/TSV/JSON, PDF (texte extractible).

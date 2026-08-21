@@ -15,6 +15,8 @@ import type { PlayTrack } from "./tracks";
  * | Réviser    | Dictées                              |
  *
  * Maths (hors module Lexigo)
+ * | Hub        | Géométrie                          |
+ * | Apprendre  | Figures géométriques planes (cours)|
  * | Apprendre  | Calculy      |
  * | Réviser    | Space Quest  |
  */
@@ -67,9 +69,37 @@ export const MULTIPLICATION_TOPIC = {
   label: "Tables de multiplication",
 } as const;
 
+/** Hub Mathématiques — géométrie (cours, puis exercices). Tous niveaux 6ème–11ème. */
+export const GEOMETRY_TOPIC = {
+  label: "Géométrie",
+} as const;
+
+/** Chapitre — figures géométriques planes. */
+export const GEOMETRY_FIGURES_PLANES = {
+  key: "figures-geometriques-planes",
+  label: "Figures géométriques planes",
+  category: "apprendre" as const,
+  subtitle: "Cours",
+} as const;
+
 /** Hub Français — conjugaison (choix Verbox / Entraînement). Tous niveaux 6ème–11ème. */
 export const CONJUGATION_TOPIC = {
   label: "Conjugaison",
+} as const;
+
+/** Hub Français — grammaire (tous niveaux 6ème–11ème). */
+export const GRAMMAIRE_TOPIC = {
+  label: "Grammaire",
+} as const;
+
+/** Hub Français — vocabulaire (listes Lexigo). */
+export const VOCABULAIRE_TOPIC = {
+  label: "Vocabulaire",
+} as const;
+
+/** Hub Français — L'écrit (lecture / genres ; 1er cours : Les genres de texte). */
+export const TEXTES_TOPIC = {
+  label: "L'écrit",
 } as const;
 
 /** Module Verbox — référence conjugaison française (hors Lexigo vocab). */
@@ -93,7 +123,7 @@ export const CONJUGATION_CLOZE = {
   key: "verbox-phrases",
   label: "Verbox Phrases",
   category: "reviser" as const,
-  subtitle: "Textes classiques à trous",
+  subtitle: "Textes classiques à trous · temps indiqués",
 } as const;
 
 /** Hub Français — orthographe (dictées, …). Tous niveaux 6ème–11ème. */

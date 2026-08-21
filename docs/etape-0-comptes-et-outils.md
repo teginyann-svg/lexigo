@@ -33,7 +33,7 @@
 
 - Un **email** pour Supabase et Stripe (peut être le même).
 - Navigateur récent.
-- Le dépôt Lexigo ouvert localement : `/Users/yanntegin/Desktop/Lexigo`.
+- Le dépôt Lexigo ouvert localement : `/Volumes/Projets/Program/Skolia/Lexigo`.
 - **Ne pas** committer `.env` (déjà dans `.gitignore`).
 
 ### Ce que l’étape 0 ne fait pas
@@ -303,7 +303,7 @@ stripe login
 À la racine du projet :
 
 ```bash
-cd /Users/yanntegin/Desktop/Lexigo
+cd /Volumes/Projets/Program/Skolia/Lexigo
 cp .env.example .env
 ```
 
