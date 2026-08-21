@@ -1,0 +1,28 @@
+---
+description: Never revert or drop existing approved work by mistake when fixing or editing
+alwaysApply: true
+---
+
+# Never revert by mistake
+
+Do **not** undo, delete, or overwrite working product behavior unless the user **explicitly** asks to revert, remove, or replace it.
+
+## When this bites
+
+- Restoring an older pattern to fix a bug while **dropping** newer features that still belong (tracks, parent paywall, child play flow, multiplication hub).
+- Using `Write` on a whole file and silently losing sections you did not mean to touch.
+- “Cleaning up” or simplifying by removing UI, copy, props, or wiring that still ships.
+- Checking out / restoring from git history without merging current intent forward.
+
+## Required behavior
+
+1. **Additive by default** — fix the broken path; keep everything else that still works.
+2. **Before a large replace** — skim what the current file has that the old version lacked; carry those pieces into the fix.
+3. **If a fix requires dropping behavior** — stop, name what would be lost, and ask. Same spirit as `no-implicit-regression.mdc`.
+4. **Never** treat “restore the last good commit’s file” as a full overwrite unless the user said to revert that file/feature.
+
+## Related
+
+- `no-implicit-regression.mdc` — locked polish / size / behavior tradeoffs.
+- `lexilogo-engineering-behavior.mdc` — don’t restore deleted code without understanding why it was removed; don’t overwrite user edits you didn’t just make.
+- `lexilogo-play-defi-scope.mdc` — don’t touch flashcards when the ask is Défi-only.

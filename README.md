@@ -1,159 +1,115 @@
-# LexiGo (Lexilogo)
+# Skolia · Lexigo
 
-Application web pour créer des listes de vocabulaire et les réviser en jeu (**Défi**, **Swipe**). Les anciens liens **`/play/:id`** (flashcards) redirigent vers **`/swipe/:id`**.
+**Skolia** ([skolia.ch](https://skolia.ch)) est la plateforme éducative. **Lexigo** en est le module de révision de vocabulaire (**Défi**, **Swipe**). Les anciens liens **`/play/:id`** redirigent vers **`/swipe/:id`**.
 
 ## Prérequis
 
-- Node.js (recommandé: version LTS)
+- Node.js (LTS recommandé)
 - npm
 
 ## Installation
 
 ```bash
 npm install
+cp .env.example .env   # puis remplir Supabase, Stripe, etc.
 ```
 
-## Lancer en développement
+## Développement local
 
 Dans 2 terminaux :
 
-### 1) Backend (API)
-
 ```bash
-npm run server:dev
+npm run server:dev   # API → http://127.0.0.1:3001
+npm run dev          # front → http://localhost:5173
 ```
 
-API sur `http://127.0.0.1:3001`
+App sur **`http://localhost:5173`**. En dev, le routeur utilise des **URLs sans `#`** par défaut.
 
-### 2) Frontend (Vite)
+Shell **Cours** (`UserAppShell`) : 3 sélecteurs header (Classe → Groupe → Matière) qui filtrent le sider (modules de la matière) ; sync via search params.
+
+Setup Supabase / Stripe : [`docs/etape-0-comptes-et-outils.md`](docs/etape-0-comptes-et-outils.md).
+
+Intégration espace parent (connexion, mot de passe oublié, redirects Supabase) : [`docs/integration-espace-parent-skolia.md`](docs/integration-espace-parent-skolia.md).
+
+**Playbook produit (phases 1–15, adapté de BassBird)** : [`docs/Building-an-Educational-Platform-Playbook-Lexigo.md`](docs/Building-an-Educational-Platform-Playbook-Lexigo.md).
+
+## Production (skolia.ch)
+
+Build et déploiement Infomaniak (nginx + Node + Supabase + Stripe) :
 
 ```bash
-npm run dev
+VITE_USE_HISTORY_ROUTER=1 npm run build
 ```
 
-App sur **`http://localhost:5173/lists`** (port fixe). Si Vite indique que le port est pris, arrête l’autre instance (`Ctrl+C` dans l’autre terminal) ou libère le port — sinon tu peux voir **une ancienne version** en restant sur un vieil onglet. Après une mise à jour, recharge l’onglet ; en cas de doute sur une vieille version, vide le cache pour cette origine (Safari : développement → vider les caches).
+Guide complet : [`docs/deploiement-infomaniak.md`](docs/deploiement-infomaniak.md).
 
-## Vue admin vs vue utilisateur
+**Pas à pas (première mise en ligne) :** [`docs/guide-pas-a-pas-skolia-ch.md`](docs/guide-pas-a-pas-skolia-ch.md).
 
-LexiGo se déploie en **deux vues** selon le build (`VITE_GAME_ONLY` au moment du `vite build`).
+Variables prod : `APP_URL=https://skolia.ch`, webhook Stripe → `https://skolia.ch/api/webhooks/stripe`.
 
-| | **Admin** (défaut) | **Utilisateur / jeu seul** |
+## Édition des listes (admin, dev)
+
+En local avec l’API, l’écran **`/lists`** permet de créer, éditer et publier des listes (CRUD → `server/data/lists.json` ou Supabase si configuré).
+
+| | **App Skolia (prod / dev)** | **Build jeu seul** (optionnel) |
 |---|---|---|
-| **Qui** | Toi (dev local + API) | Élèves / public (WordPress) |
-| **Build / script** | `npm run build` ou **`npm run prepare:dist:admin`** | **`npm run build:game-only`** ou **`npm run prepare:dist:game`** |
-| **Alias habituel** | — | **`npm run prepare:dist`** = alias de **`prepare:dist:game`** (WordPress) |
-| **Routes** | `/admin`, `/admin/list/:id/edit`, `/play/:id` → swipe, `/defi/:id`, `/swipe/:id` | `/`, `/defi/:id`, `/swipe/:id` ; `/play/:id` → swipe |
-| **Accueil** | `/` → **`/admin`** (listes, CRUD) | `/` → **catalogue** (Défi / Swipe par liste) |
-| **Écriture listes** | API → `server/data/lists.json` | Lecture seule (snapshot `lexilogo-hardcoded-lists.json`) |
-| **URL typique** | `http://localhost:5173/lists` | `https://…/dist/index.html#/` puis `#/play/…` |
+| **Usage** | skolia.ch, espace parent, cours | Test local du catalogue Lexigo sans admin |
+| **Build** | `npm run build` + `VITE_USE_HISTORY_ROUTER=1` | `npm run build:game-only` |
+| **Routes** | `/app`, `/login`, `/math/fusee`, `/admin`, … | `/`, `/defi/:id`, `/swipe/:id` |
+| **Listes** | API + Supabase | Lecture seule (snapshot JSON) |
 
-**Workflow recommandé**
+**Ne pas** exposer publiquement un build admin sans authentification.
 
-1. **Éditer (admin)** : `npm run server:dev` + `npm run dev` → `/lists`
-2. **Publier pour les utilisateurs** : **`npm run prepare:dist:game`** → déposer **tout** le dossier **`dist/`** sur WordPress (ex. `wp-content/reactpress/apps/lexigo/dist/`)
-3. **Partager** : lien vers la page qui charge `index.html`, avec fragment `#/play/LIST_ID` ou `#/` pour l’accueil jeu
-
-**Important** : ne déploie **pas** le build admin (`npm run build` sans `VITE_GAME_ONLY`) sur une URL publique sans authentification — `/lists` et l’édition restent accessibles à quiconque connaît l’URL.
-
-**Tester la vue utilisateur en local** : ajoute `VITE_GAME_ONLY=1` dans `.env`, redémarre `npm run dev`, ouvre `http://localhost:5173/` — `/lists` et `/list/…/edit` redirigent vers `/`.
-
-### Checklist WordPress (vue utilisateur)
-
-- Toujours **`npm run prepare:dist:game`** (sync snapshot + build jeu seul)
-- Uploader **l’intégralité** de **`dist/`** (assets + `index.html` + `lexilogo-hardcoded-lists.json`)
-- Liens menu / QR / partage : URL de la **page** qui sert le SPA + **`#/play/…`** (pas `/play/…` à la racine du domaine)
-- Hard refresh après déploiement ; en cas de vieux chunks JS, le rechargement automatique (`lazyWithRetry`) limite les erreurs 404
-
-**Sauvegarde sur le Bureau** : `npm run export:desktop` crée un ZIP du dépôt (hors `node_modules`, `dist`, `.git`, `server/data`) dans `~/Desktop/Lexilogo_export_YYYY-MM-DD_HH-mm-ss.zip`. Utile pour archiver le code ; les **docs** (`README`, `CHANGELOG`) sont mises à jour sur demande de **sauvegarde** lorsque le comportement du produit change.
-
-**v1.0.1** : l’**export jeu HTML** (fichier `.html` autonome depuis les listes) a été **retiré** ; le jeu passe par l’app (`/play/…`, `/defi/…`). Détail : `CHANGELOG.md`.
-
-## Build « jeu seul » (vue utilisateur)
-
-Pour un dépôt **statique** où tu ne veux que **Flashcards** et **Défi** (données via snapshot `lexilogo-hardcoded-lists.json` si l’API est absente) :
-
-1. **`npm run prepare:dist:game`** — met à jour le snapshot puis build jeu seul (alias : **`npm run prepare:dist`**)
-2. Ou manuellement : `npm run sync:hardcoded-lists` puis **`npm run build:game-only`**
-
-Pour un build admin avec snapshot (hébergement privé de l’app complète) : **`npm run prepare:dist:admin`**.
-
-Pour un build jeu seul avec **URLs sans `#`** (Netlify / nginx + fallback `index.html`) : **`npm run build:game-only:history`**.
-
-Tu peux aussi mettre `VITE_GAME_ONLY=1` dans `.env` puis `npm run build`. En dev (`npm run dev`), la même variable active le mode jeu seul.
-
-Comportement : `/lists`, `/list/…/edit` et URLs inconnues renvoient vers **`/`** ; **`/`** affiche le **choix de liste** (publiées, boutons Flashcards / Défi). Le logo WordChest mène à **`/`**. Le raccourci **⌘Y** export ZIP est **désactivé** dans ce build.
-
-### WordPress / 404 sur `/play/…` ou `/defi/…`
-
-Sur **WordPress**, une requête vers **`https://lexigo.kod200.com/play/xyz`** (sans `#`) est gérée par WP → **404**. Ce n’est **pas** un bug du `dist/` : il faut que l’utilisateur charge **d’abord** la page qui sert ton **`index.html`**, puis la navigation jeu reste dans le **fragment** :
-
-- Exemple : **`https://lexigo.kod200.com/chemin/vers/ton-app/#/play/xyz`** (ou **`…/#/`** pour l’accueil jeu).
-
-Tout **`npm run build`** (app complète **ou** `build:game-only`) utilise **`HashRouter` en production par défaut** : les liens générés par l’app sont bien **`#/play/…`**. Si tu vois encore une 404 WP, c’est en général un **lien menu / favori / partage** qui pointe encore vers **`/play/…`** à la racine du domaine — corrige ces liens vers l’URL de la page qui charge le SPA (avec `#`).
-
-**Chemins statiques** : **`base: './'`** — dépose tout le dossier **`dist/`** dans un sous-répertoire ; pas besoin de chemins absolus `/assets/…` à la racine du site.
-
-**Sans hash** (URLs **`/play/…`**) : build avec **`VITE_USE_HISTORY_ROUTER=1`** (ex. **`npm run build:game-only:history`**) **et** réécriture SPA sur l’hébergeur qui sert ce build.
+**Tester le jeu seul en local** : `VITE_GAME_ONLY=1` dans `.env`, redémarrer `npm run dev`.
 
 ## Variables d’environnement
 
-Copie le fichier d’exemple puis adapte les valeurs si besoin.
+Voir `.env.example`. Principales :
 
-```bash
-cp .env.example .env
-```
-
-Variables utiles (voir `.env.example`) :
-
-- `VITE_GAME_ONLY`: pour le **frontend** uniquement — mets `1` ou `true` pour un build **jeu seul** (voir section ci-dessus). Lue au build et par `vite` en dev.
-- **`VITE_USE_HISTORY_ROUTER`** : mets `1` pour **`BrowserRouter`** en **production** (URLs **`/play/…`** sans `#`) — pour Netlify / nginx avec fallback `index.html`. **Sans** cette variable, **`vite build`** utilise le **hash** par défaut (adapté à WordPress).
-- **`VITE_USE_HASH_ROUTER`** : mets `1` pour forcer le hash en **dev** (test), ou en prod si tu overrides un scénario rare.
-- `LEXIGO_DESKTOP_BACKUP`: backup DB sur le Bureau à chaque sauvegarde (**activé par défaut**). Mets `"0"` pour désactiver.
-- `LEXIGO_DESKTOP_BACKUP_PATH`: chemin alternatif du fichier de backup (optionnel)
+- **`VITE_USE_HISTORY_ROUTER=1`** — obligatoire pour **skolia.ch** (URLs `/app`, `/math/fusee`, …).
+- **`VITE_SUPABASE_*`** — injectées au build ; rebuild après changement.
+- **`SUPABASE_*` / `STRIPE_*`** — serveur uniquement (sauf clés publishable côté Vite).
+- **`LEXIGO_DESKTOP_BACKUP`** — backup listes sur le Bureau en dev ; `"0"` en prod.
 
 ## Fonctionnalités
 
-- **Racine** (`/`) : en **admin**, **redirection** vers **`/admin`** ; en **jeu seul**, **accueil catalogue** (listes publiées, **Défi / Swipe**). **`/play/:id`** redirige vers **`/swipe/:id`**. Le **Défi** conserve un **écran titre** avec **Commencer** (voir ci‑dessous).
-- **Listes de vocabulaire** (`/lists`): créer/éditer/supprimer, publier, dupliquer, lien de jeu ; champs **Niveau** et **Année** sur l’édition (filtre / tri / duplication).
-- **Édition en étapes**: Infos → Entrées (création) → Tableau → Règles.
-- **Règles de correction** : appliquées au **Défi** (et toute logique qui réutilise `answerGrading.ts`). **Ignorer les accents** active une normalisation Unicode adaptée au **français, allemand, anglais, italien, latin** : diacritiques (y compris macrons), ligatures **œ / æ**, **ß → ss**. **Ignorer majuscules / minuscules** (option) : comparaison via `toLocaleLowerCase("und")` pour une casse cohérente entre langues.
-- **Import d’entrées**
-  - texte (paste) + fichiers TXT/CSV/TSV/JSON
-  - **PDF**: extraction du texte côté backend puis import côté frontend (PDF « scanné » sans texte sélectionnable : pas d’import automatique ; saisie manuelle ou outil externe)
-- **Tableau (étape 3)**: recherche, pagination, actions par ligne (éditer / inverser / supprimer). Le titre de la carte indique le **total d’entrées** et le nombre **sélectionnées pour la partie** (cases d’inclusion).
-- **Défi** (saisie): page `/defi/:id`, deck **~455px**. **Écran titre** avec **Commencer** (et après **Refaire tout**) ; **Refaire les erreurs** au résumé enchaîne **sans** écran titre. **Résumé** partagé (`PlayGameSummary`) : synthèse → scores → illustration → conseil ; **Refaire tout** / **Sortir** sous la carte. Corps de carte titre **blanc** ; bandeau stats sous l’en-tête bleu. Saisie + validation (`answerGrading.ts`) ; feedback visuel correct / faux. Accès : catalogue, menu **Défi**, URL **`/defi/:id`**.
-- **Swipe** (mini-jeu) : page **`/swipe/:id`** (hash prod : **`#/swipe/:id`** ; **`/play/:id`** et **`/apword/:id`** redirigent ici). **Sets de 10 mots** ; ratés rejoués dans le set ; **écran intermédiaire** après chaque set maîtrisé (rétention, cerveaux +/−, **Set suivant** / **Recommencer ce set**). Glisser **à droite** = connu, **à gauche** = inconnu. **Barre globale** + **Set X/Y · mots vus** alignés sur la carte ; **jauge brain-state** à droite (hauteur = carte). Progression **`localStorage`** (`lexigo-swipe-progress`, incl. stats 1ʳᵉ tentative cumulées). **Résumé** : stats sur **toute la liste** si le voc est terminé ; **Refaire tous les mots manqués** ; **Tout recommencer** (reset complet). Accès : catalogue, menu **Défi | Swipe**, lien direct.
-- **Interface**: en **édition / listes**, le bandeau supérieur et le pied de page ont un **fond blanc** et un texte foncé ; en **jeu** (`/play/`, `/defi/`, `/swipe/`), le bandeau reste sombre avec le logo WordChest centré.
+- **Skolia** : espace parent (`/login`, `/app`), mot de passe oublié / réinitialisation, profils enfants, abonnement Stripe, catalogue cours.
+- **Lexigo** : listes de vocabulaire, **Défi** (saisie), **Swipe** (glisser).
+- **Français** (tous niveaux **6ème–11ème**) :
+  - Hub **Conjugaison** (`?view=conjugaison`) → **Verbox**, **Verbox Entraînement**, **Verbox Phrases** (textes à trous) ; API `/api/conjugation`.
+  - Hub **Orthographe** (`?view=orthographe`) → **Dictées** (`?view=dictees`) : textes classiques classés par difficulté + glossaire des mots rares (`*`), lecture à voix haute (voix neurales Microsoft Edge via API).
+  - Sider : **Grammaire**, **Orthographe**, **Conjugaison**, **Vocabulaire**, **L'écrit** (6ème–11ème) ; hub Grammaire `?view=grammaire` → cours 9ème **Types et formes de phrases**, **Forme active / passive** ; hub L'écrit `?view=textes` → **Les genres de texte** (toutes années) + cours 9ème (**Auteur / narrateur**, **Situation d’énonciation**, **Énoncé ancré**, **Registres de langue**, **Le roman**) ; exercices hors stepper.
+- **Mathématiques** (menu Cours) :
+  - Hub **Géométrie** (`?view=geometrie`) → chapitre **Figures géométriques planes** (`?view=geometrie-figures`) → **Cours** (`?view=geometrie-cours&lecon=…`) ; contenu `src/math/geometry/geometryCourse.ts` ; figures SVG (`src/math/geometry/draw/`, catalogue `figuresPlanesFigures.ts`) ; question par étape + QCM final (`figuresPlanesQuiz.ts`).
+  - **Tables de multiplication** :
+    - **Hub** (`?view=multiplication`) — **Calculy** (apprendre) et **Space Quest** (réviser).
+    - **Calculy** (`?view=calculy`) — landing hero → catalogue **Fabrique** (`?view=fabrique`) : tables 2–12 selon la classe, 3 niveaux par table (`/math/fabrique?table=&tier=&annee=`).
+    - **Space Quest** (`?view=space-quest`) — landing hero → catalogue missions (`?view=fusee`) → mission (`/math/fusee?niveau=&annee=`) → jeu (`&play=1`). Cockpit spatial, barre d’énergie, trajectoire, atterrissage.
+- **Progression maths** : API `fabrique-tables` + `fusee-multiplication` si parent connecté ; repli `localStorage` sinon.
+- **Règles de correction** (`answerGrading.ts`) : accents (fr, de, en, it, lat), casse optionnelle.
+- **Import** : texte, TXT/CSV/TSV/JSON, PDF (texte extractible).
 
-## Raccourcis clavier
-
-- **Global**: `⌘ + Y` = export ZIP du projet sur le Bureau (voir `.env.example`: `LEXIGO_ENABLE_PROJECT_EXPORT`).
-- **Défi** (`/defi/:id`) : le champ de réponse est **focusé automatiquement** lorsque la saisie est possible ; **Tab** parcourt les contrôles comme à l’habitude (champ, navigation, etc.).
-- **Écrans à bouton primaire unique** (titre **Commencer**, retry chargement, résumé **Refaire tout**, etc.) : **Entrée** (y compris pavé num.) déclenche l’action via **`PlayPrimaryButton`** / **`useEnterPrimaryAction`**, sauf si le focus est dans un **champ de saisie** ou la **barre d’app** (header / footer).
+En dev : **`/dev/screens`** — liens vers les écrans principaux (accueil, hubs, jeux, parent).
 
 ## Scripts
 
-- `npm run dev`: frontend (Vite)
-- `npm run build`: build TypeScript + Vite (**admin**, app complète)
-- `npm run prepare:dist:admin`: sync snapshot + build admin
-- `npm run prepare:dist:game`: sync snapshot + build jeu seul (WordPress)
-- `npm run prepare:dist`: alias de **`prepare:dist:game`**
-- `npm run build:game-only`: jeu seul (`VITE_GAME_ONLY=1`) — **hash en prod** par défaut
-- `npm run build:game-only:history`: jeu seul + **`VITE_USE_HISTORY_ROUTER=1`** (URLs **`/play/…`**, réécriture SPA requise)
-- `npm run build:game-only:hash`: alias de **`build:game-only`**
-- `npm run preview`: preview Vite
-- `npm run server:dev`: backend en watch (tsx)
-- `npm run server`: backend
-- `npm run sync:hardcoded-lists`: copie `server/data/lists.json` → `public/lexilogo-hardcoded-lists.json`
-- `npm run export:desktop`: export ZIP du projet sur le **Bureau** (`~/Desktop/Lexilogo_export_YYYY-MM-DD_HH-mm-ss.zip`, hors `node_modules`, `dist`, `.git`, `server/data`). Nécessite la commande `zip` (macOS).
+| Script | Description |
+|--------|-------------|
+| `npm run dev` | Frontend (Vite) |
+| `npm run server:dev` | API (watch) |
+| `npm run build` | Build TypeScript + Vite (app complète) |
+| `npm run server` | API production |
+| `npm run sync:hardcoded-lists` | Snapshot `lists.json` → `public/` (fallback si API absente) |
+| `npm run build:game-only` | Build Lexigo seul (`VITE_GAME_ONLY=1`, usage dev) |
+| `npm run set-super-admin` | Promouvoir un compte parent en super-admin (Supabase) |
+| `npm run export:desktop` | ZIP du dépôt sur le Bureau |
 
 ## Stockage
 
-Le backend persiste les listes dans `server/data/lists.json` (fichier local).
+Listes : `server/data/lists.json` (local) ou Supabase si `SUPABASE_SERVICE_ROLE_KEY` est défini.
 
-**Copie statique pour déploiement** : `public/lexilogo-hardcoded-lists.json` reprend le même format que `server/data/lists.json` (snapshot). Au **`npm run build`**, elle est copiée dans **`dist/lexilogo-hardcoded-lists.json`** ; l’app la charge via un chemin **relatif à la base Vite** (comme **`./lexilogo-hardcoded-lists.json`** avec `base: './'`). Si **`/api/lists`** ou **`/api/play/lists/:id`** échoue (pas d’API, hébergement statique seul), l’app **recharge les listes depuis ce snapshot**. Les écritures (**création / sauvegarde / suppression**) restent dépendantes de l’API. Pour mettre à jour le snapshot : `npm run sync:hardcoded-lists` puis rebuild.
+Snapshot **`lexilogo-hardcoded-lists.json`** : copié dans `dist/` au build ; utilisé si `/api/lists` est indisponible. Mise à jour : `npm run sync:hardcoded-lists` puis rebuild.
 
 ## Changelog
 
 Voir `CHANGELOG.md`.
-

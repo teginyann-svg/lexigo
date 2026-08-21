@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Bakbak+One&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Figtree:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap");
 
 html,
 body {
@@ -74,6 +74,96 @@ body {
   min-height: 100vh;
   min-height: 100dvh;
   background: #e3ebfd;
+  display: flex;
+  flex-direction: column;
+}
+
+.lexigo-user-shell-body.ant-layout {
+  flex: 1 1 auto;
+  min-height: 0;
+  background: #e3ebfd;
+  position: relative;
+}
+
+.lexigo-user-shell-sider.ant-layout-sider {
+  background: #ffffff;
+  border-right: 1px solid #e6e9ef;
+  z-index: 20;
+}
+
+.lexigo-user-shell-sider--overlay.ant-layout-sider {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  height: 100%;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.lexigo-user-shell-sider-mask {
+  position: absolute;
+  inset: 0;
+  z-index: 15;
+  border: none;
+  padding: 0;
+  margin: 0;
+  background: rgba(50, 51, 56, 0.28);
+  cursor: pointer;
+}
+
+.lexigo-user-shell-sider-inner {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: auto;
+  padding: 12px 0 16px;
+}
+
+.lexigo-user-shell-sider-label {
+  padding: 4px 20px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #676879;
+  line-height: 1.35;
+}
+
+.lexigo-user-shell-sider.ant-layout-sider-collapsed .lexigo-user-shell-sider-label {
+  display: none;
+}
+
+.lexigo-user-shell-sider-empty {
+  margin: 0 !important;
+  padding: 4px 20px 12px;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.lexigo-user-shell-sider.ant-layout-sider-collapsed .lexigo-user-shell-sider-empty {
+  display: none;
+}
+
+.lexigo-user-shell-sider-menu.ant-menu {
+  border-inline-end: none !important;
+  background: transparent;
+}
+
+.lexigo-user-shell-sider-menu.ant-menu-inline .ant-menu-item-selected {
+  background: rgba(97, 97, 255, 0.1);
+  color: #6161ff;
+  font-weight: 600;
+}
+
+.lexigo-user-shell-sider-toggle.ant-btn {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  color: #676879;
+}
+
+.lexigo-user-shell-sider-toggle.ant-btn:hover {
+  color: #323338;
+  background: #f5f6f8;
 }
 
 .lexigo-user-shell-header.ant-layout-header {
@@ -160,39 +250,179 @@ body {
   background: #f5f6f8;
 }
 
+.lexigo-brand-logo,
 .lexigo-user-shell-logo {
   display: inline-flex;
   align-items: center;
   flex-shrink: 0;
   line-height: 0;
+  text-decoration: none;
 }
 
-.lexigo-user-shell-logo-placeholder {
+.lexigo-brand-logo-img,
+.lexigo-user-shell-logo-img {
   display: block;
-  width: 128px;
   height: 36px;
-  border-radius: 8px;
-  background: #e6e9ef;
-  border: 1px dashed #c3c6d4;
+  width: auto;
+  max-width: 160px;
+  object-fit: contain;
 }
 
-.lexigo-user-shell-cours-trigger.ant-btn {
-  height: 40px;
-  padding-inline: 12px;
-  color: #323338;
+.lexigo-parent-auth-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 420px;
+  margin-bottom: 24px;
+  gap: 8px;
+}
+
+.lexigo-parent-auth-brand .lexigo-brand-logo-img {
+  height: 44px;
+  max-width: 200px;
+}
+
+.lexigo-parent-auth-brand-tagline {
+  display: block;
+  text-align: center;
+  font-size: 14px;
+}
+
+.lexigo-parent-auth-input.ant-input-affix-wrapper > .ant-input-prefix,
+.lexigo-parent-auth-input .ant-input-prefix {
+  margin-inline-end: 6px;
+}
+
+.lexigo-parent-auth-password-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  gap: 8px;
+}
+
+.lexigo-parent-auth-forgot-link {
+  font-size: 13px;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+/* En-têtes espace parent + parcours enfant (logo Skolia aligné) */
+.lexigo-account-shell-header.ant-layout-header {
+  height: 64px;
+  line-height: 1;
+  padding: 0;
+  background: #ffffff;
+  border-bottom: 1px solid #e6e9ef;
+}
+
+.lexigo-account-shell-header-inner {
+  height: 64px;
+  padding-inline: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.lexigo-account-shell-header-start,
+.lexigo-account-shell-header-end {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+
+.lexigo-child-shell-header-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.lexigo-account-shell-logo.lexigo-brand-logo {
+  display: inline-flex;
+  align-items: center;
+  align-self: center;
+  flex-shrink: 0;
+}
+
+.lexigo-account-shell-logo .lexigo-brand-logo-img {
+  display: block;
+  height: 32px;
+  width: auto;
+  max-width: 140px;
+  object-fit: contain;
+  vertical-align: middle;
+}
+
+.lexigo-account-shell-nav {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.lexigo-account-shell-email {
+  font-size: 13px !important;
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lexigo-child-shell-revision-label {
+  margin: 0 !important;
+  font-size: 16px !important;
+  color: #323338 !important;
+  line-height: 1.2 !important;
+  white-space: nowrap;
+}
+
+.lexigo-user-shell-cours-selects {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.lexigo-user-shell-cours-select.ant-select {
+  min-width: 6.5rem;
+}
+
+.lexigo-user-shell-cours-select--matiere.ant-select {
+  min-width: 8.5rem;
+}
+
+.lexigo-user-shell-cours-select .ant-select-selector {
+  border-radius: 8px !important;
+  border-color: transparent !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  height: 36px !important;
+}
+
+.lexigo-user-shell-cours-select:hover .ant-select-selector,
+.lexigo-user-shell-cours-select.ant-select-focused .ant-select-selector,
+.lexigo-user-shell-cours-select.ant-select-open .ant-select-selector {
+  border-color: transparent !important;
+  background: #f5f6f8 !important;
+  box-shadow: none !important;
+}
+
+.lexigo-user-shell-cours-select .ant-select-selection-item,
+.lexigo-user-shell-cours-select .ant-select-selection-placeholder {
+  line-height: 34px !important;
   font-size: 14px;
   font-weight: 500;
-  gap: 6px;
-}
-
-.lexigo-user-shell-cours-trigger.ant-btn:hover {
   color: #323338;
-  background: #f5f6f8;
 }
 
-.lexigo-user-shell-cours-trigger-chevron {
-  font-size: 10px;
-  color: #676879;
+.lexigo-user-shell-cours-select.ant-select-disabled .ant-select-selector {
+  background: transparent !important;
+  border-color: transparent !important;
 }
 
 .lexigo-user-cours-menu.ant-dropdown-menu {
@@ -200,10 +430,34 @@ body {
 }
 
 .lexigo-user-shell-main.ant-layout-content {
-  flex: 1;
+  flex: 1 1 auto;
   min-height: 0;
   padding: 0;
   background: #e3ebfd;
+  display: flex;
+  flex-direction: column;
+}
+
+.lexigo-user-shell-main.ant-layout-content:has(.lexigo-calculy-page--landing) {
+  background: url("/calculy/gradient-bg.svg") center / cover no-repeat;
+}
+
+.lexigo-user-shell-main.ant-layout-content:has(.lexigo-fusee-page--landing) {
+  background: radial-gradient(ellipse 80% 60% at 50% 50%, #7458b4 0%, #2a0062 95%);
+}
+
+.lexigo-user-shell-main.ant-layout-content:has(.lexigo-fabrique-page--game) {
+  background: #1a117a;
+  overflow: hidden;
+}
+
+.lexigo-fabrique-page--game {
+  position: relative;
+  min-height: 0;
+  flex: 1;
+  width: 100%;
+  overflow: hidden;
+  background: url("/calculy/game-bg.png") center / cover no-repeat;
 }
 
 .lexigo-user-home-blank {
@@ -241,10 +495,6 @@ body {
     #ffce00 66.66%,
     #ffce00 100%
   );
-}
-
-.lexigo-vocab-catalog-side-deco--left {
-  left: 0;
 }
 
 .lexigo-vocab-catalog-side-deco--right {
@@ -477,6 +727,17 @@ body {
   color: #8c8c8c;
 }
 
+.lexigo-dev-screens-footer-link {
+  color: #676879;
+  font-size: inherit;
+  text-decoration: none;
+}
+
+.lexigo-dev-screens-footer-link:hover {
+  color: #6161ff;
+  text-decoration: underline;
+}
+
 /* App shell — dynamic viewport height (mobile browser chrome) */
 .lexigo-app-shell {
   width: 100%;
@@ -548,17 +809,41 @@ body {
   min-width: 0;
 }
 
-.lexigo-app-shell--play .lexigo-app-header .lexigo-app-header-nav-menu--play.ant-menu-horizontal > .ant-menu-item {
+.lexigo-play-header-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+}
+
+.lexigo-app-shell--play .lexigo-app-header .lexigo-app-header-nav-menu--play.ant-menu-horizontal .ant-menu-item {
   padding-inline: 12px;
   color: rgba(255, 255, 255, 0.65) !important;
 }
 
-.lexigo-app-shell--play .lexigo-app-header .lexigo-app-header-nav-menu--play.ant-menu-horizontal > .ant-menu-item:hover {
+.lexigo-app-shell--play .lexigo-app-header .lexigo-app-header-nav-menu--play.ant-menu-horizontal .ant-menu-item:hover {
   color: rgba(255, 255, 255, 0.95) !important;
 }
 
-.lexigo-app-shell--play .lexigo-app-header .lexigo-app-header-nav-menu--play.ant-menu-horizontal > .ant-menu-item-selected {
+.lexigo-app-shell--play .lexigo-app-header .lexigo-app-header-nav-menu--play.ant-menu-horizontal .ant-menu-item-selected {
   color: rgba(255, 255, 255, 0.98) !important;
+}
+
+.lexigo-play-header-track-toggle.ant-segmented {
+  flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.1) !important;
+}
+
+.lexigo-play-header-track-toggle .ant-segmented-item-label {
+  color: rgba(255, 255, 255, 0.75);
+  min-width: 2rem;
+  padding-inline: 8px;
+  font-size: 12px;
+}
+
+.lexigo-play-header-track-toggle .ant-segmented-item-selected .ant-segmented-item-label {
+  color: #323338;
 }
 
 .lexigo-app-shell--play .lexigo-app-header .lexigo-app-header-nav-menu--play.ant-menu-horizontal .ant-menu-item::after,
@@ -783,8 +1068,85 @@ body {
   box-sizing: border-box;
 }
 
+/* Admin Lexigo — listes par rubrique */
+.lexigo-admin-catalog {
+  width: 100%;
+  max-width: 1100px;
+  margin-inline: auto;
+  padding: 24px 16px 48px;
+  box-sizing: border-box;
+}
+
+.lexigo-admin-catalog-breadcrumb {
+  margin-bottom: 16px;
+}
+
+.lexigo-admin-catalog-breadcrumb-current {
+  color: #323338;
+  font-weight: 500;
+}
+
+.lexigo-admin-catalog-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.lexigo-admin-catalog-header-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.lexigo-admin-catalog-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.lexigo-admin-catalog-search {
+  width: min(100%, 360px);
+}
+
+.lexigo-admin-catalog-count {
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.lexigo-admin-catalog-section {
+  margin-bottom: 24px;
+}
+
+.lexigo-admin-catalog-section:last-child {
+  margin-bottom: 0;
+}
+
+.lexigo-admin-catalog-section-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.lexigo-admin-catalog-section-card {
+  border-radius: 10px !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.lexigo-admin-catalog-section-card .ant-card-body {
+  padding: 16px 20px 20px;
+}
+
 @media (max-width: 560px) {
-  .lexigo-page-wrap {
+  .lexigo-page-wrap,
+  .lexigo-admin-catalog {
     padding: 12px;
   }
 }
@@ -807,6 +1169,32 @@ body {
 
 .lexigo-list-edit-table-search {
   width: 260px;
+}
+
+.lexigo-list-edit-radio-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.lexigo-list-edit-radio-group .ant-radio-button-wrapper {
+  border-radius: 8px !important;
+  border-inline-start-width: 1px;
+  margin: 0;
+}
+
+.lexigo-list-edit-radio-group .ant-radio-button-wrapper:not(:first-child)::before {
+  display: none;
+}
+
+.lexigo-list-edit-checkbox-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+
+.lexigo-list-edit-checkbox-group .ant-checkbox-wrapper {
+  margin-inline: 0;
 }
 
 /* Tableau entrées — une seule table (pas de scroll Ant) : colonnes auto + en-têtes alignés */
@@ -2485,6 +2873,32 @@ body {
   margin-bottom: 8px;
 }
 
+.lexigo-play-swipe-exit-footer {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  max-width: 420px;
+  margin: 16px auto 0;
+  padding-bottom: 16px;
+  box-sizing: border-box;
+}
+
+.lexigo-play-swipe-exit-btn.ant-btn {
+  min-width: 120px;
+  color: #323338;
+  border-color: #c3c6d4;
+  background: #ffffff;
+  font-weight: 600;
+  font-size: 14px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.lexigo-play-swipe-exit-btn.ant-btn:hover {
+  color: #323338;
+  border-color: #1668dc;
+  background: #ffffff;
+}
+
 .lexigo-play-swipe-shell--title .lexigo-play-swipe-global-progress {
   max-width: 449px;
 }
@@ -3626,6 +4040,13 @@ body {
   max-width: 377px;
 }
 
+.lexigo-play-swipe-intermediary-exit {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  padding-top: 4px;
+}
+
 /* legacy row (non utilisé si layout grille) */
 .lexigo-play-swipe-summary-row {
   display: flex;
@@ -3840,5 +4261,6660 @@ body {
     justify-self: center;
     min-height: 240px;
   }
+}
+
+/* --- Fusée Multiplication (math Skolia) --- */
+.lexigo-math-catalog {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+.lexigo-math-catalog-breadcrumb {
+  margin-bottom: 16px;
+}
+
+.lexigo-math-catalog-header {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 20px;
+}
+
+.lexigo-topic-hub-hero {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 28px;
+  padding: 20px 22px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #f0f0ff 0%, #ffffff 55%, #f6f7fb 100%);
+  border: 1px solid #e6e9ef;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+.lexigo-topic-hub-hero-icon {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: #6161ff;
+  color: #fff;
+  font-size: 22px;
+  box-shadow: 0 6px 14px rgba(97, 97, 255, 0.28);
+}
+
+.lexigo-topic-hub-hero-copy {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-right: 4.5rem;
+}
+
+.lexigo-topic-hub-hero-title.ant-typography {
+  margin: 0 !important;
+  color: #323338;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
+.lexigo-topic-hub-hero-classe {
+  position: absolute;
+  top: 16px;
+  right: 18px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #6161ff;
+  line-height: 1.2;
+}
+
+.lexigo-topic-hub-hero-lead.ant-typography {
+  margin: 4px 0 0 !important;
+  max-width: 36rem;
+  font-size: 14px;
+  line-height: 1.45;
+  color: #676879;
+}
+
+.lexigo-topic-hub-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+@media (max-width: 720px) {
+  .lexigo-topic-hub-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .lexigo-topic-hub-hero {
+    padding: 16px;
+  }
+}
+
+.lexigo-topic-hub-card.ant-card {
+  height: 100%;
+  border-radius: 12px;
+  border: 1px solid #e6e9ef;
+  background: #fff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  transition:
+    box-shadow 0.18s ease,
+    border-color 0.18s ease,
+    transform 0.18s ease;
+}
+
+.lexigo-topic-hub-card.ant-card:hover {
+  border-color: #c9c9ff;
+  box-shadow: 0 8px 20px rgba(97, 97, 255, 0.1);
+  transform: translateY(-1px);
+}
+
+.lexigo-topic-hub-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  height: 100%;
+  padding: 20px;
+}
+
+.lexigo-topic-hub-card-body--with-aside {
+  flex-direction: row;
+  align-items: stretch;
+  gap: 12px;
+}
+
+.lexigo-topic-hub-card-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  height: 100%;
+}
+
+.lexigo-topic-hub-card-aside {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  align-self: center;
+}
+
+.lexigo-topic-hub-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.lexigo-topic-hub-card-index {
+  font-family: Figtree, system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #6161ff;
+  background: #f0f0ff;
+  border-radius: 8px;
+  padding: 4px 10px;
+}
+
+.lexigo-topic-hub-card-tag.ant-tag {
+  margin: 0;
+  border-radius: 6px;
+  border-color: #e6e9ef;
+  background: #f6f7fb;
+  color: #676879;
+  font-weight: 500;
+}
+
+.lexigo-topic-hub-card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.lexigo-topic-hub-card-title.ant-typography {
+  margin: 0 !important;
+  color: #323338;
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+.lexigo-topic-hub-card-summary.ant-typography {
+  margin: 0 !important;
+  font-size: 14px;
+  line-height: 1.45;
+  color: #676879;
+}
+
+.lexigo-topic-hub-card-open {
+  display: inline-flex;
+  margin-top: 4px;
+  align-self: flex-start;
+}
+
+.lexigo-topic-hub-card-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 16px;
+  padding-bottom: 2px;
+  border-top: 1px solid #f0f1f5;
+}
+
+.lexigo-topic-hub-secondary-collapse.ant-collapse {
+  width: 100%;
+  background: transparent;
+}
+
+.lexigo-topic-hub-secondary-collapse > .ant-collapse-item {
+  border: 1px solid #e6e9ef !important;
+  border-radius: 8px !important;
+  background: #fff;
+  overflow: hidden;
+}
+
+.lexigo-topic-hub-secondary-collapse > .ant-collapse-item > .ant-collapse-header {
+  align-items: center;
+  padding: 10px 12px !important;
+  background: #f6f7fb;
+}
+
+.lexigo-topic-hub-secondary-collapse > .ant-collapse-item-active > .ant-collapse-header {
+  border-bottom: 1px solid #e6e9ef;
+}
+
+.lexigo-topic-hub-secondary-collapse .ant-collapse-expand-icon {
+  color: #676879;
+  padding-inline-end: 0 !important;
+}
+
+.lexigo-topic-hub-secondary-collapse .ant-collapse-content-box {
+  padding: 8px !important;
+}
+
+.lexigo-topic-hub-secondary {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+}
+
+.lexigo-topic-hub-secondary-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #676879;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.lexigo-topic-hub-secondary-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #f6f7fb;
+  border: 1px solid #e6e9ef;
+  color: #323338;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.35;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.lexigo-topic-hub-secondary-link:hover {
+  background: #f0f0ff;
+  border-color: #c9c9ff;
+  color: #6161ff;
+}
+
+.lexigo-topic-hub-secondary-link .anticon {
+  color: #676879;
+  font-size: 11px;
+  flex-shrink: 0;
+}
+
+.lexigo-topic-hub-secondary-link:hover .anticon {
+  color: #6161ff;
+}
+
+.lexigo-math-catalog-header-title-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.lexigo-math-catalog-header-title-row .ant-typography {
+  margin: 0 !important;
+}
+
+/*
+ * Help (?) inline after the last title character (with a space),
+ * vertically centered on that line (including when the H2 wraps).
+ */
+.lexigo-title-help-slot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  margin-left: 0.35em;
+  height: 1lh;
+}
+
+.lexigo-title-help-slot .lexigo-conjugation-help-btn.ant-btn {
+  /* Keep 36×36 hit target; overflow equally above/below the line box. */
+  flex-shrink: 0;
+}
+
+.lexigo-math-catalog-loading {
+  display: flex;
+  justify-content: center;
+  padding: 48px 0;
+}
+
+.lexigo-math-catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+@media (max-width: 560px) {
+  .lexigo-math-catalog-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.lexigo-math-catalog-card {
+  border-radius: 10px !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.lexigo-math-catalog-card--locked {
+  opacity: 0.72;
+}
+
+.lexigo-math-catalog-card--repaired.ant-card {
+  border: 3px solid #00c875 !important;
+  outline: 2px solid rgba(0, 200, 117, 0.35);
+  outline-offset: 2px;
+  box-shadow:
+    0 0 0 4px rgba(0, 200, 117, 0.15),
+    0 6px 20px rgba(0, 200, 117, 0.22);
+  background: linear-gradient(180deg, #ffffff 0%, #f0fdf6 100%) !important;
+}
+
+.lexigo-math-catalog-card--repaired.ant-card.ant-card-bordered {
+  border-color: #00c875 !important;
+}
+
+.lexigo-math-catalog-card--repaired .ant-card-body {
+  border-radius: 7px;
+}
+
+/* --- Calculy home — Figma decor 12726:1371 (897×520) --- */
+.lexigo-calculy-page {
+  width: 100%;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+
+.lexigo-calculy-home {
+  flex: 1 1 auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 32px 16px;
+}
+
+.lexigo-calculy-home-scaler {
+  --calculy-s: min(1, calc((100vw - 32px) / 897));
+  width: calc(897px * var(--calculy-s));
+  height: calc(520px * var(--calculy-s));
+}
+
+.lexigo-calculy-home-card {
+  position: relative;
+  width: 897px;
+  height: 520px;
+  padding: 37px 64px;
+  border-radius: 68px;
+  overflow: hidden;
+  box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+  box-sizing: border-box;
+  transform: scale(var(--calculy-s));
+  transform-origin: top left;
+}
+
+.lexigo-calculy-home-bg-wrap {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+.lexigo-calculy-home-bg {
+  position: absolute;
+  left: 0;
+  top: -1.28%;
+  width: 109.88%;
+  height: 101.32%;
+  max-width: none;
+  object-fit: cover;
+}
+
+/* px 64 / py 37 — flex space-between, gap implicite 33px */
+.lexigo-calculy-home-layout {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: space-between;
+  height: 100%;
+}
+
+/* cadre-texte : p 20, gap 10 entre texts et bouton */
+.lexigo-calculy-home-panel {
+  flex: 0 0 356px;
+  width: 356px;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-sizing: border-box;
+}
+
+/* Texts : gap 18 entre titre et lead */
+.lexigo-calculy-home-texts {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.lexigo-calculy-home-title {
+  margin: 0;
+  font-family: "Bakbak One", Figtree, system-ui, sans-serif;
+  font-size: 70px;
+  font-weight: 400;
+  line-height: 75px;
+  letter-spacing: -1.4px;
+  text-transform: uppercase;
+  color: #fff;
+  text-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+  white-space: nowrap;
+}
+
+/* lead wrapper 316×90, texte 286px */
+.lexigo-calculy-home-lead {
+  margin: 0;
+  width: 286px;
+  min-height: 90px;
+  font-family: Inter, Figtree, system-ui, sans-serif;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 29px;
+  letter-spacing: -0.54px;
+  color: #fff;
+}
+
+/* Button : h 32, px 15, radius 6 */
+.lexigo-calculy-home-cta.ant-btn-primary {
+  height: 32px;
+  padding-inline: 15px;
+  border: none;
+  border-radius: 6px;
+  background: #d3f261 !important;
+  color: #000 !important;
+  font-family: Figtree, system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 22px;
+  box-shadow: 0 2px 0 rgba(5, 145, 255, 0.1);
+}
+
+.lexigo-calculy-home-cta.ant-btn-primary:not(:disabled):hover {
+  background: #c5e850 !important;
+  color: #000 !important;
+}
+
+/* Colonne droite 380×446 */
+.lexigo-calculy-home-aside {
+  position: relative;
+  flex: 0 0 380px;
+  width: 380px;
+  height: 446px;
+}
+
+/* Badge : px 10 py 5, radius 8, top 0 */
+.lexigo-calculy-home-badge {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  margin: 0;
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: #000;
+  color: #fff;
+  font-family: Inter, Figtree, system-ui, sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 29px;
+  letter-spacing: -0.54px;
+  white-space: nowrap;
+}
+
+/* Robot : top 51, 282×395 */
+.lexigo-calculy-home-robot {
+  position: absolute;
+  top: 51px;
+  left: 0;
+  width: 282px;
+  height: 395px;
+  object-fit: contain;
+  filter: drop-shadow(4px 4px 4px rgba(0, 0, 0, 0.25));
+  pointer-events: none;
+}
+
+/* Space Quest landing — Figma 12720:1704 (900×556) */
+.lexigo-space-quest-home {
+  flex: 1 1 auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 32px 16px;
+}
+
+.lexigo-space-quest-home-scaler {
+  --sq-s: min(1, calc((100vw - 32px) / 900));
+  width: calc(900px * var(--sq-s));
+  height: calc(556px * var(--sq-s));
+}
+
+.lexigo-space-quest-home-card {
+  position: relative;
+  width: 900px;
+  height: 556px;
+  border-radius: 68px;
+  overflow: hidden;
+  box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+  box-sizing: border-box;
+  transform: scale(var(--sq-s));
+  transform-origin: top left;
+}
+
+.lexigo-space-quest-home-bg-wrap {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+.lexigo-space-quest-home-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+}
+
+.lexigo-space-quest-home-panel {
+  position: absolute;
+  z-index: 1;
+  top: 82px;
+  left: 400px;
+  right: 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  box-sizing: border-box;
+}
+
+.lexigo-space-quest-home-badge {
+  margin: 0;
+  align-self: flex-start;
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: #000;
+  color: #fff;
+  font-family: Inter, Figtree, system-ui, sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 29px;
+  letter-spacing: -0.54px;
+  white-space: nowrap;
+}
+
+.lexigo-space-quest-home-texts {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.lexigo-space-quest-home-title {
+  margin: 0;
+  font-family: "Bakbak One", Figtree, system-ui, sans-serif;
+  font-size: 70px;
+  font-weight: 400;
+  line-height: 75px;
+  letter-spacing: -1.4px;
+  text-transform: uppercase;
+  color: #fff;
+  text-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+  white-space: nowrap;
+}
+
+.lexigo-space-quest-home-lead {
+  margin: 0;
+  max-width: 420px;
+  font-family: Inter, Figtree, system-ui, sans-serif;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 29px;
+  letter-spacing: -0.54px;
+  color: #fff;
+}
+
+.lexigo-space-quest-home-mission {
+  margin: 0;
+  font-family: Inter, Figtree, system-ui, sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+  letter-spacing: -0.32px;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.lexigo-space-quest-home-cta.ant-btn-primary {
+  align-self: flex-start;
+  min-width: 140px;
+  height: 32px;
+  padding-inline: 15px;
+  border: none;
+  border-radius: 6px;
+  background: #d3f261 !important;
+  color: #000 !important;
+  font-family: Figtree, system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 22px;
+  box-shadow: 0 2px 0 rgba(5, 145, 255, 0.1);
+}
+
+.lexigo-space-quest-home-cta.ant-btn-primary:not(:disabled):hover {
+  background: #c5e850 !important;
+  color: #000 !important;
+}
+
+@media (max-width: 480px) {
+  .lexigo-calculy-home-scaler {
+    --calculy-s: min(1, calc((100vw - 24px) / 897));
+    width: calc(897px * var(--calculy-s));
+    height: auto;
+  }
+
+  .lexigo-calculy-home-card {
+    height: auto;
+    min-height: 520px;
+    transform: scale(var(--calculy-s));
+  }
+
+  .lexigo-calculy-home-layout {
+    flex-direction: column;
+    height: auto;
+    gap: 24px;
+  }
+
+  .lexigo-calculy-home-panel {
+    flex: none;
+    width: 100%;
+  }
+
+  .lexigo-calculy-home-lead {
+    width: 100%;
+    min-height: auto;
+  }
+
+  .lexigo-calculy-home-aside {
+    flex: none;
+    width: 100%;
+    height: 446px;
+  }
+}
+
+/* --- Calculy (jeu) --- */
+.lexigo-fabrique-page {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  padding: 48px 16px;
+  box-sizing: border-box;
+  font-family: Inter, Figtree, system-ui, sans-serif;
+}
+
+.lexigo-fabrique-page .ant-btn,
+.lexigo-fabrique-page .ant-input,
+.lexigo-fabrique-page .ant-alert {
+  font-family: inherit;
+}
+
+.lexigo-fabrique-page--game {
+  --lexigo-fabrique-viewport-height: calc(100dvh - 64px - 40px);
+  justify-content: flex-start;
+  padding-block: 12px;
+  min-height: 0;
+  height: var(--lexigo-fabrique-viewport-height);
+  max-height: var(--lexigo-fabrique-viewport-height);
+  overflow: hidden;
+}
+
+.lexigo-fabrique-game-layout {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 693px;
+  overflow: visible;
+}
+
+.lexigo-fabrique-game-stage {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.lexigo-fabrique-juste-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.lexigo-fabrique-juste-celebration {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  max-width: min(100%, 360px);
+  padding: 0 16px;
+}
+
+.lexigo-fabrique-juste-hero {
+  position: relative;
+  width: 240px;
+  height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lexigo-fabrique-juste-star {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 300px;
+  height: 300px;
+  object-fit: contain;
+  pointer-events: none;
+  transform-origin: center center;
+  animation: lexigo-fabrique-juste-star-swirl 720ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.lexigo-fabrique-juste-robot {
+  position: relative;
+  z-index: 1;
+  width: 180px;
+  height: 209px;
+  object-fit: contain;
+  object-position: center bottom;
+  pointer-events: none;
+  filter: drop-shadow(0 0 28px rgba(255, 255, 255, 0.55));
+  animation: lexigo-fabrique-juste-robot-pop 680ms cubic-bezier(0.34, 1.35, 0.64, 1) both;
+}
+
+.lexigo-fabrique-juste-overlay .lexigo-fabrique-juste {
+  position: relative;
+  z-index: 2;
+  margin: 0;
+  animation: lexigo-fabrique-juste-enter 760ms cubic-bezier(0.34, 1.25, 0.64, 1) 120ms both;
+  font-size: clamp(36px, 9vw, 56px);
+  text-shadow:
+    0 0 32px rgba(211, 242, 97, 0.65),
+    0 0 64px rgba(211, 242, 97, 0.35),
+    0 4px 16px rgba(0, 0, 0, 0.35);
+}
+
+.lexigo-fabrique-erreur-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.lexigo-fabrique-erreur-celebration {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  max-width: min(100%, 360px);
+  padding: 0 16px;
+}
+
+.lexigo-fabrique-erreur-hero {
+  position: relative;
+  width: 271px;
+  height: 271px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lexigo-fabrique-erreur-x {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  transform-origin: center center;
+  animation: lexigo-fabrique-erreur-x-pop 560ms cubic-bezier(0.34, 1.35, 0.64, 1) both;
+}
+
+.lexigo-fabrique-erreur-robot {
+  position: relative;
+  z-index: 1;
+  width: 137px;
+  height: 158px;
+  object-fit: contain;
+  object-position: center bottom;
+  pointer-events: none;
+  filter: drop-shadow(4px 4px 22px rgba(244, 63, 94, 0.85));
+  animation:
+    lexigo-fabrique-erreur-robot-pop 560ms cubic-bezier(0.34, 1.35, 0.64, 1) 80ms both,
+    lexigo-fabrique-robot-mad-shake 500ms ease-in-out 640ms both;
+}
+
+.lexigo-fabrique-erreur-overlay .lexigo-fabrique-erreur-label {
+  position: relative;
+  z-index: 2;
+  margin: 0;
+  color: #fc768d;
+  font-size: clamp(28px, 7vw, 44px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.54px;
+  white-space: nowrap;
+  text-align: center;
+  animation: lexigo-fabrique-erreur-label-enter 680ms cubic-bezier(0.34, 1.25, 0.64, 1) 140ms both;
+  text-shadow:
+    0 0 28px rgba(252, 118, 141, 0.65),
+    0 0 56px rgba(244, 63, 94, 0.35),
+    0 4px 16px rgba(0, 0, 0, 0.35);
+}
+
+.lexigo-fabrique-robot-float--success,
+.lexigo-fabrique-robot-float--error {
+  visibility: hidden;
+}
+
+.lexigo-fabrique-robot-float {
+  position: absolute;
+  top: var(--lexigo-fabrique-screen-pad-top, 20px);
+  right: 32px;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  pointer-events: none;
+}
+
+.lexigo-fabrique-robot-float .lexigo-fabrique-robot-wrap {
+  pointer-events: auto;
+}
+
+.lexigo-fabrique-game-screen {
+  --lexigo-fabrique-screen-pad-top: 20px;
+  --lexigo-fabrique-section-gap: 24px;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: var(--lexigo-fabrique-section-gap);
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: hidden;
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  padding: var(--lexigo-fabrique-screen-pad-top, 20px) 32px 24px;
+  border-radius: 8px;
+  background: linear-gradient(165deg, rgba(36, 28, 140, 0.72) 0%, rgba(26, 17, 122, 0.55) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    0 4px 4px rgba(0, 0, 0, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  -webkit-backdrop-filter: blur(16px) saturate(120%);
+  backdrop-filter: blur(16px) saturate(120%);
+  box-sizing: border-box;
+}
+
+.lexigo-fabrique-page--loading {
+  justify-content: center;
+  min-height: 40vh;
+}
+
+.lexigo-fabrique-login-alert {
+  width: 100%;
+  max-width: 693px;
+  margin-bottom: 16px;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .lexigo-fabrique-game-screen {
+    background: linear-gradient(165deg, rgba(36, 28, 140, 0.92) 0%, rgba(26, 17, 122, 0.88) 100%);
+  }
+}
+
+.lexigo-fabrique-game-header {
+  width: 100%;
+  flex-shrink: 0;
+  padding-right: 120px;
+  box-sizing: border-box;
+  position: relative;
+  z-index: 1;
+}
+
+.lexigo-fabrique-game-header-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.lexigo-fabrique-feedback-slot {
+  flex-shrink: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  width: 100%;
+  min-height: 29px;
+}
+
+.lexigo-fabrique-table-badge {
+  margin: 0;
+  padding: 10px;
+  border: 1px solid #fff;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #00408a 0%, #003279 100%);
+  color: #fff;
+  font-size: clamp(22px, 4vw, 29px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.87px;
+  white-space: nowrap;
+  align-self: flex-start;
+}
+
+.lexigo-fabrique-repair {
+  margin: 0;
+  color: #fff;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 29px;
+  letter-spacing: -0.54px;
+  white-space: nowrap;
+  text-align: center;
+}
+
+.lexigo-fabrique-repair-value {
+  color: #fc768d;
+  font-weight: 600;
+}
+
+.lexigo-fabrique-repair-value--mid {
+  color: #fdab3d;
+}
+
+.lexigo-fabrique-repair-value--full {
+  color: #d3f261;
+}
+
+.lexigo-fabrique-robot-float--repair-mid .lexigo-fabrique-robot-wrap {
+  filter: drop-shadow(0 0 28px rgba(253, 171, 61, 0.55));
+}
+
+.lexigo-fabrique-robot-float--repair-full .lexigo-fabrique-robot-wrap {
+  filter: drop-shadow(0 0 28px rgba(211, 242, 97, 0.45));
+}
+
+.lexigo-fabrique-juste {
+  margin: 0;
+  color: #d3f261;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.54px;
+  white-space: nowrap;
+  text-align: center;
+}
+
+.lexigo-fabrique-erreur {
+  margin: 0;
+  color: #fc768d;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 29px;
+  letter-spacing: -0.54px;
+  white-space: nowrap;
+  text-align: center;
+}
+
+.lexigo-fabrique-robot-float--success .lexigo-fabrique-robot-wrap {
+  filter: drop-shadow(0 0 28px rgba(255, 255, 255, 0.55));
+}
+
+.lexigo-fabrique-robot-float--success .lexigo-fabrique-feedback-slot {
+  display: none;
+}
+
+@keyframes lexigo-fabrique-juste-star-swirl {
+  from {
+    transform: translate(-50%, -50%) rotate(-540deg) scale(0);
+    opacity: 0;
+  }
+
+  to {
+    transform: translate(-50%, -50%) rotate(0deg) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes lexigo-fabrique-juste-robot-pop {
+  0% {
+    transform: scale(0.35) rotate(-12deg);
+    opacity: 0;
+  }
+
+  55% {
+    transform: scale(1.08) rotate(4deg);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes lexigo-fabrique-erreur-x-pop {
+  0% {
+    transform: scale(0.2) rotate(-18deg);
+    opacity: 0;
+  }
+
+  60% {
+    transform: scale(1.06) rotate(4deg);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes lexigo-fabrique-erreur-robot-pop {
+  0% {
+    transform: scale(0.35) translateY(12px);
+    opacity: 0;
+  }
+
+  55% {
+    transform: scale(1.06) translateY(-4px);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes lexigo-fabrique-erreur-label-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.92);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.lexigo-fabrique-robot-float--error .lexigo-fabrique-robot-wrap {
+  filter: drop-shadow(0 0 28px rgba(226, 68, 92, 0.65));
+}
+
+.lexigo-fabrique-etape {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+}
+
+.lexigo-fabrique-niveau {
+  margin: 0;
+  color: #d3f261;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 18px;
+  letter-spacing: -0.42px;
+}
+
+.lexigo-fabrique-robot-wrap {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 180px;
+  height: 209px;
+  overflow: hidden;
+  filter: drop-shadow(4px 4px 30px #f43f5e);
+}
+
+.lexigo-fabrique-robot {
+  width: 100%;
+  height: 110%;
+  object-fit: contain;
+  object-position: center bottom;
+  display: block;
+  transform-origin: center bottom;
+  animation: lexigo-fabrique-robot-sick-in 650ms cubic-bezier(0.34, 1.2, 0.64, 1) 180ms both;
+}
+
+.lexigo-fabrique-robot--happy {
+  animation: lexigo-fabrique-robot-happy-pop 450ms cubic-bezier(0.34, 1.4, 0.64, 1) both;
+}
+
+.lexigo-fabrique-robot--mad {
+  animation: lexigo-fabrique-robot-mad-shake 500ms ease-in-out both;
+}
+
+.lexigo-fabrique-robot--half {
+  animation: lexigo-fabrique-robot-half-in 550ms ease-in-out both;
+}
+
+.lexigo-fabrique-robot--jump {
+  animation: lexigo-fabrique-robot-jump 650ms ease-in-out infinite;
+}
+
+.lexigo-fabrique-steps {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  width: fit-content;
+}
+
+.lexigo-fabrique-step-dot {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+  color: rgba(0, 50, 121, 0.55);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(226, 232, 255, 0.82) 100%);
+  border: 2px solid rgba(255, 255, 255, 0.65);
+  box-shadow:
+    inset 0 2px 5px rgba(0, 30, 80, 0.1),
+    0 1px 0 rgba(255, 255, 255, 0.35);
+  flex-shrink: 0;
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    background 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease;
+}
+
+.lexigo-fabrique-step-dot:not(:last-child) {
+  margin-right: 15px;
+}
+
+.lexigo-fabrique-step-dot:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: calc(100% + 1px);
+  top: 50%;
+  width: 13px;
+  height: 4px;
+  transform: translateY(-50%);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.28);
+  pointer-events: none;
+}
+
+.lexigo-fabrique-step-dot--done:not(:last-child)::after {
+  background: linear-gradient(90deg, #d3f261 0%, #b8e84a 100%);
+  box-shadow: 0 0 6px rgba(211, 242, 97, 0.45);
+}
+
+.lexigo-fabrique-step-dot--done {
+  color: #1a4d00;
+  background: linear-gradient(180deg, #e4ff8a 0%, #d3f261 55%, #b8e84a 100%);
+  border-color: #fff;
+  box-shadow:
+    0 2px 0 #7a9c2e,
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  font-size: 15px;
+}
+
+.lexigo-fabrique-step-dot--active {
+  color: #0d2e00;
+  background: linear-gradient(180deg, #f0ff9e 0%, #d3f261 48%, #c0e045 100%);
+  border-color: #fff;
+  box-shadow:
+    0 0 0 3px rgba(211, 242, 97, 0.38),
+    0 3px 0 #7a9c2e,
+    0 6px 14px rgba(0, 0, 0, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  transform: scale(1.08);
+  z-index: 1;
+}
+
+.lexigo-fabrique-step-dot--active:not(:last-child)::after {
+  background: rgba(255, 255, 255, 0.35);
+  box-shadow: none;
+}
+
+.lexigo-fabrique-step-label {
+  margin: 0;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 29px;
+  letter-spacing: -0.54px;
+}
+
+.lexigo-fabrique-play-area {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-height: 0;
+  overflow: hidden;
+  width: 100%;
+  position: relative;
+  z-index: 1;
+}
+
+.lexigo-fabrique-intro {
+  margin: 0;
+  color: #fff;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 26px;
+  letter-spacing: -0.72px;
+  flex-shrink: 0;
+}
+
+.lexigo-fabrique-cta-slot {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  width: 100%;
+  min-height: 40px;
+  flex-shrink: 0;
+  margin-top: auto;
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+.lexigo-fabrique-machine-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 0 1 auto;
+  align-self: stretch;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 16px;
+  border: 2px solid #fff;
+  border-radius: 10px;
+  background: linear-gradient(165deg, #e8edff 0%, #c5d0f7 48%, #b8c8f8 100%);
+  box-shadow:
+    0 4px 14px rgba(0, 30, 80, 0.12),
+    inset 0 2px 0 rgba(255, 255, 255, 0.85),
+    inset 0 -3px 8px rgba(0, 50, 121, 0.1);
+  box-sizing: border-box;
+}
+
+.lexigo-fabrique-cta.ant-btn {
+  width: 100%;
+  height: 40px;
+  padding: 0 20px;
+  border: 2px solid #fff !important;
+  border-radius: 20px !important;
+  background: linear-gradient(180deg, #ecff96 0%, #d3f261 42%, #b8e245 100%) !important;
+  color: #0d2e00 !important;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  box-shadow:
+    0 4px 0 #6d9228,
+    0 8px 20px rgba(0, 0, 0, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.78);
+  transition:
+    transform 140ms ease,
+    box-shadow 140ms ease,
+    background 140ms ease !important;
+}
+
+.lexigo-fabrique-cta.ant-btn:not(:disabled):hover {
+  background: linear-gradient(180deg, #f4ffae 0%, #d3f261 100%) !important;
+  color: #0d2e00 !important;
+  transform: translateY(-1px);
+  box-shadow:
+    0 5px 0 #6d9228,
+    0 10px 22px rgba(0, 0, 0, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.lexigo-fabrique-cta.ant-btn:not(:disabled):active {
+  transform: translateY(2px);
+  box-shadow:
+    0 2px 0 #6d9228,
+    0 4px 10px rgba(0, 0, 0, 0.12),
+    inset 0 2px 4px rgba(0, 50, 121, 0.12);
+}
+
+.lexigo-fabrique-cta-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+}
+
+.lexigo-fabrique-cta-secondary.ant-btn {
+  width: 100%;
+  height: 32px;
+  padding: 0 16px;
+  border: 1px solid rgba(255, 255, 255, 0.6) !important;
+  border-radius: 16px !important;
+  background: transparent !important;
+  color: #fff !important;
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.lexigo-fabrique-cta-secondary.ant-btn:not(:disabled):hover {
+  background: rgba(255, 255, 255, 0.12) !important;
+  color: #fff !important;
+}
+
+.lexigo-fabrique-column {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  min-height: auto;
+  overflow-x: hidden;
+}
+
+.lexigo-fabrique-column--split {
+  flex-direction: column;
+  gap: 10px;
+}
+
+.lexigo-fabrique-column--observe {
+  flex-wrap: nowrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.lexigo-fabrique-column--observe .lexigo-fabrique-column-item {
+  flex: 0 0 auto;
+  color: #003279;
+}
+
+.lexigo-fabrique-column--observe .lexigo-fabrique-column-item:not(.lexigo-fabrique-column-item--reserved) {
+  padding: 6px 10px;
+  border-radius: 10px;
+  border: 2px solid #fff;
+  background: linear-gradient(180deg, #fff 0%, #e6ebff 100%);
+  box-shadow:
+    0 2px 0 #9eb0ea,
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  animation: lexigo-fabrique-fade-in 0.25s ease;
+}
+
+.lexigo-fabrique-column-row {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.lexigo-fabrique-column--compact {
+  margin-bottom: 4px;
+}
+
+.lexigo-fabrique-column-item {
+  font-size: 20px;
+  font-weight: 600;
+  color: #323338;
+  animation: lexigo-fabrique-fade-in 0.25s ease;
+  min-width: 1.75em;
+  text-align: center;
+}
+
+.lexigo-fabrique-column-item--reserved {
+  visibility: hidden;
+}
+
+.lexigo-fabrique-column-item--reserved.lexigo-fabrique-column-item {
+  animation: none;
+}
+
+.lexigo-fabrique-column-item--small {
+  font-size: 14px;
+  padding: 4px 8px;
+  background: #fff;
+  border-radius: 6px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+.lexigo-fabrique-observe-rule {
+  margin: 0;
+  width: 100%;
+  text-align: center;
+  color: #003279;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.54px;
+}
+
+.lexigo-fabrique-observe-rule--reserved {
+  visibility: hidden;
+}
+
+.lexigo-fabrique-equations {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(5, auto);
+  grid-auto-flow: column;
+  gap: 10px 20px;
+  width: 100%;
+  align-items: center;
+  justify-items: start;
+}
+
+.lexigo-fabrique-equation {
+  display: grid;
+  grid-template-columns: var(--lexigo-fabrique-equation-label-ch, 9ch) 52px;
+  align-items: center;
+  column-gap: 4px;
+  width: max-content;
+  max-width: 100%;
+  font-size: 16px;
+  font-weight: 600;
+  color: #003279;
+}
+
+.lexigo-fabrique-equation > span {
+  white-space: nowrap;
+  min-width: 0;
+  text-align: right;
+}
+
+.lexigo-fabrique-equation > strong {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 52px;
+  height: 32px;
+  margin: 0;
+  padding: 0;
+  border: 2px solid #fff;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #fff 0%, #edf1ff 100%);
+  box-shadow:
+    0 2px 0 #9eb0ea,
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+  color: #003279;
+}
+
+.lexigo-fabrique-input.ant-input {
+  width: 52px !important;
+  height: 32px !important;
+  margin: 0 !important;
+  padding: 0 4px !important;
+  border: 2px dashed rgba(0, 50, 121, 0.38) !important;
+  border-radius: 8px !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, #e6ebff 100%) !important;
+  box-shadow: inset 0 2px 5px rgba(0, 50, 121, 0.1) !important;
+  text-align: center !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  line-height: 26px !important;
+  color: #003279 !important;
+  box-sizing: border-box !important;
+  transition:
+    border-color 120ms ease,
+    box-shadow 120ms ease,
+    background 120ms ease !important;
+}
+
+.lexigo-fabrique-input.ant-input:hover {
+  border-color: rgba(22, 104, 220, 0.55) !important;
+}
+
+.lexigo-fabrique-input.ant-input:focus {
+  border-color: #1668dc !important;
+  border-style: solid !important;
+  background: linear-gradient(180deg, #fff 0%, #eef4ff 100%) !important;
+  box-shadow:
+    inset 0 1px 4px rgba(0, 50, 121, 0.08),
+    0 0 0 2px rgba(22, 104, 220, 0.18) !important;
+}
+
+.lexigo-fabrique-build-slots,
+.lexigo-fabrique-build-pool {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 6px;
+  min-height: 0;
+  align-content: stretch;
+}
+
+.lexigo-fabrique-machine-panel:has(.lexigo-fabrique-build-slots) {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lexigo-fabrique-machine-panel:has(.lexigo-fabrique-build-slots) .lexigo-fabrique-hint,
+.lexigo-fabrique-machine-panel:has(.lexigo-fabrique-build-slots) .lexigo-fabrique-alert {
+  flex-shrink: 0;
+}
+
+.lexigo-fabrique-machine-panel:has(.lexigo-fabrique-build-slots) .lexigo-fabrique-chip {
+  height: auto;
+  min-height: 44px;
+  aspect-ratio: 1;
+}
+
+.lexigo-fabrique-chip-fly {
+  position: fixed;
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  border: 2px solid #fff;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #fff 0%, #e6ebff 100%);
+  box-shadow:
+    0 2px 0 #9eb0ea,
+    0 10px 24px rgba(0, 30, 80, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  font-size: clamp(12px, 1.4vw, 16px);
+  font-weight: 700;
+  color: #003279;
+  pointer-events: none;
+  will-change: transform;
+  animation: lexigo-fabrique-chip-fly 380ms cubic-bezier(0.34, 1.15, 0.64, 1) forwards;
+}
+
+.lexigo-fabrique-chip-carry {
+  position: fixed;
+  z-index: 1201;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  border: 2px solid #fff;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #fff 0%, #e6ebff 100%);
+  box-shadow:
+    0 4px 0 #9eb0ea,
+    0 18px 36px rgba(0, 30, 80, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  font-size: clamp(12px, 1.4vw, 16px);
+  font-weight: 700;
+  color: #003279;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(1.08);
+  will-change: left, top;
+}
+
+.lexigo-fabrique-chip--fly-source {
+  opacity: 0 !important;
+}
+
+.lexigo-fabrique-chip--slot.lexigo-fabrique-chip--drop-target {
+  border-color: #1668dc;
+  color: #1668dc;
+  background: linear-gradient(180deg, #f5f9ff 0%, #dbe8ff 100%);
+  box-shadow:
+    0 0 0 3px rgba(22, 104, 220, 0.22),
+    0 2px 0 #1668dc,
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+body.lexigo-fabrique-carrying {
+  cursor: grabbing;
+}
+
+body.lexigo-fabrique-carrying .lexigo-fabrique-build-slots .lexigo-fabrique-chip--slot:not(.lexigo-fabrique-chip--filled) {
+  cursor: pointer;
+}
+
+.lexigo-fabrique-chip--landed {
+  animation: lexigo-fabrique-chip-land 220ms cubic-bezier(0.34, 1.2, 0.64, 1);
+}
+
+@keyframes lexigo-fabrique-chip-fly {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+
+  72% {
+    transform: translate(calc(var(--fly-dx) * 0.96), calc(var(--fly-dy) * 0.96)) scale(1.05);
+  }
+
+  100% {
+    transform: translate(var(--fly-dx), var(--fly-dy)) scale(1);
+  }
+}
+
+@keyframes lexigo-fabrique-chip-land {
+  0% {
+    transform: scale(0.86);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+.lexigo-fabrique-chip {
+  min-width: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 32px;
+  padding: 0 4px;
+  border: 2px solid #fff;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #fff 0%, #e6ebff 100%);
+  box-shadow:
+    0 2px 0 #9eb0ea,
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  font-size: clamp(12px, 1.4vw, 16px);
+  font-weight: 700;
+  color: #003279;
+  cursor: pointer;
+  transition:
+    border-color 120ms ease,
+    background 120ms ease,
+    color 120ms ease,
+    box-shadow 120ms ease;
+}
+
+.lexigo-fabrique-chip:not(:disabled):hover {
+  border-color: #1668dc;
+  color: #1668dc;
+  background: linear-gradient(180deg, #fff 0%, #eef4ff 100%);
+}
+
+.lexigo-fabrique-chip:not(:disabled):active {
+  box-shadow:
+    0 1px 0 #9eb0ea,
+    inset 0 2px 4px rgba(0, 50, 121, 0.12);
+}
+
+.lexigo-fabrique-chip:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+  box-shadow: inset 0 2px 4px rgba(0, 50, 121, 0.08);
+}
+
+.lexigo-fabrique-chip--selected {
+  border-color: #1668dc;
+  color: #1668dc;
+  background: linear-gradient(180deg, #f5f9ff 0%, #dbe8ff 100%);
+  box-shadow:
+    0 0 0 2px rgba(22, 104, 220, 0.18),
+    0 2px 0 #1668dc,
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.lexigo-fabrique-chip--selected:not(:disabled):hover {
+  background: linear-gradient(180deg, #f5f9ff 0%, #dbe8ff 100%);
+}
+
+.lexigo-fabrique-chip--slot {
+  border: 2px dashed rgba(0, 50, 121, 0.35);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.65) 0%, rgba(207, 215, 255, 0.75) 100%);
+  box-shadow: inset 0 2px 6px rgba(0, 50, 121, 0.1);
+  color: rgba(0, 50, 121, 0.45);
+}
+
+.lexigo-fabrique-chip--slot:not(:disabled):hover {
+  border-color: #1668dc;
+  color: #1668dc;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.9) 0%, #e6ebff 100%);
+}
+
+.lexigo-fabrique-chip--filled {
+  border-style: solid;
+  background: linear-gradient(180deg, #fff 0%, #edf1ff 100%);
+}
+
+.lexigo-fabrique-chip--filled:not(:disabled):hover {
+  border-color: #1668dc;
+}
+
+.lexigo-fabrique-question {
+  margin: 0;
+  text-align: center;
+  font-size: 28px;
+  font-weight: 700;
+  color: #003279;
+  letter-spacing: -0.02em;
+}
+
+.lexigo-fabrique-choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.lexigo-fabrique-choice-btn {
+  height: 48px !important;
+  font-size: 18px !important;
+  font-weight: 700;
+  border: 2px solid #fff !important;
+  border-radius: 8px !important;
+  background: linear-gradient(180deg, #fff 0%, #e6ebff 100%) !important;
+  box-shadow:
+    0 2px 0 #9eb0ea,
+    inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
+  color: #003279 !important;
+}
+
+.lexigo-fabrique-choice-btn:not(:disabled):hover {
+  border-color: #1668dc !important;
+  color: #1668dc !important;
+  background: linear-gradient(180deg, #fff 0%, #eef4ff 100%) !important;
+}
+
+.lexigo-fabrique-hint {
+  margin: 0;
+  font-size: 13px;
+  color: #676879;
+  text-align: center;
+}
+
+.lexigo-fabrique-alert {
+  margin: 0;
+  border-radius: 8px;
+}
+
+.lexigo-fabrique-help-slot {
+  flex-shrink: 0;
+  display: flex;
+  align-items: flex-start;
+}
+
+.lexigo-fabrique-end {
+  text-align: center;
+  color: #003279;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.lexigo-fabrique-end p {
+  margin: 0;
+}
+
+.lexigo-fabrique-footer {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  max-width: 693px;
+  padding-top: 8px;
+  flex-shrink: 0;
+}
+
+.lexigo-fabrique-back-link.ant-btn {
+  padding: 0;
+  height: auto;
+  color: rgba(255, 255, 255, 0.85) !important;
+}
+
+.lexigo-fabrique-back-link.ant-btn:hover {
+  color: #fff !important;
+}
+
+@keyframes lexigo-fabrique-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes lexigo-fabrique-juste-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(28px) scale(0.45) rotate(-18deg);
+  }
+
+  38% {
+    opacity: 1;
+    transform: translateY(-14px) scale(1.14) rotate(10deg);
+  }
+
+  58% {
+    transform: translateY(-6px) scale(1.06) rotate(-6deg);
+  }
+
+  78% {
+    transform: translateY(-10px) scale(1.02) rotate(4deg);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(-8px) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes lexigo-fabrique-robot-sick-in {
+  0% {
+    opacity: 0;
+    transform: translateY(12px) rotate(-6deg);
+  }
+  35% {
+    opacity: 1;
+    transform: translateY(-2px) rotate(5deg);
+  }
+  55% {
+    transform: translateY(1px) rotate(-3deg);
+  }
+  75% {
+    transform: translateY(0) rotate(2deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) rotate(0);
+  }
+}
+
+@keyframes lexigo-fabrique-robot-happy-pop {
+  0% {
+    opacity: 0.85;
+    transform: scale(0.82);
+  }
+  55% {
+    transform: scale(1.1);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes lexigo-fabrique-robot-mad-shake {
+  0%,
+  100% {
+    transform: translateX(0) rotate(0);
+  }
+  20% {
+    transform: translateX(-5px) rotate(-4deg);
+  }
+  40% {
+    transform: translateX(5px) rotate(4deg);
+  }
+  60% {
+    transform: translateX(-4px) rotate(-3deg);
+  }
+  80% {
+    transform: translateX(4px) rotate(3deg);
+  }
+}
+
+@keyframes lexigo-fabrique-robot-half-in {
+  0% {
+    opacity: 0.9;
+    transform: translateX(-5px) rotate(-4deg);
+  }
+  25% {
+    transform: translateX(5px) rotate(4deg);
+  }
+  50% {
+    transform: translateX(-4px) rotate(-3deg);
+  }
+  75% {
+    transform: translateX(4px) rotate(3deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) rotate(0);
+  }
+}
+
+@keyframes lexigo-fabrique-robot-jump {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  45% {
+    transform: translateY(-16px) scale(1.03);
+  }
+  55% {
+    transform: translateY(-16px) scale(1.03);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lexigo-fabrique-robot {
+    animation: lexigo-fabrique-fade-in 0.25s ease both;
+  }
+
+  .lexigo-fabrique-robot--happy {
+    animation: lexigo-fabrique-fade-in 0.2s ease both;
+  }
+
+  .lexigo-fabrique-robot--mad {
+    animation: lexigo-fabrique-fade-in 0.2s ease both;
+  }
+
+  .lexigo-fabrique-robot--half {
+    animation: lexigo-fabrique-fade-in 0.2s ease both;
+  }
+
+  .lexigo-fabrique-robot--jump {
+    animation: none;
+  }
+
+  .lexigo-fabrique-chip {
+    transition: none;
+  }
+
+  .lexigo-fabrique-chip:not(:disabled):hover,
+  .lexigo-fabrique-chip:not(:disabled):active,
+  .lexigo-fabrique-choice-btn:not(:disabled):hover,
+  .lexigo-fabrique-choice-btn:not(:disabled):active,
+  .lexigo-fabrique-cta.ant-btn:not(:disabled):hover,
+  .lexigo-fabrique-cta.ant-btn:not(:disabled):active {
+    transform: none;
+  }
+
+  .lexigo-fabrique-step-dot {
+    transition: none;
+  }
+
+  .lexigo-fabrique-step-dot--active {
+    transform: none;
+  }
+
+  .lexigo-fabrique-juste-overlay .lexigo-fabrique-juste,
+  .lexigo-fabrique-juste-star,
+  .lexigo-fabrique-juste-robot,
+  .lexigo-fabrique-erreur-overlay .lexigo-fabrique-erreur-label,
+  .lexigo-fabrique-erreur-x,
+  .lexigo-fabrique-erreur-robot {
+    animation: lexigo-fabrique-fade-in 0.2s ease both;
+  }
+
+  .lexigo-fabrique-chip-fly,
+  .lexigo-fabrique-chip--landed {
+    animation: none;
+  }
+
+  .lexigo-fabrique-chip-carry {
+    transform: translate(-50%, -50%);
+  }
+}
+
+@media (max-height: 820px) {
+  .lexigo-fabrique-game-screen {
+    --lexigo-fabrique-section-gap: 18px;
+  }
+
+  .lexigo-fabrique-game-header-main {
+    gap: 14px;
+  }
+
+  .lexigo-fabrique-robot-float {
+    gap: 6px;
+    right: 24px;
+  }
+
+  .lexigo-fabrique-robot-wrap {
+    width: 150px;
+    height: 174px;
+  }
+
+  .lexigo-fabrique-game-header {
+    padding-right: 100px;
+  }
+
+  .lexigo-fabrique-intro {
+    font-size: 18px;
+    line-height: 24px;
+  }
+}
+
+@media (max-width: 640px) {
+  .lexigo-fabrique-game-screen {
+    --lexigo-fabrique-screen-pad-top: 16px;
+    --lexigo-fabrique-section-gap: 18px;
+    padding: 16px 20px 20px;
+  }
+
+  .lexigo-fabrique-game-header {
+    padding-right: 88px;
+  }
+
+  .lexigo-fabrique-robot-float {
+    right: 16px;
+  }
+
+  .lexigo-fabrique-game-header-main {
+    gap: 14px;
+  }
+
+  .lexigo-fabrique-play-area {
+    gap: 12px;
+  }
+
+  .lexigo-fabrique-build-slots,
+  .lexigo-fabrique-build-pool {
+    gap: 4px;
+  }
+
+  .lexigo-fabrique-chip {
+    font-size: clamp(10px, 2.8vw, 14px);
+    min-height: 28px;
+  }
+
+  .lexigo-fabrique-robot-wrap {
+    width: 120px;
+    height: 139px;
+  }
+
+  .lexigo-fabrique-repair {
+    font-size: 16px;
+    line-height: 22px;
+  }
+
+  .lexigo-fabrique-feedback-slot {
+    min-height: 22px;
+  }
+
+  .lexigo-fabrique-juste-hero {
+    width: 180px;
+    height: 168px;
+  }
+
+  .lexigo-fabrique-juste-star {
+    width: 220px;
+    height: 220px;
+  }
+
+  .lexigo-fabrique-juste-robot {
+    width: 130px;
+    height: 151px;
+  }
+
+  .lexigo-fabrique-juste-overlay .lexigo-fabrique-juste {
+    font-size: clamp(28px, 10vw, 40px);
+  }
+
+  .lexigo-fabrique-erreur-hero {
+    width: 220px;
+    height: 220px;
+  }
+
+  .lexigo-fabrique-erreur-robot {
+    width: 112px;
+    height: 129px;
+  }
+
+  .lexigo-fabrique-erreur-overlay .lexigo-fabrique-erreur-label {
+    font-size: clamp(22px, 9vw, 32px);
+  }
+
+  .lexigo-fabrique-erreur {
+    font-size: 16px;
+    line-height: 22px;
+  }
+}
+
+.lexigo-math-catalog-card-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  justify-content: space-between;
+  min-height: 100%;
+}
+
+.lexigo-math-catalog-card-inner--with-mascot,
+.lexigo-math-catalog-card-inner--with-accent {
+  flex-direction: row;
+  align-items: stretch;
+  gap: 12px;
+}
+
+.lexigo-math-catalog-card-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.lexigo-math-catalog-card-accent-wrap {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  align-self: center;
+  gap: 2px;
+}
+
+.lexigo-math-catalog-card-accent {
+  flex-shrink: 0;
+  min-width: 52px;
+  font-family: Figtree, system-ui, sans-serif;
+  font-size: clamp(56px, 12vw, 80px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  text-align: center;
+  user-select: none;
+  pointer-events: none;
+}
+
+.lexigo-math-catalog-card-accent-check {
+  flex-shrink: 0;
+  font-size: clamp(22px, 5vw, 30px);
+  color: #00c875;
+  margin-top: 0.15em;
+}
+
+.lexigo-math-catalog-card-accent--active {
+  color: #6161ff;
+  opacity: 0.88;
+}
+
+.lexigo-math-catalog-card-accent--locked {
+  color: #c3c6d4;
+  opacity: 0.45;
+}
+
+.lexigo-math-catalog-card-accent--success {
+  color: #00c875;
+  opacity: 0.9;
+}
+
+.lexigo-math-catalog-card--calculy .ant-card-body,
+.lexigo-math-catalog-card--space-quest .ant-card-body {
+  overflow: visible;
+}
+
+.lexigo-math-catalog-card-mascot {
+  --catalog-mascot-h: 112px;
+  flex-shrink: 0;
+  height: var(--catalog-mascot-h);
+  width: auto;
+  max-width: 96px;
+  object-fit: contain;
+  object-position: right bottom;
+  align-self: flex-end;
+  margin: -4px -4px -8px 0;
+  pointer-events: none;
+  user-select: none;
+}
+
+.lexigo-math-catalog-card-mascot-wrap--rocket {
+  flex-shrink: 0;
+  align-self: flex-end;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.lexigo-math-catalog-card-mascot--rocket {
+  max-width: 72px;
+  margin: -4px -4px -8px 0;
+}
+
+@media (max-width: 560px) {
+  .lexigo-math-catalog-card-mascot {
+    --catalog-mascot-h: 96px;
+    max-width: 80px;
+  }
+
+  .lexigo-math-catalog-card-mascot--rocket {
+    max-width: 60px;
+  }
+}
+
+.lexigo-fusee-page {
+  width: 100%;
+  max-width: min(840px, calc(100vw - 32px));
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+.lexigo-fusee-page--landing {
+  flex: 1 1 auto;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.lexigo-fusee-page-header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.lexigo-fusee-page-header .ant-typography {
+  margin: 0 !important;
+}
+
+.lexigo-fusee-page--loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40vh;
+}
+
+.lexigo-fusee-card {
+  border-radius: 10px !important;
+  background: linear-gradient(165deg, #0f1528 0%, #080b14 55%, #0a0f1c 100%) !important;
+  border: 1px solid rgba(87, 155, 252, 0.28) !important;
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(87, 155, 252, 0.14) !important;
+}
+
+.lexigo-fusee-card .ant-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 14px !important;
+  background: transparent;
+}
+
+.lexigo-fusee-dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.lexigo-fusee-dashboard-hud {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 14px;
+  padding: 12px 14px;
+  background: rgba(6, 10, 22, 0.92);
+  border: 1px solid rgba(87, 155, 252, 0.22);
+  border-radius: 8px;
+  box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.35);
+}
+
+.lexigo-fusee-dash-metric {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.lexigo-fusee-dash-metric--score {
+  align-items: flex-end;
+  text-align: right;
+}
+
+.lexigo-fusee-dash-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: rgba(87, 155, 252, 0.82);
+}
+
+.lexigo-fusee-dash-value {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.15;
+  color: #eef2fc;
+  font-variant-numeric: tabular-nums;
+}
+
+.lexigo-fusee-dash-unit,
+.lexigo-fusee-dash-sub-inline {
+  margin-left: 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(135, 148, 180, 0.9);
+}
+
+.lexigo-fusee-dash-sub-inline {
+  white-space: nowrap;
+}
+
+.lexigo-fusee-dash-route {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.lexigo-fusee-dash-route-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.lexigo-fusee-dash-route-pct {
+  font-size: 11px;
+  font-weight: 600;
+  color: #579bfc;
+  font-variant-numeric: tabular-nums;
+}
+
+.lexigo-fusee-dash-progress {
+  height: 8px;
+  border-radius: 4px;
+  background: rgba(22, 104, 220, 0.12);
+  border: 1px solid rgba(87, 155, 252, 0.2);
+  overflow: hidden;
+}
+
+.lexigo-fusee-dash-progress-fill {
+  height: 100%;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #1668dc 0%, #579bfc 100%);
+  box-shadow: 0 0 10px rgba(87, 155, 252, 0.45);
+  transition: width 0.45s ease-out;
+}
+
+.lexigo-fusee-dashboard-viewport {
+  position: relative;
+  padding: 28px 10px 10px;
+  background: rgba(4, 6, 14, 0.75);
+  border: 1px solid rgba(87, 155, 252, 0.32);
+  border-radius: 8px;
+  box-shadow:
+    inset 0 0 32px rgba(0, 0, 0, 0.5),
+    0 0 0 1px rgba(87, 155, 252, 0.06);
+}
+
+.lexigo-fusee-dashboard-viewport::before {
+  content: "Visualisation";
+  position: absolute;
+  top: 9px;
+  left: 12px;
+  z-index: 20;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(87, 155, 252, 0.65);
+  pointer-events: none;
+}
+
+.lexigo-fusee-dashboard-viewport .lexigo-fusee-voyage {
+  border-radius: 6px;
+  border: 1px solid rgba(87, 155, 252, 0.15);
+}
+
+.lexigo-fusee-dashboard-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+  background: rgba(6, 10, 22, 0.92);
+  border: 1px solid rgba(87, 155, 252, 0.22);
+  border-radius: 8px;
+  box-shadow: inset 0 0 16px rgba(0, 0, 0, 0.3);
+}
+
+.lexigo-fusee-dashboard-panel--won {
+  border-color: rgba(0, 200, 117, 0.35);
+  box-shadow:
+    inset 0 0 16px rgba(0, 0, 0, 0.3),
+    0 0 12px rgba(0, 200, 117, 0.08);
+}
+
+.lexigo-fusee-dashboard-panel--lost {
+  border-color: rgba(226, 68, 92, 0.35);
+}
+
+.lexigo-fusee-dashboard-panel--controls {
+  gap: 10px;
+}
+
+.lexigo-fusee-dash-report-headline {
+  display: block;
+  font-size: 16px !important;
+  color: #eef2fc !important;
+}
+
+.lexigo-fusee-dashboard-panel--won .lexigo-fusee-dash-report-headline {
+  color: #00c875 !important;
+}
+
+.lexigo-fusee-dashboard-panel--lost .lexigo-fusee-dash-report-headline {
+  color: #e2445c !important;
+}
+
+.lexigo-fusee-dashboard-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  padding-top: 4px;
+  padding-bottom: 2px;
+}
+
+.lexigo-fusee-dash-btn-secondary.ant-btn {
+  background: rgba(12, 18, 36, 0.9) !important;
+  border-color: rgba(87, 155, 252, 0.35) !important;
+  color: #c8d4f0 !important;
+}
+
+.lexigo-fusee-dash-btn-secondary.ant-btn:hover {
+  border-color: rgba(87, 155, 252, 0.55) !important;
+  color: #eef2fc !important;
+}
+
+.lexigo-fusee-dash-alert.ant-alert {
+  background: rgba(253, 171, 61, 0.12) !important;
+  border: 1px solid rgba(253, 171, 61, 0.35) !important;
+  border-radius: 6px;
+}
+
+.lexigo-fusee-dash-alert .ant-alert-message {
+  color: #f5d9a8 !important;
+}
+
+.lexigo-fusee-dash-continue {
+  margin-top: 4px !important;
+}
+
+.lexigo-fusee-hud {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.lexigo-fusee-hud-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.lexigo-fusee-hud-row--split {
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+
+.lexigo-fusee-hud-warn {
+  color: #e2445c;
+  font-size: 12px;
+}
+
+.lexigo-fusee-hud-row--energy {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+}
+
+.lexigo-fusee-hud-energy-label {
+  font-size: 13px;
+}
+
+.lexigo-fusee-energy-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+}
+
+.lexigo-fusee-energy-bar-track {
+  flex: 1;
+  min-width: 0;
+  height: 10px;
+  border-radius: 11px;
+  background: rgba(230, 233, 239, 0.55);
+  overflow: hidden;
+}
+
+.lexigo-fusee-energy-bar-fill {
+  height: 100%;
+  border-radius: 11px;
+  background: linear-gradient(90deg, #ff4d4f 0%, #f19f4c 50.48%, #d3f261 100%);
+  transition: width 0.35s ease-out;
+}
+
+.lexigo-fusee-energy-bar-icon {
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+
+/* Voyage horizontal — espace Figma, astéroïdes, fusée */
+.lexigo-fusee-voyage {
+  position: relative;
+  display: flex;
+  gap: 8px;
+  border-radius: 8px;
+  overflow: hidden;
+  min-height: clamp(300px, 38vh, 420px);
+  background: #050510;
+}
+
+.lexigo-fusee-altitude-axis {
+  position: relative;
+  flex: 0 0 28px;
+  background: linear-gradient(180deg, #1a1f36 0%, #0a0e1a 100%);
+  border-radius: 6px 0 0 6px;
+}
+
+.lexigo-fusee-altitude-fill {
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  bottom: 0;
+  background: linear-gradient(180deg, #579bfc 0%, #1668dc 100%);
+  border-radius: 4px 4px 2px 2px;
+  transition: height 0.45s ease-out;
+  max-height: 100%;
+  opacity: 0.85;
+}
+
+.lexigo-fusee-altitude-cruise {
+  position: absolute;
+  left: 2px;
+  right: 2px;
+  height: 2px;
+  background: #00c875;
+  box-shadow: 0 0 4px rgba(0, 200, 117, 0.6);
+  z-index: 2;
+}
+
+.lexigo-fusee-altitude-asteroid-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: #e2445c;
+  z-index: 2;
+}
+
+.lexigo-fusee-altitude-label {
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 9px;
+  font-weight: 600;
+  color: #676879;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+}
+
+.lexigo-fusee-voyage-viewport {
+  position: relative;
+  flex: 1;
+  min-height: clamp(300px, 38vh, 420px);
+  overflow: hidden;
+  background: #050510;
+}
+
+.lexigo-fusee-voyage-energy {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  z-index: 8;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  pointer-events: none;
+}
+
+.lexigo-fusee-voyage-energy .lexigo-fusee-energy-bar {
+  width: 100%;
+}
+
+.lexigo-fusee-voyage-energy-warn {
+  font-size: 11px;
+  font-weight: 600;
+  color: #e2445c;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
+}
+
+.lexigo-fusee-voyage-viewport--ended {
+  background: #050510;
+  --lexigo-fusee-planet-right: 5%;
+  --lexigo-fusee-planet-size: 200px;
+}
+
+.lexigo-fusee-voyage-viewport--won .lexigo-fusee-asteroid-zone {
+  opacity: 0;
+  transition: opacity 0.4s ease-out;
+}
+
+.lexigo-fusee-voyage-layer--ended-bg {
+  z-index: 1;
+  background-repeat: repeat-x;
+  background-size: auto 100%;
+  background-position: center center;
+}
+
+.lexigo-fusee-voyage-end-banner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 7;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 12px 16px 28px;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(5, 5, 16, 0.82) 0%, transparent 100%);
+}
+
+.lexigo-fusee-voyage-end-title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #fff;
+  text-align: center;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+}
+
+.lexigo-fusee-voyage--won .lexigo-fusee-voyage-end-title {
+  color: #00c875;
+}
+
+.lexigo-fusee-voyage--lost .lexigo-fusee-voyage-end-title {
+  color: #e2445c;
+}
+
+.lexigo-fusee-voyage-track {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 300%;
+  height: 100%;
+  z-index: 1;
+  transition: transform 0.6s ease-out;
+  will-change: transform;
+}
+
+.lexigo-fusee-destination-track {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 300%;
+  height: 100%;
+  z-index: 10;
+  pointer-events: none;
+  transition: transform 0.6s ease-out;
+  will-change: transform;
+}
+
+.lexigo-fusee-voyage-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.lexigo-fusee-voyage-layer--space {
+  background-repeat: repeat-x;
+  background-size: auto 100%;
+  background-position: left center;
+}
+
+.lexigo-fusee-destination {
+  position: absolute;
+  right: 7%;
+  top: 26%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+}
+
+.lexigo-fusee-destination--arrived {
+  position: static;
+  right: auto;
+  top: auto;
+}
+
+.lexigo-fusee-destination-arrived {
+  position: absolute;
+  right: var(--lexigo-fusee-planet-right, 5%);
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 12;
+  pointer-events: none;
+  animation: lexigo-fusee-planet-arrive 0.7s ease-out both;
+}
+
+.lexigo-fusee-voyage--ended .lexigo-fusee-destination {
+  top: 22%;
+  right: 9%;
+}
+
+.lexigo-fusee-destination-planet--arrived {
+  opacity: 1 !important;
+  transform: none !important;
+  width: 200px;
+  height: 200px;
+}
+
+.lexigo-fusee-destination-planet {
+  position: relative;
+  width: 180px;
+  height: 180px;
+  overflow: visible;
+  flex-shrink: 0;
+  transform-origin: center center;
+  transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+}
+
+.lexigo-fusee-voyage--ended .lexigo-fusee-destination-planet {
+  width: 220px;
+  height: 220px;
+}
+
+.lexigo-fusee-destination-planet-view {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.lexigo-fusee-destination-planet--lune {
+  filter: drop-shadow(0 4px 20px rgba(229, 123, 142, 0.9))
+    drop-shadow(0 0 28px rgba(229, 123, 142, 0.45));
+}
+
+.lexigo-fusee-destination-planet--mars {
+  filter: drop-shadow(0 4px 20px rgba(87, 155, 252, 0.9))
+    drop-shadow(0 0 28px rgba(87, 155, 252, 0.45));
+}
+
+.lexigo-fusee-destination-planet--saturne {
+  filter: drop-shadow(0 4px 20px rgba(255, 120, 117, 0.9))
+    drop-shadow(0 0 28px rgba(255, 120, 117, 0.45));
+}
+
+.lexigo-fusee-destination-planet-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 337%;
+  max-width: none;
+  object-fit: contain;
+  object-position: left center;
+  pointer-events: none;
+}
+
+.lexigo-fusee-destination-planet--lune .lexigo-fusee-destination-planet-img {
+  left: -4%;
+}
+
+.lexigo-fusee-destination-planet--mars .lexigo-fusee-destination-planet-img {
+  left: -118%;
+}
+
+.lexigo-fusee-destination-planet--saturne .lexigo-fusee-destination-planet-img {
+  left: -232%;
+}
+
+.lexigo-fusee-asteroid-zone {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 168px;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0.45;
+  transition: opacity 0.35s ease;
+}
+
+.lexigo-fusee-asteroid-zone--active {
+  opacity: 1;
+}
+
+.lexigo-fusee-asteroid-warning-icon {
+  position: absolute;
+  left: 50%;
+  top: 54%;
+  z-index: 3;
+  font-size: 48px;
+  color: rgba(253, 171, 61, 0.28);
+  line-height: 1;
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.35));
+  pointer-events: none;
+  transition: color 0.25s ease, filter 0.25s ease;
+}
+
+.lexigo-fusee-asteroid-zone--active .lexigo-fusee-asteroid-warning-icon {
+  color: #fdab3d;
+  animation: lexigo-fusee-warning-blink 0.85s ease-in-out infinite;
+}
+
+@keyframes lexigo-fusee-warning-blink {
+  0%,
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+    filter: drop-shadow(0 0 10px rgba(253, 171, 61, 0.85));
+  }
+  50% {
+    opacity: 0.45;
+    transform: translate(-50%, -50%) scale(0.94);
+    filter: drop-shadow(0 0 2px rgba(253, 171, 61, 0.25));
+  }
+}
+
+.lexigo-fusee-asteroid-scroll {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 130px;
+  overflow: hidden;
+}
+
+.lexigo-fusee-asteroid-strip {
+  display: flex;
+  height: 100%;
+  width: max-content;
+  animation: lexigo-fusee-asteroids-drift 14s linear infinite;
+}
+
+.lexigo-fusee-voyage--active .lexigo-fusee-asteroid-strip {
+  animation-duration: 9s;
+}
+
+.lexigo-fusee-asteroids-img {
+  display: block;
+  height: 100%;
+  width: auto;
+  max-width: none;
+  object-fit: cover;
+  object-position: left bottom;
+  flex-shrink: 0;
+}
+
+.lexigo-fusee-ship-wrap {
+  position: absolute;
+  left: 12%;
+  z-index: 4;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  transition: bottom 0.45s ease-out;
+}
+
+.lexigo-fusee-ship-wrap--landing {
+  bottom: auto !important;
+  left: 14%;
+  top: 56%;
+  z-index: 14;
+  transform: translateY(0) scale(1);
+  transition: none;
+  animation: lexigo-fusee-ship-land 1.75s cubic-bezier(0.33, 1, 0.68, 1) forwards;
+}
+
+.lexigo-fusee-ship-wrap--landing .lexigo-fusee-ship-flame {
+  opacity: 0;
+  animation: lexigo-fusee-flame-out 0.35s ease-out forwards;
+}
+
+.lexigo-fusee-ship-wrap--landing .lexigo-fusee-ship-sprite {
+  transition: filter 0.4s ease-out;
+}
+
+@keyframes lexigo-fusee-planet-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(-50%) scale(0.82);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(-50%) scale(1);
+  }
+}
+
+@keyframes lexigo-fusee-flame-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes lexigo-fusee-ship-land {
+  0% {
+    left: 14%;
+    top: 56%;
+    transform: translateY(0) scale(1);
+  }
+  55% {
+    left: 48%;
+    top: 51%;
+    transform: translateY(-50%) scale(0.62);
+  }
+  100% {
+    left: calc(100% - var(--lexigo-fusee-planet-right, 5%) - var(--lexigo-fusee-planet-size, 200px) + 14px);
+    top: 50%;
+    transform: translateY(-50%) scale(0.28);
+  }
+}
+
+.lexigo-fusee-ship-wrap--advance {
+  animation: lexigo-fusee-advance 0.4s ease-out;
+}
+
+.lexigo-fusee-ship-wrap--descend {
+  animation: lexigo-fusee-descend 0.45s ease-out;
+}
+
+.lexigo-fusee-ship-wrap--shake {
+  animation: lexigo-fusee-shake 0.4s ease-in-out;
+}
+
+.lexigo-fusee-ship-wrap--belt .lexigo-fusee-ship-sprite {
+  filter: drop-shadow(0 0 12px rgba(226, 68, 92, 0.65));
+  animation: lexigo-fusee-belt-shake 0.28s ease-in-out infinite;
+}
+
+@keyframes lexigo-fusee-belt-shake {
+  0%,
+  100% {
+    transform: rotate(90deg) translate(0, 0);
+  }
+  25% {
+    transform: rotate(90deg) translate(-3px, 1px);
+  }
+  50% {
+    transform: rotate(90deg) translate(3px, -1px);
+  }
+  75% {
+    transform: rotate(90deg) translate(-2px, -2px);
+  }
+}
+
+.lexigo-fusee-ship-flame {
+  position: relative;
+  flex-shrink: 0;
+  width: 0;
+  height: 0;
+  margin-right: -6px;
+  opacity: 0.35;
+  transition: opacity 0.2s ease;
+}
+
+.lexigo-fusee-ship-flame--on {
+  opacity: 1;
+}
+
+.lexigo-fusee-ship-flame--on::before,
+.lexigo-fusee-ship-flame--on::after {
+  content: "";
+  position: absolute;
+  left: -22px;
+  top: 50%;
+  transform: translateY(-50%);
+  border-style: solid;
+}
+
+.lexigo-fusee-ship-flame--on::before {
+  border-width: 8px 22px 8px 0;
+  border-color: transparent #579bfc transparent transparent;
+  animation: lexigo-fusee-flame-core 0.12s ease-in-out infinite alternate;
+}
+
+.lexigo-fusee-ship-flame--on::after {
+  left: -16px;
+  border-width: 5px 14px 5px 0;
+  border-color: transparent #1668dc transparent transparent;
+  animation: lexigo-fusee-flame-inner 0.1s ease-in-out infinite alternate-reverse;
+}
+
+.lexigo-fusee-ship-sprite {
+  display: block;
+  height: 96px;
+  width: auto;
+  transform: rotate(90deg);
+  transform-origin: center center;
+  filter: drop-shadow(2px 4px 6px rgba(0, 0, 0, 0.35));
+  pointer-events: none;
+  user-select: none;
+}
+
+.lexigo-fusee-question-block,
+.lexigo-fusee-dashboard-panel--controls {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.lexigo-fusee-question {
+  margin: 0 !important;
+  text-align: center;
+  font-size: clamp(22px, 4vw, 28px) !important;
+  color: #eef2fc !important;
+}
+
+.lexigo-fusee-choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.lexigo-fusee-choice-btn.ant-btn {
+  height: 48px !important;
+  font-size: 18px !important;
+  font-weight: 600;
+  background: rgba(14, 22, 42, 0.95) !important;
+  border: 1px solid rgba(87, 155, 252, 0.38) !important;
+  color: #eef2fc !important;
+  box-shadow: inset 0 0 12px rgba(87, 155, 252, 0.06);
+}
+
+.lexigo-fusee-choice-btn.ant-btn:not(:disabled):hover {
+  border-color: rgba(87, 155, 252, 0.65) !important;
+  color: #fff !important;
+  box-shadow: 0 0 14px rgba(87, 155, 252, 0.2);
+}
+
+.lexigo-fusee-choice-btn.ant-btn:disabled {
+  opacity: 0.55;
+}
+
+.lexigo-fusee-end,
+.lexigo-fusee-dashboard-panel--report {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lexigo-fusee-end-eval {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: left;
+  max-width: 100%;
+}
+
+.lexigo-fusee-end-eval-lines {
+  display: block;
+  line-height: 1.45;
+  color: rgba(180, 192, 218, 0.88) !important;
+}
+
+.lexigo-fusee-level-label {
+  display: block;
+  text-align: center;
+  margin-top: 12px;
+  font-size: 13px;
+}
+
+@keyframes lexigo-fusee-stars-far {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: -320px 0;
+  }
+}
+
+@keyframes lexigo-fusee-stars-near {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: -240px 0;
+  }
+}
+
+@keyframes lexigo-fusee-asteroids-drift {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes lexigo-fusee-asteroid-tumble {
+  0%,
+  100% {
+    transform: rotate(-8deg) scale(1);
+  }
+  50% {
+    transform: rotate(12deg) scale(1.05);
+  }
+}
+
+@keyframes lexigo-fusee-flame-core {
+  from {
+    transform: translateY(-50%) scaleX(0.85);
+    opacity: 0.85;
+  }
+  to {
+    transform: translateY(-50%) scaleX(1.1);
+    opacity: 1;
+  }
+}
+
+@keyframes lexigo-fusee-flame-inner {
+  from {
+    transform: translateY(-50%) scaleX(0.9);
+  }
+  to {
+    transform: translateY(-50%) scaleX(1.15);
+  }
+}
+
+@keyframes lexigo-fusee-advance {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(6px);
+  }
+}
+
+@keyframes lexigo-fusee-descend {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(14px);
+  }
+}
+
+@keyframes lexigo-fusee-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-5px);
+  }
+  75% {
+    transform: translateX(5px);
+  }
+}
+
+.lexigo-dev-screens {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+  background: #f6f7fb;
+  min-height: 100vh;
+}
+
+/* —— Verbox (conjugaison FR) —— accent: Daybreak Blue · row 4 —— */
+.lexigo-conjugation-ref {
+  width: 100%;
+  /* Match the comfortable Verbox column width (measured on screen). */
+  max-width: 675px;
+  margin: 0 auto;
+  padding: 8px 16px 56px;
+  box-sizing: border-box;
+  align-self: stretch;
+  --verbox-accent: var(--palette-blue-4, #69b1ff);
+  --verbox-accent-soft: var(--palette-blue-1, #e6f4ff);
+  --verbox-accent-strong: var(--palette-blue-6, #1677ff);
+  --verbox-gold: var(--palette-gold-3, #ffe58f);
+  --verbox-gold-deep: var(--palette-gold-5, #ffc53d);
+}
+
+@keyframes lexigo-verbox-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.lexigo-conjugation-hero {
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0 0 16px;
+  padding: 16px 20px 28px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid #e6e9ef;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+}
+
+.lexigo-conjugation-breadcrumb {
+  margin-bottom: 12px;
+}
+
+.lexigo-conjugation-hero-inner {
+  margin-bottom: 18px;
+}
+
+.lexigo-conjugation-hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--verbox-accent-strong);
+  background: color-mix(in srgb, var(--verbox-accent-soft) 85%, #fff);
+  border: 1px solid color-mix(in srgb, var(--verbox-accent) 55%, #fff);
+}
+
+.lexigo-conjugation-hero-copy .lexigo-math-catalog-header-title-row {
+  align-items: center;
+  gap: 10px;
+}
+
+.lexigo-conjugation-hero-title.ant-typography {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  background: linear-gradient(
+    105deg,
+    var(--palette-blue-7, #0958d9) 0%,
+    var(--palette-blue-5, #4096ff) 45%,
+    var(--palette-blue-4, #69b1ff) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.lexigo-conjugation-settings-btn.ant-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #676879;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 8px;
+  font-size: 20px;
+  line-height: 1;
+}
+
+.lexigo-conjugation-settings-btn.ant-btn .anticon {
+  font-size: 20px;
+}
+
+.lexigo-conjugation-settings-btn.ant-btn:hover {
+  color: var(--palette-blue-7, #0958d9) !important;
+  background: var(--verbox-accent-soft) !important;
+}
+
+.lexigo-conjugation-grade-settings {
+  width: min(280px, 78vw);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.lexigo-conjugation-grade-settings-lead {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: #676879;
+}
+
+.lexigo-conjugation-grade-settings-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0;
+  font-size: 14px;
+  color: #323338;
+  cursor: pointer;
+}
+
+.lexigo-conjugation-help-btn.ant-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--verbox-accent-strong);
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 8px;
+  font-size: 22px;
+  line-height: 1;
+}
+
+.lexigo-conjugation-help-btn.ant-btn .anticon {
+  font-size: 22px;
+}
+
+.lexigo-conjugation-help-btn.ant-btn:hover {
+  color: var(--palette-blue-7, #0958d9) !important;
+  background: var(--verbox-accent-soft) !important;
+}
+
+.lexigo-conjugation-help {
+  max-width: 260px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: #323338;
+}
+
+.lexigo-conjugation-help p {
+  margin: 0 0 8px;
+}
+
+.lexigo-conjugation-help p:last-child {
+  margin-bottom: 0;
+}
+
+.lexigo-conjugation-help em {
+  font-style: normal;
+  font-weight: 600;
+  color: var(--verbox-accent-strong);
+}
+
+/* Shared help popover controls (all modules) — see help-button-presentation.mdc */
+.lexigo-help {
+  max-width: 292px;
+}
+
+.lexigo-help-controls {
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border-radius: 10px;
+  border: 1px solid #e6e9ef;
+  background: #f6f7fb;
+}
+
+.lexigo-help-controls li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 36px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(50, 51, 56, 0.04);
+}
+
+.lexigo-help-chip {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: rgba(97, 97, 255, 0.1);
+  color: #6161ff;
+  font-size: 14px;
+}
+
+.lexigo-help-chip--pair {
+  gap: 1px;
+  font-size: 11px;
+}
+
+.lexigo-help-chip--accent {
+  background: rgba(226, 68, 92, 0.1);
+  color: #e2445c;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.lexigo-help-control-text {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+  gap: 1px;
+  font-size: 12px;
+  line-height: 1.25;
+  color: #676879;
+}
+
+.lexigo-help-control-text strong {
+  font-size: 13px;
+  font-weight: 650;
+  color: #323338;
+}
+
+.lexigo-help-keys {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 4px;
+}
+
+.lexigo-help-controls kbd {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.4rem;
+  height: 1.4rem;
+  padding: 0 5px;
+  border-radius: 5px;
+  border: 1px solid #c3c6d4;
+  background: #f6f7fb;
+  font-family: Figtree, system-ui, sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+  color: #323338;
+  box-shadow: 0 1px 0 #e6e9ef;
+}
+
+.lexigo-conjugation-search-wrap {
+  width: 100%;
+  margin-top: 4px;
+  margin-bottom: 4px;
+}
+
+.lexigo-conjugation-result {
+  margin-top: 28px;
+}
+
+/* AutoComplete + custom Input: keep the field in normal flow (not absolute-shifted). */
+.lexigo-conjugation-search.ant-select {
+  width: 100% !important;
+  max-width: none;
+  display: block;
+}
+
+.lexigo-conjugation-search .ant-select-selector {
+  position: relative !important;
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.lexigo-conjugation-search .ant-select-selection-wrap {
+  display: flex !important;
+  align-items: center !important;
+  width: 100% !important;
+  inset: auto !important;
+}
+
+.lexigo-conjugation-search .ant-select-selection-search {
+  position: static !important;
+  inset: auto !important;
+  display: block !important;
+  flex: 1 1 auto;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.lexigo-conjugation-search .ant-select-selection-search-input,
+.lexigo-conjugation-search .ant-input-affix-wrapper {
+  width: 100% !important;
+  max-width: none !important;
+}
+
+.lexigo-conjugation-search .ant-input-affix-wrapper {
+  display: flex !important;
+  align-items: center;
+  border: 1px solid color-mix(in srgb, var(--verbox-accent) 45%, #e6e9ef) !important;
+  background: rgba(255, 255, 255, 0.72);
+  border-radius: 10px;
+  min-height: 48px;
+  height: 48px;
+  padding-inline: 14px;
+  font-size: 16px;
+  line-height: 1.4;
+  box-shadow: none;
+}
+
+.lexigo-conjugation-search .ant-input-affix-wrapper > input.ant-input {
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.lexigo-conjugation-search .ant-input-affix-wrapper:hover,
+.lexigo-conjugation-search .ant-input-affix-wrapper-focused,
+.lexigo-conjugation-search .ant-input-affix-wrapper:focus-within {
+  border-color: var(--verbox-accent-strong) !important;
+  background: #fff;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--verbox-accent) 28%, transparent);
+}
+
+.lexigo-conjugation-search .ant-input-affix-wrapper .anticon {
+  color: var(--verbox-accent-strong);
+  font-size: 16px;
+}
+
+.lexigo-conjugation-hit {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.lexigo-conjugation-hit-inf {
+  font-weight: 600;
+  color: #323338;
+}
+
+.lexigo-conjugation-loading {
+  display: flex;
+  justify-content: center;
+  padding: 56px 0;
+}
+
+.lexigo-conjugation-empty {
+  padding: 28px 20px 32px;
+  border-radius: 12px;
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--verbox-accent-soft) 70%, #fff), #fff 70%);
+  border: 1px dashed color-mix(in srgb, var(--verbox-accent) 55%, #e6e9ef);
+  animation: lexigo-verbox-fade-up 0.45s ease-out both;
+}
+
+.lexigo-conjugation-empty .ant-empty-description {
+  color: #676879;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.lexigo-conjugation-empty .ant-empty-description em {
+  font-style: normal;
+  font-weight: 600;
+  color: var(--verbox-accent-strong);
+}
+
+.lexigo-conjugation-verb {
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+  background: #ffffff;
+  border-radius: 12px;
+  border: 1px solid #e6e9ef;
+  box-shadow: 0 8px 28px rgba(50, 51, 56, 0.07);
+  padding: 22px 22px 28px;
+  overflow: hidden;
+  animation: lexigo-verbox-fade-up 0.4s ease-out both;
+}
+
+.lexigo-conjugation-verb::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(
+    90deg,
+    var(--palette-blue-7, #0958d9),
+    var(--palette-blue-5, #4096ff),
+    var(--palette-blue-4, #69b1ff)
+  );
+}
+
+.lexigo-conjugation-verb-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 22px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #eef0f5;
+}
+
+.lexigo-conjugation-verb-title-block {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px;
+  min-width: 0;
+}
+
+.lexigo-conjugation-verb-infinitive.ant-typography {
+  display: inline-block;
+  margin: 0;
+  padding: 8px 18px;
+  /* Daybreak Blue · column/row 5, texte blanc */
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--palette-blue-5, #4096ff), var(--palette-blue-6, #1677ff));
+  color: #ffffff;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  box-shadow: 0 6px 16px rgba(22, 119, 255, 0.28);
+}
+
+.lexigo-conjugation-verb-group {
+  font-size: 13px;
+  font-weight: 600;
+  color: #676879;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: #f5f6f8;
+  border: 1px solid #e6e9ef;
+}
+
+.lexigo-conjugation-verb-aux {
+  margin-inline-end: 0;
+  flex-shrink: 0;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+/* Avoir → Daybreak Blue */
+.lexigo-conjugation-verb-aux--avoir {
+  color: var(--palette-blue-7, #0958d9);
+  background: var(--palette-blue-1, #e6f4ff);
+  border-color: var(--palette-blue-3, #91caff);
+}
+
+/* Être → Cyan */
+.lexigo-conjugation-verb-aux--etre {
+  color: var(--palette-cyan-7, #08979c);
+  background: var(--palette-cyan-1, #e6fffb);
+  border-color: var(--palette-cyan-3, #87e8de);
+}
+
+/* Avoir / être → Purple */
+.lexigo-conjugation-verb-aux--mixed {
+  color: var(--palette-purple-7, #531dab);
+  background: var(--palette-purple-1, #f9f0ff);
+  border-color: var(--palette-purple-3, #d3adf7);
+}
+
+.lexigo-conjugation-mode {
+  margin-bottom: 30px;
+  animation: lexigo-verbox-fade-up 0.45s ease-out both;
+}
+
+.lexigo-conjugation-mode:nth-child(2) {
+  animation-delay: 0.04s;
+}
+.lexigo-conjugation-mode:nth-child(3) {
+  animation-delay: 0.08s;
+}
+.lexigo-conjugation-mode:nth-child(4) {
+  animation-delay: 0.12s;
+}
+.lexigo-conjugation-mode:nth-child(5) {
+  animation-delay: 0.16s;
+}
+.lexigo-conjugation-mode:nth-child(6) {
+  animation-delay: 0.2s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lexigo-conjugation-empty,
+  .lexigo-conjugation-verb,
+  .lexigo-conjugation-mode {
+    animation: none;
+  }
+}
+
+.lexigo-conjugation-mode-title.ant-typography {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0 0 14px;
+  padding: 9px 16px 9px 14px;
+  /* Calendula Gold · column/row 3 fond (modes) */
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(90deg, var(--verbox-gold), color-mix(in srgb, var(--verbox-gold) 35%, #fff));
+  color: #323338;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.3;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.lexigo-conjugation-tense-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 14px;
+}
+
+/* Ordre / colonnes type Bescherelle (simples | composés). */
+.lexigo-conjugation-book-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 18px;
+  align-items: start;
+}
+
+.lexigo-conjugation-book-col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+@media (max-width: 720px) {
+  .lexigo-conjugation-book-cols {
+    grid-template-columns: 1fr;
+  }
+
+  .lexigo-conjugation-hero {
+    padding: 14px 14px 24px;
+  }
+}
+
+.lexigo-conjugation-tense-card {
+  background: #fff;
+  border: 1px solid #e6e9ef;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    border-color 0.18s ease;
+}
+
+.lexigo-conjugation-tense-card:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--verbox-accent) 55%, #e6e9ef);
+  box-shadow: 0 8px 20px rgba(22, 119, 255, 0.1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lexigo-conjugation-tense-card {
+    transition: none;
+  }
+
+  .lexigo-conjugation-tense-card:hover {
+    transform: none;
+  }
+}
+
+.lexigo-conjugation-tense-card .ant-card-head {
+  min-height: 42px;
+  padding: 0 14px;
+  border-bottom: 1px solid #eef0f5;
+  font-weight: 600;
+  color: var(--palette-blue-6, #1677ff);
+  background: linear-gradient(180deg, #fafbff 0%, #fff 100%);
+  border-radius: 10px 10px 0 0;
+}
+
+.lexigo-conjugation-tense-card .ant-card-head-title {
+  color: var(--palette-blue-6, #1677ff);
+}
+
+.lexigo-conjugation-tense-card .ant-card-body {
+  padding: 8px 10px 12px;
+}
+
+.lexigo-conjugation-tense-card .ant-table-tbody > tr > td {
+  font-variant-numeric: tabular-nums;
+}
+
+.lexigo-conjugation-form {
+  font-weight: 600;
+  color: #323338;
+}
+
+.lexigo-conjugation-form-hard {
+  /* Dust Red · row 6 (Figma palette) */
+  color: var(--palette-red-6, #f5222d);
+  font-weight: 700;
+}
+
+/* —— Verbox Entraînement —— */
+.lexigo-conjugation-practice-setup,
+.lexigo-conjugation-practice-play,
+.lexigo-conjugation-practice-score {
+  margin-top: 8px;
+}
+
+.lexigo-conjugation-practice-panel {
+  background: #fff;
+  border: 1px solid #e6e9ef;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+  padding: 20px 20px 8px;
+}
+
+.lexigo-dictation-modality-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.lexigo-dictation-prep-instruction {
+  margin: 0 0 14px !important;
+  font-size: 15px;
+  color: #323338;
+}
+
+.lexigo-dictation-prep-text {
+  font-family: "EB Garamond", Garamond, Georgia, "Times New Roman", serif;
+  font-size: 20px;
+  line-height: 1.7;
+}
+
+.lexigo-dictation-length-slider {
+  max-width: 36rem;
+  margin: 8px 0 4px;
+  padding: 0 8px 8px;
+}
+
+.lexigo-dictation-length-slider .ant-slider-mark-text {
+  font-size: 12px;
+  color: #676879;
+}
+
+.lexigo-dictation-length-value {
+  display: block;
+  margin-top: 4px;
+  font-size: 14px;
+}
+
+.lexigo-dictation-play-card {
+  position: relative;
+}
+
+.lexigo-dictation-settings-modal-body {
+  display: flex;
+  flex-direction: column;
+  max-height: min(70vh, 640px);
+  overflow: auto;
+  padding-right: 4px;
+}
+
+.lexigo-dictation-settings-section-title.ant-typography {
+  margin: 0 0 6px !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  color: #323338;
+}
+
+.lexigo-dictation-settings-section-title .anticon {
+  color: #6161ff;
+}
+
+.lexigo-dictation-settings-section-lead {
+  margin: 0 0 12px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: #676879;
+}
+
+.lexigo-dictation-speech-settings {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.lexigo-dictation-speech-settings--modal {
+  max-width: none;
+}
+
+.lexigo-dictation-speech-settings .lexigo-dictation-option-pair {
+  grid-column: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.lexigo-conjugation-grade-settings--modal {
+  width: 100%;
+  max-width: none;
+}
+
+.lexigo-dictation-correction-rules {
+  width: 100%;
+}
+
+.lexigo-dictation-correction-rules .ant-typography {
+  font-size: 13px;
+}
+
+.lexigo-dictation-correction-rules .ant-flex {
+  width: 100%;
+}
+
+.lexigo-dictation-correction-rules .ant-flex > div:first-child {
+  min-width: 0;
+  flex: 1 1 auto;
+  padding-right: 8px;
+}
+
+.lexigo-dictation-listen {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.lexigo-dictation-player {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 18px 18px 16px;
+  border-radius: 14px;
+  border: 1px solid #e0e4f0;
+  background:
+    linear-gradient(165deg, rgba(97, 97, 255, 0.08) 0%, rgba(255, 255, 255, 0.96) 42%),
+    #ffffff;
+  box-shadow: 0 8px 24px rgba(50, 51, 56, 0.06);
+  overflow: hidden;
+  position: relative;
+}
+
+.lexigo-dictation-player::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 4px;
+  background: linear-gradient(180deg, #6161ff 0%, #579bfc 100%);
+}
+
+.lexigo-dictation-player--write::before {
+  background: linear-gradient(180deg, #00c875 0%, #6161ff 100%);
+}
+
+.lexigo-dictation-player--live {
+  border-color: rgba(97, 97, 255, 0.35);
+  box-shadow:
+    0 8px 24px rgba(50, 51, 56, 0.06),
+    0 0 0 3px rgba(97, 97, 255, 0.08);
+}
+
+.lexigo-dictation-player-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 12px 16px;
+  padding-left: 8px;
+}
+
+.lexigo-dictation-player-badge {
+  flex: 0 0 auto;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #6161ff;
+  background: rgba(97, 97, 255, 0.12);
+}
+
+.lexigo-dictation-player--write .lexigo-dictation-player-badge {
+  color: #0b7a45;
+  background: rgba(0, 200, 117, 0.14);
+}
+
+.lexigo-dictation-player-head-copy {
+  flex: 1 1 200px;
+  min-width: 0;
+}
+
+.lexigo-dictation-player-title {
+  margin: 0 !important;
+  font-size: 18px !important;
+  font-weight: 700 !important;
+  color: #323338 !important;
+}
+
+.lexigo-dictation-player-lead {
+  margin: 4px 0 0 !important;
+  font-size: 13px !important;
+  line-height: 1.45 !important;
+  color: #676879 !important;
+}
+
+.lexigo-dictation-player-wave {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 28px;
+  margin-left: auto;
+  opacity: 0.35;
+}
+
+.lexigo-dictation-player-wave span {
+  display: block;
+  width: 3px;
+  height: 8px;
+  border-radius: 2px;
+  background: #6161ff;
+}
+
+.lexigo-dictation-player-wave--on {
+  opacity: 1;
+}
+
+.lexigo-dictation-player-wave--on span {
+  animation: lexigo-dictation-wave 0.9s ease-in-out infinite;
+}
+
+.lexigo-dictation-player-wave--on span:nth-child(2) {
+  animation-delay: 0.1s;
+}
+.lexigo-dictation-player-wave--on span:nth-child(3) {
+  animation-delay: 0.2s;
+}
+.lexigo-dictation-player-wave--on span:nth-child(4) {
+  animation-delay: 0.3s;
+}
+.lexigo-dictation-player-wave--on span:nth-child(5) {
+  animation-delay: 0.15s;
+}
+
+@keyframes lexigo-dictation-wave {
+  0%,
+  100% {
+    height: 7px;
+  }
+  50% {
+    height: 24px;
+  }
+}
+
+.lexigo-dictation-player-meter {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  margin-left: auto;
+  min-width: 72px;
+}
+
+.lexigo-dictation-player-meter-num {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1;
+  color: #6161ff;
+  font-variant-numeric: tabular-nums;
+}
+
+.lexigo-dictation-player-meter-num small {
+  font-size: 14px;
+  font-weight: 600;
+  color: #676879;
+  margin-left: 2px;
+}
+
+.lexigo-dictation-player-meter-cap {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #676879;
+}
+
+.lexigo-dictation-player-meter-sub {
+  margin-top: 2px;
+  font-size: 12px;
+  color: #676879;
+}
+
+.lexigo-dictation-player-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  padding-left: 8px;
+}
+
+.lexigo-dictation-player-options--single {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.lexigo-dictation-option-tile--wide {
+  grid-column: 1 / -1;
+}
+
+.lexigo-dictation-option-pair {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (max-width: 640px) {
+  .lexigo-dictation-option-pair {
+    grid-template-columns: 1fr;
+  }
+}
+
+.lexigo-dictation-option-tile--disabled {
+  opacity: 0.55;
+}
+
+@media (max-width: 640px) {
+  .lexigo-dictation-player-options {
+    grid-template-columns: 1fr;
+  }
+}
+
+.lexigo-dictation-option-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 12px 12px 10px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid #e6e9ef;
+  box-shadow: 0 1px 2px rgba(50, 51, 56, 0.03);
+}
+
+.lexigo-dictation-option-tile-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #676879;
+}
+
+.lexigo-dictation-option-tile-label .anticon {
+  color: #6161ff;
+}
+
+.lexigo-dictation-option-tile-value {
+  font-size: 14px;
+  font-weight: 700;
+  color: #323338;
+}
+
+.lexigo-dictation-option-tile-hint {
+  display: block;
+  margin-top: 2px;
+  font-size: 11px;
+  line-height: 1.4;
+  font-weight: 500;
+  color: #676879;
+}
+
+.lexigo-dictation-option-tile-hint-btn {
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  color: #6161ff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.lexigo-dictation-option-tile-hint-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.lexigo-dictation-option-tile .ant-slider {
+  margin: 2px 4px 0;
+}
+
+.lexigo-dictation-option-tile .ant-segmented {
+  width: 100%;
+}
+
+.lexigo-dictation-voice-select {
+  width: 100%;
+}
+
+.lexigo-dictation-player-deck {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 8px 4px;
+  border-top: 1px solid #e6e9ef;
+}
+
+.lexigo-dictation-player-play.ant-btn {
+  min-width: 220px;
+  height: 44px;
+  font-weight: 650;
+  box-shadow: 0 6px 16px rgba(97, 97, 255, 0.22);
+}
+
+.lexigo-dictation-write {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 14px;
+  padding: 14px 16px 12px;
+  border-radius: 12px;
+  border: 1px solid #e6e9ef;
+  background:
+    linear-gradient(#ffffff 0, #ffffff 28px),
+    repeating-linear-gradient(
+      transparent,
+      transparent 27px,
+      #eef1f8 27px,
+      #eef1f8 28px
+    );
+  box-shadow: 0 4px 14px rgba(50, 51, 56, 0.04);
+}
+
+.lexigo-dictation-write-bar {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+}
+
+.lexigo-dictation-write-actions {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+  min-width: 0;
+}
+
+.lexigo-dictation-write-phrase-nav {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border-radius: 10px;
+  border: 1px solid #e6e9ef;
+  background: #f6f7fb;
+}
+
+.lexigo-dictation-write-phrase-nav .ant-btn {
+  min-width: 36px;
+  min-height: 36px;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+}
+
+.lexigo-dictation-write-phrase-count {
+  min-width: 2.75rem;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #323338;
+}
+
+.lexigo-dictation-write-listen-btns {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  margin-left: 2px;
+  padding-left: 12px;
+  border-left: 1px solid #e6e9ef;
+}
+
+.lexigo-dictation-write-listen-btns .lexigo-dictation-player-play.ant-btn,
+.lexigo-dictation-write-listen-btns .lexigo-dictation-write-replay.ant-btn {
+  min-width: 0 !important;
+  width: auto;
+  height: 40px;
+  min-height: 40px;
+  padding-inline: 12px;
+  box-shadow: none;
+}
+
+@media (max-width: 767px) {
+  .lexigo-dictation-write-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .lexigo-dictation-write-actions {
+    width: 100%;
+    margin-left: 0;
+    justify-content: flex-start;
+    gap: 8px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .lexigo-dictation-write-actions::-webkit-scrollbar {
+    display: none;
+  }
+
+  .lexigo-dictation-write-phrase-nav .ant-btn {
+    min-width: 40px;
+    min-height: 40px;
+    width: 40px;
+    height: 40px;
+  }
+
+  .lexigo-dictation-write-listen-btns {
+    gap: 6px;
+    padding-left: 10px;
+  }
+
+  .lexigo-dictation-write-listen-btns .lexigo-dictation-player-play.ant-btn,
+  .lexigo-dictation-write-listen-btns .lexigo-dictation-write-replay.ant-btn {
+    height: 40px;
+    min-height: 40px;
+    padding-inline: 10px;
+    font-size: 13px;
+  }
+
+  .lexigo-dictation-write-listen-btns .lexigo-dictation-write-replay-key {
+    display: none;
+  }
+}
+
+.lexigo-dictation-write-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #323338;
+}
+
+.lexigo-dictation-write-label .anticon {
+  color: #6161ff;
+}
+
+.lexigo-dictation-write-replay.ant-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-weight: 650;
+}
+
+.lexigo-dictation-write-replay-key {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 5px;
+  border-radius: 5px;
+  border: 1px solid #c3c6d4;
+  background: #f6f7fb;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1;
+  color: #323338;
+}
+
+@media (max-width: 640px) {
+  .lexigo-dictation-player-play.ant-btn {
+    flex: 1 1 auto;
+    min-width: min(100%, 220px);
+    min-height: 48px;
+  }
+
+  .lexigo-dictation-write-replay.ant-btn {
+    flex: 1 1 auto;
+    min-height: 48px;
+  }
+}
+
+.lexigo-dictation-answer.ant-input {
+  font-size: 16px;
+  line-height: 1.7;
+  margin-bottom: 0;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 4px 2px 8px !important;
+  resize: vertical;
+}
+
+.lexigo-dictation-answer.ant-input:focus {
+  box-shadow: none !important;
+}
+
+.lexigo-dictation-answer-review {
+  min-height: 10rem;
+  margin: 4px 2px 8px;
+  padding: 4px 2px 8px;
+  font-family: "EB Garamond", Garamond, Georgia, "Times New Roman", serif;
+  font-size: 20px;
+  line-height: 1.7;
+  color: #323338;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.lexigo-dictation-answer-word--error {
+  color: #e2445c;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+
+.lexigo-dictation-answer-review--correcting {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  /* ~ one normal space between words; boxes add their own padding */
+  column-gap: 0.28em;
+  row-gap: 0.35em;
+}
+
+.lexigo-dictation-answer-word-input {
+  box-sizing: content-box;
+  width: auto;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  /* Flush like body text when the word is correct */
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  font: inherit;
+  color: #323338;
+  line-height: 1.4;
+  outline: none;
+  text-decoration: none;
+  field-sizing: content;
+}
+
+.lexigo-dictation-answer-word-input:focus {
+  box-shadow: 0 0 0 2px rgba(22, 104, 220, 0.18);
+}
+
+.lexigo-dictation-answer-word-input--error {
+  padding: 2px 8px;
+  color: #e2445c;
+  font-weight: 600;
+  border: 1px solid rgba(226, 68, 92, 0.55);
+  background: #fff7f8;
+  text-decoration: none;
+}
+
+.lexigo-dictation-answer-word-input--error:focus {
+  border-color: #e2445c;
+  box-shadow: 0 0 0 2px rgba(226, 68, 92, 0.14);
+}
+
+.lexigo-dictation-error-list {
+  margin: 0 0 16px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid #e6e9ef;
+  background: #fff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+.lexigo-dictation-error-rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lexigo-dictation-error-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #f6f7fb;
+}
+
+.lexigo-dictation-error-pair {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+  font-family: "EB Garamond", Garamond, Georgia, "Times New Roman", serif;
+  font-size: 18px;
+  line-height: 1.35;
+}
+
+.lexigo-dictation-error-student {
+  color: #e2445c;
+  font-weight: 600;
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+}
+
+.lexigo-dictation-error-arrow {
+  color: #c3c6d4;
+  font-family: Figtree, system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.lexigo-dictation-error-expected {
+  color: #323338;
+  font-weight: 600;
+}
+
+.lexigo-dictation-error-kind {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-family: Figtree, system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* Category colors: no green / orange / red */
+.lexigo-dictation-error-kind--orthographe {
+  color: #531dab;
+  background: #f9f0ff;
+  border-color: #d3adf7;
+}
+
+.lexigo-dictation-error-kind--grammaire {
+  color: #0958d9;
+  background: #e6f4ff;
+  border-color: #91caff;
+}
+
+.lexigo-dictation-error-kind--ponctuation {
+  color: #08979c;
+  background: #e6fffb;
+  border-color: #87e8de;
+}
+
+.lexigo-dictation-error-kind--conjugaison {
+  color: #9e1068;
+  background: #fff0f6;
+  border-color: #ffadd2;
+}
+
+.lexigo-dictation-reference {
+  margin: 8px 0 12px;
+  padding: 14px 16px 14px 12px;
+  text-align: left;
+  border-radius: 10px;
+  background: #fff;
+  border: 1px solid #e6e9ef;
+  font-family: "EB Garamond", Garamond, Georgia, "Times New Roman", serif;
+  counter-reset: dictation-line;
+}
+
+.lexigo-dictation-reference-p {
+  position: relative;
+  margin: 0 0 12px;
+  padding-left: 1.75rem;
+  font-family: inherit;
+  font-size: 20px;
+  line-height: 1.7;
+  color: #323338;
+  counter-increment: dictation-line;
+}
+
+.lexigo-dictation-reference-p::before {
+  content: counter(dictation-line);
+  position: absolute;
+  left: 0;
+  top: 0.35em;
+  min-width: 1.25rem;
+  font-family: Figtree, system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  color: #c3c6d4;
+  user-select: none;
+  pointer-events: none;
+}
+
+.lexigo-dictation-reference-p:last-child {
+  margin-bottom: 0;
+}
+
+.lexigo-conjugation-cloze-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.lexigo-conjugation-cloze-difficulty-block {
+  margin-bottom: 20px;
+}
+
+.lexigo-conjugation-cloze-difficulty-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.lexigo-conjugation-cloze-glossary {
+  margin: 8px 0 4px;
+  padding: 14px 16px;
+  text-align: left;
+  border-radius: 10px;
+  background: #f6f7fb;
+  border: 1px solid #e6e9ef;
+}
+
+.lexigo-conjugation-cloze-glossary-title.ant-typography {
+  margin: 0 0 10px;
+  font-size: 14px;
+  color: #323338;
+}
+
+.lexigo-conjugation-cloze-glossary-list {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lexigo-conjugation-cloze-glossary-item {
+  display: grid;
+  grid-template-columns: minmax(7rem, 30%) 1fr;
+  gap: 8px 12px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.lexigo-conjugation-cloze-glossary-item dt {
+  margin: 0;
+  font-weight: 700;
+  color: var(--palette-blue-7, #0958d9);
+}
+
+.lexigo-conjugation-cloze-glossary-item dd {
+  margin: 0;
+  color: #676879;
+}
+
+.lexigo-conjugation-cloze-text-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 10px;
+}
+
+.lexigo-conjugation-cloze-text-card {
+  border: 1px solid #e6e9ef;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.lexigo-conjugation-cloze-text-card .ant-card-body {
+  position: relative;
+}
+
+.lexigo-conjugation-cloze-text-card--selected {
+  border-color: var(--palette-blue-5, #4096ff);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--palette-blue-5, #4096ff) 25%, transparent);
+}
+
+.lexigo-conjugation-cloze-text-card--selected .ant-card-body {
+  padding-right: 36px;
+}
+
+.lexigo-conjugation-cloze-text-card-check {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  font-size: 18px;
+  color: #00c875;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.lexigo-conjugation-cloze-text-meta {
+  margin-top: 4px;
+  font-size: 12px;
+  color: #676879;
+}
+
+.lexigo-conjugation-cloze-passage {
+  text-align: left;
+}
+
+.lexigo-conjugation-cloze-paragraph {
+  margin: 0 0 16px;
+  font-size: 16px;
+  line-height: 1.75;
+  color: #323338;
+}
+
+.lexigo-conjugation-cloze-blank-wrap {
+  display: inline;
+  white-space: nowrap;
+}
+
+.lexigo-conjugation-practice-cloze-input.ant-input {
+  display: inline-block;
+  width: 8.5rem;
+  margin: 0 4px;
+  font-size: 16px;
+  font-weight: 600;
+  text-align: center;
+  border-style: dashed;
+  vertical-align: baseline;
+}
+
+.lexigo-conjugation-cloze-input--ok.ant-input {
+  border-color: #00c875;
+  background: #f6ffed;
+}
+
+.lexigo-conjugation-cloze-input--ko.ant-input {
+  border-color: #e2445c;
+  background: #fff1f0;
+}
+
+.lexigo-conjugation-cloze-hint {
+  font-size: 13px;
+  color: #676879;
+  white-space: nowrap;
+}
+
+.lexigo-conjugation-cloze-expected {
+  margin-left: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #820014;
+  white-space: nowrap;
+}
+
+.lexigo-conjugation-practice-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-height: 48px;
+  margin-top: 24px;
+  justify-content: center;
+  align-items: center;
+}
+
+.lexigo-conjugation-practice-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 8px 8px 10px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: grab;
+  color: var(--palette-blue-7, #0958d9);
+  background: var(--palette-blue-1, #e6f4ff);
+  border: 1px solid var(--palette-blue-3, #91caff);
+  user-select: none;
+  -webkit-user-drag: element;
+  touch-action: none;
+}
+
+.lexigo-conjugation-practice-pill:active {
+  cursor: grabbing;
+}
+
+.lexigo-conjugation-practice-pill--dragging {
+  opacity: 0.45;
+  box-shadow: 0 6px 16px rgba(22, 119, 255, 0.22);
+}
+
+.lexigo-conjugation-practice-pill--drop-target {
+  border-color: var(--palette-blue-6, #1677ff);
+  background: #fff;
+}
+
+.lexigo-conjugation-practice-pill-handle {
+  display: inline-flex;
+  align-items: center;
+  color: var(--palette-blue-5, #4096ff);
+  font-size: 14px;
+  pointer-events: none;
+}
+
+.lexigo-conjugation-practice-pill-label {
+  padding-inline: 2px 4px;
+  pointer-events: none;
+}
+
+.lexigo-conjugation-practice-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #676879;
+  cursor: pointer;
+  line-height: 1;
+  font-size: 12px;
+}
+
+.lexigo-conjugation-practice-pill-btn:hover {
+  background: color-mix(in srgb, var(--palette-blue-3, #91caff) 45%, #fff);
+  color: var(--palette-blue-7, #0958d9);
+}
+
+.lexigo-conjugation-practice-pill-btn--close {
+  color: #676879;
+}
+
+.lexigo-conjugation-practice-modes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-top: 10px;
+}
+
+.lexigo-conjugation-practice-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 20px;
+  padding-top: 16px;
+  padding-bottom: 16px;
+  border-top: 1px solid #eef0f5;
+}
+
+.lexigo-dictation-play-actions {
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.lexigo-conjugation-practice-progress {
+  margin-bottom: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #676879;
+}
+
+.lexigo-conjugation-practice-card .lexigo-conjugation-mode-title {
+  margin-bottom: 12px !important;
+}
+
+.lexigo-conjugation-practice-tense {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--palette-blue-6, #1677ff);
+  margin-bottom: 16px;
+}
+
+.lexigo-conjugation-practice-prompt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 16px;
+  font-size: 20px;
+}
+
+.lexigo-conjugation-practice-pronoun {
+  font-weight: 700;
+  color: #323338;
+}
+
+.lexigo-conjugation-practice-inf {
+  font-size: 15px;
+  color: #676879;
+}
+
+.lexigo-conjugation-practice-answer.ant-input {
+  margin-bottom: 12px;
+}
+
+.lexigo-conjugation-practice-feedback {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.lexigo-conjugation-practice-feedback .anticon {
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.lexigo-conjugation-practice-feedback--ok {
+  color: #135200;
+  background: #f6ffed;
+  border: 1px solid #b7eb8f;
+}
+
+.lexigo-conjugation-practice-feedback--ko {
+  color: #820014;
+  background: #fff1f0;
+  border: 1px solid #ffa39e;
+}
+
+.lexigo-conjugation-practice-score-card {
+  text-align: center;
+  padding-top: 28px;
+  padding-bottom: 8px;
+}
+
+.lexigo-conjugation-practice-score-heading.ant-typography {
+  margin: 0 0 20px;
+}
+
+.lexigo-conjugation-practice-score-donut {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.lexigo-conjugation-practice-score-donut .ant-progress-text {
+  font-weight: 700;
+  font-size: 28px !important;
+  color: #323338 !important;
+}
+
+.lexigo-conjugation-practice-score-fraction.ant-typography {
+  margin: 0 0 16px;
+  font-size: 16px;
+  color: #676879;
+}
+
+.lexigo-conjugation-practice-score-title.ant-typography {
+  margin: 0 0 8px;
+  color: #323338;
+}
+
+.lexigo-conjugation-practice-score-body.ant-typography {
+  margin: 0 auto 8px;
+  max-width: 28rem;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #676879;
+}
+
+.lexigo-conjugation-practice-score-actions {
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  border-top: none;
+  margin-top: 8px;
+}
+
+.lexigo-conjugation-practice-score-card--excellent .lexigo-conjugation-practice-score-title {
+  color: #00C875;
+}
+
+.lexigo-conjugation-practice-score-card--strong .lexigo-conjugation-practice-score-title {
+  color: var(--palette-blue-6, #1677ff);
+}
+
+.lexigo-conjugation-practice-score-card--solid .lexigo-conjugation-practice-score-title {
+  color: #323338;
+}
+
+.lexigo-conjugation-practice-score-card--growing .lexigo-conjugation-practice-score-title,
+.lexigo-conjugation-practice-score-card--start .lexigo-conjugation-practice-score-title {
+  color: #d48806;
+}
+
+.lexigo-conjugation-practice-revision {
+  margin: 20px auto 0;
+  max-width: 28rem;
+  text-align: left;
+  padding: 16px 18px;
+  border-radius: 10px;
+  background: #f6f7fb;
+  border: 1px solid #e6e9ef;
+}
+
+.lexigo-conjugation-practice-revision-title.ant-typography {
+  margin: 0 0 6px;
+  font-size: 15px;
+  color: #323338;
+}
+
+.lexigo-conjugation-practice-revision-lead.ant-typography {
+  margin: 0 0 12px;
+  font-size: 14px;
+  color: #676879;
+}
+
+.lexigo-conjugation-practice-revision-block + .lexigo-conjugation-practice-revision-block {
+  margin-top: 12px;
+}
+
+.lexigo-conjugation-practice-revision-label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #676879;
+  margin-bottom: 6px;
+}
+
+.lexigo-conjugation-practice-revision-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.lexigo-conjugation-practice-revision-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 14px;
+  color: #323338;
+}
+
+.lexigo-conjugation-practice-revision-count {
+  font-size: 12px;
+  color: #676879;
+}
+
+.lexigo-conjugation-practice-revision-list--examples li {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+.lexigo-conjugation-practice-revision-list--examples em {
+  font-style: normal;
+  font-weight: 700;
+  color: var(--palette-blue-6, #1677ff);
+}
+
+.lexigo-conjugation-practice-revision-context {
+  font-size: 12px;
+  color: #676879;
+}
+
+.lexigo-conjugation-practice-revision-tip.ant-typography {
+  margin: 14px 0 0;
+  font-size: 13px;
+  color: #676879;
+}
+
+/* —— Figma Colors palette (dev) —— */
+.lexigo-figma-palette-page {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+  background: #ffffff;
+  min-height: 100vh;
+}
+
+.lexigo-figma-palette-page-header {
+  margin-bottom: 20px;
+}
+
+.lexigo-figma-palette {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.lexigo-figma-palette-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.lexigo-figma-palette-name {
+  width: 160px;
+  flex-shrink: 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: rgba(0, 0, 0, 0.88);
+}
+
+.lexigo-figma-palette-swatches {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.lexigo-figma-palette-swatch-label {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  font-size: 14px;
+  line-height: 20px;
+  color: rgba(0, 0, 0, 0.65);
+  box-sizing: border-box;
+}
+
+.lexigo-figma-palette-swatch {
+  width: 40px;
+  height: 40px;
+  border-radius: 6px;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+
+@media (max-width: 720px) {
+  .lexigo-figma-palette-name {
+    width: 120px;
+  }
+
+  .lexigo-figma-palette-swatches {
+    gap: 8px;
+  }
+
+  .lexigo-figma-palette-swatch,
+  .lexigo-figma-palette-swatch-label {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+/* —— Géométrie : leçons de cours —— */
+.lexigo-geometry-lesson-body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin: 8px 0 24px;
+  max-width: 40rem;
+}
+
+.lexigo-geometry-lesson-steps {
+  padding: 4px 0 4px;
+}
+
+.lexigo-geometry-lesson-steps .ant-steps-item-title {
+  font-size: 13px !important;
+  line-height: 1.35 !important;
+}
+
+.lexigo-geometry-lesson-section {
+  padding: 16px 18px;
+  border-radius: 10px;
+  background: #fff;
+  border: 1px solid #e6e9ef;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+.lexigo-geometry-lesson-section-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.lexigo-geometry-lesson-section-head .lexigo-geometry-lesson-section-title {
+  margin: 0 !important;
+  flex: 1;
+  min-width: 0;
+}
+
+.lexigo-lesson-section-audio-btn.ant-btn {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 8px;
+  color: #6161ff;
+  font-size: 20px;
+  line-height: 1;
+}
+
+.lexigo-lesson-section-audio-btn.ant-btn .anticon {
+  font-size: 20px;
+}
+
+.lexigo-lesson-section-audio-btn.ant-btn:hover {
+  color: #4b4bdb !important;
+  background: #f0f0ff !important;
+}
+
+.lexigo-course-lesson-table-wrap {
+  margin: 12px 0 8px;
+  overflow-x: auto;
+  width: 100%;
+}
+
+/* HTML table (canonical) */
+.lexigo-course-lesson-table-wrap > table.lexigo-course-lesson-table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid #e6e9ef;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+  font-size: 14px;
+  color: #323338;
+  line-height: 1.45;
+}
+
+.lexigo-course-lesson-table-wrap > table.lexigo-course-lesson-table th,
+.lexigo-course-lesson-table-wrap > table.lexigo-course-lesson-table td {
+  padding: 10px 12px;
+  border: 1px solid #e6e9ef;
+  text-align: left;
+  vertical-align: top;
+}
+
+.lexigo-course-lesson-table-wrap > table.lexigo-course-lesson-table thead th {
+  background: #f6f7fb;
+  font-weight: 650;
+  font-size: 13px;
+}
+
+.lexigo-course-lesson-table-wrap > table.lexigo-course-lesson-table tbody tr:hover td {
+  background: #f5f6f8;
+}
+
+/* Ant Design Table fallback (if HMR still serves wrapper class on ant-table) */
+.lexigo-course-lesson-table.ant-table-wrapper {
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+.lexigo-course-lesson-table.ant-table-wrapper .ant-table {
+  font-size: 14px;
+  color: #323338;
+}
+
+.lexigo-course-lesson-table.ant-table-wrapper .ant-table-thead > tr > th {
+  background: #f6f7fb !important;
+  color: #323338;
+  font-weight: 650;
+  font-size: 13px;
+  border-bottom-color: #e6e9ef !important;
+}
+
+.lexigo-course-lesson-table.ant-table-wrapper .ant-table-tbody > tr > td {
+  border-color: #e6e9ef;
+  vertical-align: top;
+}
+
+.lexigo-course-lesson-table.ant-table-wrapper .ant-table-tbody > tr:hover > td {
+  background: #f5f6f8 !important;
+}
+
+.lexigo-geometry-lesson-section-title {
+  margin: 0 0 10px !important;
+}
+
+.lexigo-geometry-lesson-bullets {
+  margin: 4px 0 0;
+  padding-left: 1.25rem;
+  color: #323338;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.lexigo-geometry-lesson-bullets li + li {
+  margin-top: 4px;
+}
+
+.lexigo-geometry-lesson-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  max-width: 40rem;
+}
+
+/* —— Textes : stepper vertical hors du bloc cours, à droite —— */
+.lexigo-textes-lesson-layout {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: flex-start;
+  gap: 20px;
+  width: 100%;
+  max-width: 60rem;
+  margin: 0 auto;
+  box-sizing: border-box;
+  padding: 0 8px;
+}
+
+.lexigo-textes-lesson-nav {
+  flex: 0 0 13.5rem;
+  position: sticky;
+  top: 12px;
+  /* Aligné sous le fil d’Ariane, au niveau du titre H2 (+ léger décalage). */
+  padding: 52px 8px 56px 0;
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+.lexigo-textes-lesson-steps {
+  padding: 0;
+}
+
+.lexigo-textes-lesson-steps .ant-steps-item-title {
+  white-space: normal !important;
+}
+
+.lexigo-textes-lesson-layout > .lexigo-textes-lesson.lexigo-conjugation-ref {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  max-width: 740px;
+}
+
+.lexigo-textes-lesson-body {
+  max-width: none;
+}
+
+.lexigo-textes-schema {
+  position: relative;
+  margin: 16px 0 4px;
+  padding: 0;
+  width: 100%;
+}
+
+.lexigo-textes-schema img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  border: 1px solid #e6e9ef;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  background: #fff;
+}
+
+.lexigo-textes-schema-zoom {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 1;
+  width: 36px;
+  height: 36px;
+  padding: 0 !important;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px !important;
+  border-color: #c3c6d4 !important;
+  background: rgba(255, 255, 255, 0.95) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  color: #676879 !important;
+}
+
+.lexigo-textes-schema-zoom:hover {
+  color: #6161ff !important;
+  border-color: #6161ff !important;
+  background: #fff !important;
+}
+
+.lexigo-textes-schema-modal-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+.lexigo-textes-lesson .lexigo-geometry-lesson-actions {
+  max-width: none;
+}
+
+.lexigo-textes-excerpt-block {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  margin: 8px 0 12px;
+}
+
+.lexigo-textes-excerpt-illu {
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 0;
+  line-height: 0;
+}
+
+.lexigo-textes-excerpt-illu svg {
+  display: block;
+  width: 140px;
+  height: auto;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e6e9ef;
+  background: #fff;
+}
+
+.lexigo-textes-excerpt-copy {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.lexigo-textes-excerpt {
+  margin: 0 0 6px;
+  padding: 12px 14px;
+  border-left: 3px solid #6161ff;
+  background: #f6f7fb;
+  border-radius: 0 8px 8px 0;
+  color: #323338;
+  /* Même fonte littéraire que les Dictées. */
+  font-family: "EB Garamond", Garamond, Georgia, "Times New Roman", serif;
+  font-size: 20px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+}
+
+.lexigo-textes-excerpt .lexigo-quiz-excerpt-target,
+.lexigo-textes-excerpt strong {
+  font-weight: 700;
+  color: #323338;
+}
+
+.lexigo-textes-excerpt-source {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 12px;
+}
+
+@media (max-width: 560px) {
+  .lexigo-textes-excerpt-block {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .lexigo-textes-excerpt-illu svg {
+    width: 120px;
+  }
+}
+
+.lexigo-textes-quiz-choices.lexigo-quiz-choice-buttons {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  width: 100%;
+}
+
+@media (min-width: 520px) {
+  .lexigo-textes-quiz-choices.lexigo-quiz-choice-buttons {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.lexigo-quiz-choice-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+}
+
+.lexigo-quiz-choice-btn.ant-btn {
+  height: auto !important;
+  min-height: 48px;
+  padding: 12px 16px !important;
+  white-space: normal;
+  text-align: left;
+  justify-content: flex-start;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.35;
+  border-radius: 10px !important;
+  border-color: #c3c6d4 !important;
+  color: #323338 !important;
+  background: #fff !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+.lexigo-quiz-choice-btn.ant-btn:hover:not(:disabled) {
+  border-color: #6161ff !important;
+  color: #323338 !important;
+  background: #f5f6f8 !important;
+}
+
+.lexigo-quiz-choice-btn--selected.ant-btn,
+.lexigo-quiz-choice-btn--selected.ant-btn:hover:not(:disabled) {
+  border-color: #6161ff !important;
+  background: #f0f0ff !important;
+  color: #323338 !important;
+  box-shadow: 0 0 0 1px #6161ff;
+}
+
+/* Fonds pastel par classe grammaticale (QCM + chips) */
+.lexigo-quiz-choice-btn.lexigo-word-class--nom.ant-btn {
+  background: #d6e4ff !important;
+  border-color: #9eb7f0 !important;
+}
+.lexigo-quiz-choice-btn.lexigo-word-class--determinant.ant-btn {
+  background: #ffe0ec !important;
+  border-color: #f0a8c4 !important;
+}
+.lexigo-quiz-choice-btn.lexigo-word-class--verbe.ant-btn {
+  background: #ffd6d6 !important;
+  border-color: #e8a0a0 !important;
+}
+.lexigo-quiz-choice-btn.lexigo-word-class--pronom.ant-btn {
+  background: #d4f1ff !important;
+  border-color: #8fc8e8 !important;
+}
+.lexigo-quiz-choice-btn.lexigo-word-class--adjectif.ant-btn {
+  background: #d4f5e0 !important;
+  border-color: #8fcfab !important;
+}
+.lexigo-quiz-choice-btn.lexigo-word-class--adverbe.ant-btn {
+  background: #ecd9f7 !important;
+  border-color: #c4a0dc !important;
+}
+.lexigo-quiz-choice-btn.lexigo-word-class--conj-coord.ant-btn {
+  background: #ffe4c8 !important;
+  border-color: #e8b888 !important;
+}
+.lexigo-quiz-choice-btn.lexigo-word-class--conj-subord.ant-btn {
+  background: #e8d9c8 !important;
+  border-color: #c4a888 !important;
+}
+.lexigo-quiz-choice-btn.lexigo-word-class--preposition.ant-btn {
+  background: #e4d9ff !important;
+  border-color: #b8a8e0 !important;
+}
+.lexigo-quiz-choice-btn.lexigo-word-class--interjection.ant-btn {
+  background: #e8e9ef !important;
+  border-color: #c3c6d4 !important;
+}
+
+.lexigo-quiz-choice-btn.lexigo-word-class--nom.ant-btn:hover:not(:disabled),
+.lexigo-quiz-choice-btn.lexigo-word-class--determinant.ant-btn:hover:not(:disabled),
+.lexigo-quiz-choice-btn.lexigo-word-class--verbe.ant-btn:hover:not(:disabled),
+.lexigo-quiz-choice-btn.lexigo-word-class--pronom.ant-btn:hover:not(:disabled),
+.lexigo-quiz-choice-btn.lexigo-word-class--adjectif.ant-btn:hover:not(:disabled),
+.lexigo-quiz-choice-btn.lexigo-word-class--adverbe.ant-btn:hover:not(:disabled),
+.lexigo-quiz-choice-btn.lexigo-word-class--conj-coord.ant-btn:hover:not(:disabled),
+.lexigo-quiz-choice-btn.lexigo-word-class--conj-subord.ant-btn:hover:not(:disabled),
+.lexigo-quiz-choice-btn.lexigo-word-class--preposition.ant-btn:hover:not(:disabled),
+.lexigo-quiz-choice-btn.lexigo-word-class--interjection.ant-btn:hover:not(:disabled) {
+  filter: brightness(0.97);
+}
+
+.lexigo-quiz-choice-btn--selected.lexigo-word-class--nom.ant-btn,
+.lexigo-quiz-choice-btn--selected.lexigo-word-class--nom.ant-btn:hover:not(:disabled),
+.lexigo-quiz-choice-btn--selected.lexigo-word-class--determinant.ant-btn,
+.lexigo-quiz-choice-btn--selected.lexigo-word-class--determinant.ant-btn:hover:not(:disabled),
+.lexigo-quiz-choice-btn--selected.lexigo-word-class--verbe.ant-btn,
+.lexigo-quiz-choice-btn--selected.lexigo-word-class--verbe.ant-btn:hover:not(:disabled),
+.lexigo-quiz-choice-btn--selected.lexigo-word-class--pronom.ant-btn,
+.lexigo-quiz-choice-btn--selected.lexigo-word-class--pronom.ant-btn:hover:not(:disabled),
+.lexigo-quiz-choice-btn--selected.lexigo-word-class--adjectif.ant-btn,
+.lexigo-quiz-choice-btn--selected.lexigo-word-class--adjectif.ant-btn:hover:not(:disabled),
+.lexigo-quiz-choice-btn--selected.lexigo-word-class--adverbe.ant-btn,
+.lexigo-quiz-choice-btn--selected.lexigo-word-class--adverbe.ant-btn:hover:not(:disabled),
+.lexigo-quiz-choice-btn--selected.lexigo-word-class--conj-coord.ant-btn,
+.lexigo-quiz-choice-btn--selected.lexigo-word-class--conj-coord.ant-btn:hover:not(:disabled),
+.lexigo-quiz-choice-btn--selected.lexigo-word-class--conj-subord.ant-btn,
+.lexigo-quiz-choice-btn--selected.lexigo-word-class--conj-subord.ant-btn:hover:not(:disabled),
+.lexigo-quiz-choice-btn--selected.lexigo-word-class--preposition.ant-btn,
+.lexigo-quiz-choice-btn--selected.lexigo-word-class--preposition.ant-btn:hover:not(:disabled),
+.lexigo-quiz-choice-btn--selected.lexigo-word-class--interjection.ant-btn,
+.lexigo-quiz-choice-btn--selected.lexigo-word-class--interjection.ant-btn:hover:not(:disabled) {
+  border-color: #6161ff !important;
+  box-shadow: 0 0 0 1px #6161ff;
+  filter: none;
+}
+
+.lexigo-quiz-choice-btn.ant-btn:disabled {
+  opacity: 0.85;
+}
+
+.lexigo-textes-quiz-progress {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+  min-height: 24px;
+}
+
+.lexigo-textes-quiz-progress--end {
+  justify-content: flex-end;
+}
+
+.lexigo-textes-quiz-progress > .ant-typography {
+  display: inline-flex;
+  align-items: center;
+  margin: 0;
+  line-height: 1.25;
+}
+
+/* Plus spécifique que `.lexigo-geometry-quiz-feedback { align-items: flex-start }` */
+.lexigo-geometry-quiz-feedback.lexigo-textes-quiz-feedback-inline {
+  margin: 0;
+  flex: 0 1 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-align: right;
+  line-height: 1.25;
+}
+
+.lexigo-geometry-quiz-feedback.lexigo-textes-quiz-feedback-inline .anticon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 14px;
+  line-height: 1;
+  /* Optique : icône Ant souvent un peu haute */
+  transform: translateY(0.5px);
+}
+
+.lexigo-textes-quiz-prompt {
+  display: block;
+  margin: 4px 0 10px;
+}
+
+.lexigo-textes-quiz-actions {
+  justify-content: center;
+}
+
+.lexigo-textes-quiz,
+.lexigo-grammaire-analyze,
+.lexigo-sort-match {
+  position: relative;
+}
+
+.lexigo-word-class-tag {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.lexigo-word-class-tag-bank {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.lexigo-word-class-tag-chip {
+  appearance: none;
+  border: 1px solid #e6e9ef;
+  color: #323338;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.25;
+  cursor: grab;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+  transition:
+    opacity 0.15s ease,
+    box-shadow 0.15s ease,
+    transform 0.15s ease;
+}
+
+.lexigo-word-class-tag-chip:active:not(:disabled) {
+  cursor: grabbing;
+}
+
+.lexigo-word-class-tag-chip--used,
+.lexigo-word-class-tag-chip:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.lexigo-word-class-tag-chip--selected {
+  box-shadow: 0 0 0 2px #6161ff;
+}
+
+.lexigo-word-class-tag-chip--dragging {
+  opacity: 0.55;
+}
+
+.lexigo-word-class-tag-paragraph {
+  background: #fff;
+  border: 1px solid #e6e9ef;
+  border-radius: 8px;
+  padding: 16px 18px;
+  font-size: 17px;
+  line-height: 2.15;
+  color: #323338;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+.lexigo-word-class-tag-plain {
+  white-space: pre-wrap;
+}
+
+.lexigo-word-class-tag-target {
+  appearance: none;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  vertical-align: middle;
+  margin: 0 2px;
+  padding: 4px 10px;
+  border: 1px dashed #c3c6d4;
+  border-radius: 8px;
+  background: #f6f7fb;
+  color: #323338;
+  font: inherit;
+  line-height: 1.2;
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.lexigo-word-class-tag-target--clickable:hover,
+.lexigo-word-class-tag-target--drop {
+  box-shadow: 0 0 0 3px rgba(97, 97, 255, 0.22);
+}
+
+.lexigo-word-class-tag-target--filled {
+  border-style: solid;
+}
+
+.lexigo-word-class-tag-target--ok {
+  box-shadow: 0 0 0 2px #00c875;
+}
+
+.lexigo-word-class-tag-target--ko {
+  box-shadow: 0 0 0 2px #e2445c;
+}
+
+.lexigo-word-class-tag-word {
+  font-weight: 700;
+}
+
+.lexigo-word-class-tag-tag {
+  font-size: 10px;
+  font-weight: 600;
+  color: #676879;
+  max-width: 7.5rem;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.lexigo-grammaire-analyze-bank {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 4px 0 16px;
+}
+
+.lexigo-grammaire-analyze-chip {
+  appearance: none;
+  border: 1px solid #e6e9ef;
+  background: #fff;
+  color: #323338;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: grab;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease,
+    opacity 0.15s ease;
+}
+
+.lexigo-grammaire-analyze-chip:active:not(:disabled) {
+  cursor: grabbing;
+}
+
+.lexigo-grammaire-analyze-chip--sujet {
+  border-color: #b8d4fe;
+  background: #eef5ff;
+  color: #1668dc;
+}
+
+.lexigo-grammaire-analyze-chip--verbe {
+  border-color: #c9b8f0;
+  background: #f6f0ff;
+  color: #6b3fa0;
+}
+
+.lexigo-grammaire-analyze-chip--cvd {
+  border-color: #b8e8c8;
+  background: #eefaf2;
+  color: #0f8a4b;
+}
+
+.lexigo-grammaire-analyze-chip--agent {
+  border-color: #f5d0a8;
+  background: #fff6eb;
+  color: #b86a12;
+}
+
+.lexigo-grammaire-analyze-chip--used,
+.lexigo-grammaire-analyze-chip:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.lexigo-grammaire-analyze-chip--selected {
+  outline: 2px solid #6161ff;
+  outline-offset: 1px;
+}
+
+.lexigo-grammaire-analyze-chip--dragging {
+  opacity: 0.55;
+}
+
+.lexigo-grammaire-analyze-sentence {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 8px;
+  padding: 14px;
+  border: 1px solid #e6e9ef;
+  border-radius: 10px;
+  background: #f6f7fb;
+}
+
+.lexigo-grammaire-analyze-punct {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 2px;
+  font-size: 18px;
+  font-weight: 600;
+  color: #323338;
+}
+
+.lexigo-grammaire-analyze-slot {
+  appearance: none;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  min-width: 5.5rem;
+  padding: 10px 12px;
+  border: 1.5px dashed #c3c6d4;
+  border-radius: 8px;
+  background: #fff;
+  color: #323338;
+  cursor: pointer;
+  text-align: left;
+  transition:
+    border-color 0.15s ease,
+    background 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.lexigo-grammaire-analyze-slot--clickable:hover,
+.lexigo-grammaire-analyze-slot--drop {
+  border-color: #6161ff;
+  border-style: solid;
+  box-shadow: 0 0 0 3px rgba(97, 97, 255, 0.12);
+}
+
+.lexigo-grammaire-analyze-slot--filled {
+  border-style: solid;
+}
+
+.lexigo-grammaire-analyze-slot--sujet {
+  border-color: #91bfff;
+  background: #f5f9ff;
+}
+
+.lexigo-grammaire-analyze-slot--verbe {
+  border-color: #c4a8ef;
+  background: #faf7ff;
+}
+
+.lexigo-grammaire-analyze-slot--cvd {
+  border-color: #8fd6ad;
+  background: #f4fbf7;
+}
+
+.lexigo-grammaire-analyze-slot--agent {
+  border-color: #efc08a;
+  background: #fff9f1;
+}
+
+.lexigo-grammaire-analyze-slot--ok {
+  border-color: #00c875;
+  box-shadow: 0 0 0 2px rgba(0, 200, 117, 0.18);
+}
+
+.lexigo-grammaire-analyze-slot--ko {
+  border-color: #e2445c;
+  box-shadow: 0 0 0 2px rgba(226, 68, 92, 0.16);
+}
+
+.lexigo-grammaire-analyze-slot-text {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.lexigo-grammaire-analyze-slot-tag {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #676879;
+}
+
+.lexigo-grammaire-analyze-slot-hint {
+  font-size: 11px;
+  font-weight: 500;
+  color: #a1a4b0;
+}
+
+/* Sort / match (classes de mots) */
+.lexigo-sort-match-score {
+  display: flex;
+  justify-content: center;
+}
+
+.lexigo-sort-match-score .lexigo-conjugation-practice-score-card {
+  width: 100%;
+  max-width: 28rem;
+  text-align: center;
+  padding: 8px 0 4px;
+}
+
+.lexigo-exercise-feedback-toast,
+.lexigo-sort-match-toast {
+  position: absolute;
+  z-index: 20;
+  left: 50%;
+  top: 12%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  animation: lexigo-exercise-feedback-toast-in 0.22s ease-out;
+}
+
+.lexigo-exercise-feedback-toast-inner,
+.lexigo-sort-match-toast-inner {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 22px;
+  border-radius: 12px;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.25;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.14);
+  border: 1px solid transparent;
+}
+
+.lexigo-exercise-feedback-toast--ok .lexigo-exercise-feedback-toast-inner,
+.lexigo-sort-match-toast--ok .lexigo-sort-match-toast-inner {
+  color: #0a7a45;
+  background: #e8faf0;
+  border-color: #9de0bc;
+}
+
+.lexigo-exercise-feedback-toast--ko .lexigo-exercise-feedback-toast-inner,
+.lexigo-sort-match-toast--ko .lexigo-sort-match-toast-inner {
+  color: #b4233a;
+  background: #fff0f2;
+  border-color: #f0b0ba;
+}
+
+.lexigo-exercise-feedback-toast-inner .anticon,
+.lexigo-sort-match-toast-inner .anticon {
+  font-size: 26px;
+}
+
+.lexigo-exercise-feedback-toast-text,
+.lexigo-sort-match-toast-text {
+  white-space: nowrap;
+}
+
+/* Prof FR + confettis (feedback OK) — tiers droit de l’écran */
+.lexigo-exercise-feedback-mascot {
+  position: fixed;
+  z-index: 40;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 33.333vw;
+  min-width: 11rem;
+  max-width: 22rem;
+  pointer-events: none;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0 0.5rem 0;
+  background: transparent;
+  animation: lexigo-exercise-feedback-mascot-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.lexigo-exercise-feedback-mascot-stage {
+  position: relative;
+  width: 100%;
+  max-width: 17rem;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  background: transparent;
+}
+
+.lexigo-exercise-feedback-mascot-img {
+  display: block;
+  width: min(100%, 17rem);
+  height: auto;
+  max-height: min(58vh, 28rem);
+  object-fit: contain;
+  object-position: bottom center;
+  user-select: none;
+  background: transparent;
+  filter:
+    drop-shadow(0 6px 8px rgba(0, 0, 0, 0.16))
+    drop-shadow(0 14px 28px rgba(0, 0, 0, 0.22));
+}
+
+.lexigo-exercise-feedback-confetti {
+  position: absolute;
+  inset: 0 0 18% 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.lexigo-exercise-feedback-confetti-piece {
+  position: absolute;
+  top: -8%;
+  border-radius: 2px;
+  opacity: 0;
+  transform: rotate(var(--lexigo-confetti-rot, 0deg));
+  animation-name: lexigo-exercise-feedback-confetti-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes lexigo-exercise-feedback-mascot-in {
+  from {
+    opacity: 0;
+    transform: translateX(110%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes lexigo-exercise-feedback-confetti-fall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(var(--lexigo-confetti-rot, 0deg));
+  }
+  12% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(12px, 110%, 0) rotate(calc(var(--lexigo-confetti-rot, 0deg) + 220deg));
+  }
+}
+
+@media (max-width: 640px) {
+  .lexigo-exercise-feedback-mascot {
+    width: 42vw;
+    min-width: 8.5rem;
+    max-width: 14rem;
+  }
+
+  .lexigo-exercise-feedback-mascot-img {
+    max-height: min(48vh, 20rem);
+  }
+}
+
+@keyframes lexigo-exercise-feedback-toast-in {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-8px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0) scale(1);
+  }
+}
+
+@keyframes lexigo-sort-match-toast-in {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-8px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0) scale(1);
+  }
+}
+
+.lexigo-sort-match-accent {
+  color: #e2445c;
+  font-weight: 700;
+}
+
+.lexigo-sort-match-context {
+  background: #f6f7fb;
+  border: 1px solid #e6e9ef;
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+
+.lexigo-sort-match-context p {
+  margin: 0 0 6px;
+  color: #323338;
+  font-size: 15px;
+}
+
+.lexigo-sort-match-context p:last-child {
+  margin-bottom: 0;
+}
+
+.lexigo-sort-match-bank {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-height: 48px;
+  padding: 8px;
+  border-radius: 8px;
+  border: 1px dashed transparent;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.lexigo-sort-match-bank--drop {
+  border-color: #6161ff;
+  background: #f5f5ff;
+}
+
+.lexigo-sort-match-chip {
+  appearance: none;
+  border: 1px solid #c3c6d4;
+  background: #fff;
+  color: #323338;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: grab;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+.lexigo-sort-match-chip.lexigo-word-class--nom,
+.lexigo-sort-match-drop.lexigo-word-class--nom {
+  background: #d6e4ff;
+  border-color: #9eb7f0;
+}
+.lexigo-sort-match-chip.lexigo-word-class--determinant,
+.lexigo-sort-match-drop.lexigo-word-class--determinant {
+  background: #ffe0ec;
+  border-color: #f0a8c4;
+}
+.lexigo-sort-match-chip.lexigo-word-class--verbe,
+.lexigo-sort-match-drop.lexigo-word-class--verbe {
+  background: #ffd6d6;
+  border-color: #e8a0a0;
+}
+.lexigo-sort-match-chip.lexigo-word-class--pronom,
+.lexigo-sort-match-drop.lexigo-word-class--pronom {
+  background: #d4f1ff;
+  border-color: #8fc8e8;
+}
+.lexigo-sort-match-chip.lexigo-word-class--adjectif,
+.lexigo-sort-match-drop.lexigo-word-class--adjectif {
+  background: #d4f5e0;
+  border-color: #8fcfab;
+}
+.lexigo-sort-match-chip.lexigo-word-class--adverbe,
+.lexigo-sort-match-drop.lexigo-word-class--adverbe {
+  background: #ecd9f7;
+  border-color: #c4a0dc;
+}
+.lexigo-sort-match-chip.lexigo-word-class--conj-coord,
+.lexigo-sort-match-drop.lexigo-word-class--conj-coord {
+  background: #ffe4c8;
+  border-color: #e8b888;
+}
+.lexigo-sort-match-chip.lexigo-word-class--conj-subord,
+.lexigo-sort-match-drop.lexigo-word-class--conj-subord {
+  background: #e8d9c8;
+  border-color: #c4a888;
+}
+.lexigo-sort-match-chip.lexigo-word-class--preposition,
+.lexigo-sort-match-drop.lexigo-word-class--preposition {
+  background: #e4d9ff;
+  border-color: #b8a8e0;
+}
+.lexigo-sort-match-chip.lexigo-word-class--interjection,
+.lexigo-sort-match-drop.lexigo-word-class--interjection {
+  background: #e8e9ef;
+  border-color: #c3c6d4;
+}
+
+.lexigo-sort-match-chip:active:not(:disabled) {
+  cursor: grabbing;
+}
+
+.lexigo-sort-match-chip--selected {
+  border-color: #6161ff;
+  box-shadow: 0 0 0 2px rgba(97, 97, 255, 0.2);
+}
+
+.lexigo-sort-match-chip--dragging {
+  opacity: 0.55;
+}
+
+.lexigo-sort-match-chip--in-bin {
+  cursor: pointer;
+}
+
+.lexigo-sort-match-chip--ok {
+  border-color: #00c875;
+  background: #f0fff7;
+}
+
+.lexigo-sort-match-chip--ko {
+  border-color: #e2445c;
+  background: #fff5f6;
+}
+
+.lexigo-sort-match-bins {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.lexigo-sort-match-bin {
+  border: 1px dashed #c3c6d4;
+  border-radius: 10px;
+  background: #fafbfd;
+  padding: 12px;
+  min-height: 120px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.lexigo-sort-match-bin--drop,
+.lexigo-sort-match-bin--clickable:hover {
+  border-color: #6161ff;
+  background: #f5f5ff;
+}
+
+.lexigo-sort-match-bin-filled {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  flex: 1;
+  align-content: flex-start;
+}
+
+.lexigo-sort-match-pairs {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.lexigo-sort-match-pair-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.lexigo-sort-match-anchor {
+  font-size: 16px;
+  font-weight: 600;
+  color: #323338;
+}
+
+.lexigo-sort-match-drop {
+  appearance: none;
+  min-width: 88px;
+  min-height: 40px;
+  padding: 8px 10px;
+  border: 1px dashed #c3c6d4;
+  border-radius: 8px;
+  background: #fff;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 600;
+  color: #323338;
+}
+
+.lexigo-sort-match-drop--active,
+.lexigo-sort-match-drop--clickable:hover {
+  border-color: #6161ff;
+  background: #f5f5ff;
+}
+
+.lexigo-sort-match-drop--filled {
+  border-style: solid;
+  border-color: #6161ff;
+}
+
+.lexigo-sort-match-drop--selected {
+  box-shadow: 0 0 0 2px rgba(97, 97, 255, 0.25);
+}
+
+.lexigo-sort-match-drop--ok {
+  border-color: #00c875;
+  background: #f0fff7;
+}
+
+.lexigo-sort-match-drop--ko {
+  border-color: #e2445c;
+  background: #fff5f6;
+}
+
+.lexigo-sort-match-drop-hint {
+  color: #a1a4b0;
+  font-weight: 500;
+  font-size: 13px;
+}
+
+.lexigo-sort-match-table {
+  width: max-content;
+  max-width: 100%;
+  table-layout: auto;
+  border-collapse: collapse;
+  background: #fff;
+  border: 1px solid #e6e9ef;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.lexigo-sort-match-table th,
+.lexigo-sort-match-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #e6e9ef;
+  text-align: left;
+  vertical-align: middle;
+  width: 1%;
+  white-space: nowrap;
+}
+
+.lexigo-sort-match-table--with-context {
+  width: 100%;
+}
+
+.lexigo-sort-match-table .lexigo-sort-match-table-context {
+  width: auto;
+  max-width: 28rem;
+  white-space: normal;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #323338;
+}
+
+.lexigo-sort-match-table-phrase {
+  display: inline;
+}
+
+.lexigo-sort-match-drop--inline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: baseline;
+  box-sizing: border-box;
+  margin: 0 3px;
+  padding: 2px 10px;
+  height: auto;
+  min-height: 1.75rem;
+  font-size: 14px;
+  line-height: 1.3;
+  /* largeur fixée en inline via style (plus grande étiquette) */
+  max-width: none;
+}
+
+.lexigo-sort-match-table--inline-blanks .lexigo-sort-match-drop--inline {
+  width: auto;
+}
+
+.lexigo-sort-match-table .lexigo-sort-match-drop:not(.lexigo-sort-match-drop--inline) {
+  width: 100%;
+  min-width: 5.5rem;
+  box-sizing: border-box;
+}
+
+.lexigo-sort-match-table th {
+  background: #f6f7fb;
+  font-size: 13px;
+  color: #676879;
+  font-weight: 600;
+}
+
+.lexigo-sort-match-table tr:last-child td {
+  border-bottom: none;
+}
+
+@media (max-width: 640px) {
+  .lexigo-sort-match-bins {
+    grid-template-columns: 1fr;
+  }
+}
+
+.lexigo-textes-exercise.lexigo-conjugation-ref {
+  max-width: 44rem;
+}
+
+@media (max-width: 860px) {
+  .lexigo-textes-lesson-layout {
+    flex-direction: column;
+    gap: 8px;
+    padding: 0;
+  }
+
+  .lexigo-textes-lesson-nav {
+    flex: none;
+    width: 100%;
+    position: static;
+    padding: 8px 16px 0;
+  }
+
+  .lexigo-textes-lesson-layout > .lexigo-textes-lesson.lexigo-conjugation-ref {
+    max-width: none;
+  }
+}
+
+.lexigo-geometry-quiz-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-top: 4px;
+}
+
+.lexigo-geometry-quiz-item {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 0 0;
+  border-top: 1px solid #e6e9ef;
+}
+
+.lexigo-geometry-quiz-item:first-child {
+  border-top: none;
+  padding-top: 0;
+}
+
+.lexigo-geometry-quiz-item-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.lexigo-geometry-quiz-kind {
+  font-size: 12px;
+}
+
+.lexigo-geometry-quiz-choices {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.lexigo-geometry-quiz-feedback {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.lexigo-geometry-quiz-feedback--ok {
+  color: #00c875;
+}
+
+.lexigo-geometry-quiz-feedback--ko {
+  color: #e2445c;
+}
+
+.lexigo-geometry-quiz-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+  padding-top: 14px;
+  padding-bottom: 4px;
+  border-top: 1px solid #e6e9ef;
+}
+
+.lexigo-geometry-quiz-score {
+  font-size: 15px;
+  color: #323338;
+}
+
+.lexigo-geometry-gate {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid #e6e9ef;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lexigo-geometry-gate-title {
+  color: #1668dc;
+  font-size: 13px;
+  letter-spacing: 0.01em;
+}
+
+.lexigo-geometry-gate-actions {
+  margin-top: 4px;
+}
+
+.lexigo-geometry-figure {
+  margin: 14px 0 4px;
+  padding: 12px 14px 10px;
+  border-radius: 10px;
+  background: #f6f7fb;
+  border: 1px solid #e6e9ef;
+}
+
+.lexigo-geometry-figure-svg {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+  margin: 0 auto;
+  aspect-ratio: 16 / 10;
+}
+
+.lexigo-geometry-figure-caption {
+  margin: 8px 0 0;
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.4;
+  color: #676879;
 }
 

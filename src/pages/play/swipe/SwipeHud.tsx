@@ -2,19 +2,20 @@ import { Flex, Progress, Typography } from "antd";
 
 /**
  * Bandeau d'avancement utilisé entre deux sets (« 10 mots de plus ? ») et en bas du recap.
- * Affiche : set en cours / total + barre de progression des mots vus dans la liste.
+ * Affiche : set en cours / total + barre de progression dans la liste.
  */
 export type SwipeHudProps = {
   setIndex: number;
   setCount: number;
-  wordsCompleted: number;
+  /** Mots vus dans la liste (persistés + avancement live du set en cours). */
+  progressWords: number;
   playableCount: number;
   /** Sets déjà terminés dans la session (évite d’afficher le set suivant sur l’écran de fin de set). */
   completedSetCount?: number;
 };
 
-function swipeHudModel({ setIndex, setCount, wordsCompleted, playableCount, completedSetCount }: SwipeHudProps) {
-  const pct = playableCount > 0 ? Math.min(100, Math.round((wordsCompleted / playableCount) * 100)) : 0;
+function swipeHudModel({ setIndex, setCount, progressWords, playableCount, completedSetCount }: SwipeHudProps) {
+  const pct = playableCount > 0 ? Math.min(100, Math.round((progressWords / playableCount) * 100)) : 0;
   const setDisplay =
     completedSetCount !== undefined
       ? Math.min(Math.max(1, completedSetCount), setCount || 1)
@@ -25,7 +26,7 @@ function swipeHudModel({ setIndex, setCount, wordsCompleted, playableCount, comp
 }
 
 export function SwipeHudStatsRow(props: SwipeHudProps) {
-  const { setCount, wordsCompleted, playableCount } = props;
+  const { setCount, progressWords, playableCount } = props;
   const { setDisplay } = swipeHudModel(props);
   return (
     <Flex wrap="wrap" gap={12} align="center" justify="space-between">
@@ -33,7 +34,7 @@ export function SwipeHudStatsRow(props: SwipeHudProps) {
         Set {setDisplay}/{setCount || 1}
       </Typography.Text>
       <Typography.Text className="lexigo-play-swipe-hud-stat" type="secondary">
-        {wordsCompleted}/{playableCount} mots vus
+        {progressWords}/{playableCount} mots
       </Typography.Text>
     </Flex>
   );

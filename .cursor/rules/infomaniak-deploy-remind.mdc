@@ -1,0 +1,35 @@
+---
+description: After commit/push/PR/merge, say if Infomaniak Build or Start must change
+alwaysApply: true
+---
+
+# Infomaniak Build / Start — post-ship reminder
+
+After **every** successful **commit**, **push**, **PR create**, or **merge** handoff, check whether Infomaniak host commands / env need an update. **Say yes or no explicitly** in the reply (do not stay silent).
+
+Reference: `docs/deploiement-infomaniak.md`.
+
+## What counts as changed
+
+Any of these in the shipped diff (committed or about to merge):
+
+- New / renamed / removed **runtime** env keys (server `.env` / Start on Infomaniak) — Stripe, Supabase service role, `APP_URL`, `PORT`, webhook secrets, SMTP, etc.
+- New / renamed / removed **build** bake keys (`VITE_*` needed on Infomaniak **Build**, e.g. `VITE_SUPABASE_*`, `VITE_USE_HISTORY_ROUTER`, Stripe publishable key)
+- Change to production **Start** command (`npm run server`) or Node entry that Infomaniak must mirror
+- Change to production **Build** one-liner (e.g. `VITE_USE_HISTORY_ROUTER=1 npm run build`) that Infomaniak Build must mirror
+- Schema / migrate scripts that must be applied on the hosted Supabase before or with the release
+
+## What to tell the user
+
+| Situation | Say in chat |
+| --- | --- |
+| **Start env** changed | Paste the new `KEY=…` lines for Infomaniak **Start** / host `.env`, then **Restart** the Node app. Build alone will not load new Start env. |
+| **Only Start** (no client bake) | **Restart is enough** — no Infomaniak Build required unless client/`VITE_*` also changed. |
+| **Build / `VITE_*`** changed | Update Infomaniak **Build** command / bake env, then **Build** (and Restart if Start also changed). |
+| **Supabase migrate** required | Name the migration / `npm run migrate:*` and say to apply on the hosted project before relying on new columns. |
+| **Nothing** in the lists above | One short line: **No Infomaniak Build/Start change** for this ship. |
+
+## Do not
+
+- Skip the yes/no line after commit/push/PR/merge because “they already know”
+- Invent a different production Start/Build than `docs/deploiement-infomaniak.md` without updating that doc in the same change

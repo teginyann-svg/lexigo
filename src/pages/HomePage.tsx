@@ -2,10 +2,10 @@ import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import {
   App,
+  Breadcrumb,
   Button,
   Card,
   Empty,
-  Flex,
   Input,
   Modal,
   Popconfirm,
@@ -23,6 +23,7 @@ import {
   DeleteOutlined,
   DownloadOutlined,
   EditOutlined,
+  HomeOutlined,
   LinkOutlined,
   PlayCircleOutlined,
   PlusOutlined,
@@ -31,7 +32,11 @@ import {
 import type { ColumnsType } from "antd/es/table";
 import type { VocabList } from "../api/types";
 import { createList, deleteList, listLists, patchList } from "../api/lists";
-import { adminListEditPath } from "../routes/appPaths";
+import { LEXIGO_NAME, SKOLIA_NAME } from "../brand";
+import { ADMIN_HOME_PATH, USER_HOME_PATH, adminListEditPath } from "../routes/appPaths";
+import { AdminPlayLauncher } from "../components/AdminPlayLauncher";
+import { formatSchoolYearsDisplay } from "../schoolYears";
+import { filterAdminLists, splitAdminListsByRubrique } from "./admin/groupAdminLists";
 
 function downloadListAsJson(list: VocabList): void {
   const json = JSON.stringify(list, null, 2);
@@ -71,8 +76,17 @@ async function importListFromJson(file: File): Promise<VocabList> {
     description: typeof p.description === "string" ? p.description : "",
     subject: typeof p.subject === "string" ? p.subject : "",
     classe: typeof p.classe === "string" ? p.classe : "",
-    annee: typeof p.annee === "string" ? p.annee : "",
+    annee: Array.isArray(p.annee)
+      ? p.annee.map(String).join(",")
+      : typeof p.annee === "string"
+        ? p.annee
+        : "",
     niveau: typeof p.niveau === "string" ? p.niveau : "",
+    tracks: Array.isArray(p.tracks)
+      ? p.tracks.map(String).join(",")
+      : typeof p.tracks === "string"
+        ? p.tracks
+        : "",
     published: false,
     entries: Array.isArray(p.entries) ? p.entries : [],
   };
@@ -90,23 +104,14 @@ export function HomePage() {
   const [shareOpen, setShareOpen] = useState(false);
   const [shareUrl, setShareUrl] = useState("");
   const [listSearch, setListSearch] = useState("");
+  const [playLauncher, setPlayLauncher] = useState<{ id: string; title: string } | null>(null);
 
-  const filteredLists = useMemo(() => {
-    const qRaw = listSearch.trim();
-    if (!qRaw) return lists;
-    const normalize = (s: string) =>
-      s
-        .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "")
-        .toLowerCase();
-    const q = normalize(qRaw);
-    return lists.filter((l) => {
-      const hay = normalize(
-        `${l.title ?? ""} ${l.subject ?? ""} ${l.classe ?? ""} ${l.niveau ?? ""} ${l.annee ?? ""}`,
-      );
-      return hay.includes(q);
-    });
-  }, [lists, listSearch]);
+  const filteredLists = useMemo(() => filterAdminLists(lists, listSearch), [lists, listSearch]);
+
+  const { published: publishedLists, drafts: draftLists } = useMemo(
+    () => splitAdminListsByRubrique(filteredLists),
+    [filteredLists],
+  );
 
   useEffect(() => {
     void (async () => {
@@ -162,7 +167,7 @@ export function HomePage() {
         responsive: ["md"],
         sorter: (a, b) =>
           (a.annee ?? "").localeCompare(b.annee ?? "", "fr", { numeric: true, sensitivity: "base" }),
-        render: (_, row) => <Typography.Text>{row.annee || "—"}</Typography.Text>,
+        render: (_, row) => <Typography.Text>{formatSchoolYearsDisplay(row.annee)}</Typography.Text>,
       },
       {
         title: "Publié",
@@ -198,22 +203,19 @@ export function HomePage() {
               />
             </Tooltip>
             <Tooltip title="Voir les jeux créés" placement="bottom">
-              <Link
+              <Button
+                type="text"
                 className="lexigo-home-table-play-link"
-                to={
-                  row.published
-                    ? `/swipe/${encodeURIComponent(row.id)}`
-                    : adminListEditPath(row.id)
-                }
+                icon={<PlayCircleOutlined />}
                 aria-label="Voir les jeux créés"
                 onClick={() => {
                   if (!row.published) {
                     message.warning("Publie la liste avant de jouer.");
+                    return;
                   }
+                  setPlayLauncher({ id: row.id, title: row.title || "Sans titre" });
                 }}
-              >
-                <PlayCircleOutlined />
-              </Link>
+              />
             </Tooltip>
             <Tooltip title="Dupliquer" placement="bottom">
               <Button
@@ -229,6 +231,7 @@ export function HomePage() {
                       classe: row.classe,
                       annee: row.annee,
                       niveau: row.niveau,
+                      tracks: row.tracks,
                       published: false,
                       entries: row.entries,
                       correctionRules: row.correctionRules,
@@ -295,15 +298,33 @@ export function HomePage() {
   );
 
   return (
-    <div className="lexigo-page-wrap">
-      <Flex align="center" justify="space-between" gap={12} wrap>
-        <div>
+    <div className="lexigo-admin-catalog">
+      <Breadcrumb
+        className="lexigo-admin-catalog-breadcrumb"
+        items={[
+          {
+            title: (
+              <Link to={USER_HOME_PATH} aria-label="Accueil">
+                <HomeOutlined />
+              </Link>
+            ),
+          },
+          { title: <Link to={ADMIN_HOME_PATH}>{SKOLIA_NAME}</Link> },
+          { title: LEXIGO_NAME },
+          { title: <span className="lexigo-admin-catalog-breadcrumb-current">Listes</span> },
+        ]}
+      />
+
+      <header className="lexigo-admin-catalog-header">
+        <div className="lexigo-admin-catalog-header-text">
           <Typography.Title level={2} style={{ margin: 0 }}>
-            Vocabulaires disponibles
+            {LEXIGO_NAME}
           </Typography.Title>
-          <Typography.Text type="secondary">Créez une liste puis importez vos mots (texte ou images).</Typography.Text>
+          <Typography.Text type="secondary">
+            Listes de vocabulaire — créez, importez et publiez pour le module {LEXIGO_NAME}.
+          </Typography.Text>
         </div>
-        <Space wrap>
+        <Space wrap className="lexigo-admin-catalog-actions">
           <Upload
             accept=".json,application/json"
             maxCount={1}
@@ -349,37 +370,89 @@ export function HomePage() {
             Nouvelle liste
           </Button>
         </Space>
-      </Flex>
+      </header>
 
-      <Card
-        className="lexigo-card lexigo-home-table-wrap"
-        style={{ marginTop: 16 }}
-        title={lists.length > 0 ? `${filteredLists.length} / ${lists.length}` : null}
-        extra={
-          lists.length > 0 ? (
-            <Input.Search
-              allowClear
-              placeholder="Rechercher (titre, matière, niveau, année…)"
-              value={listSearch}
-              onChange={(e) => setListSearch(e.target.value)}
-              style={{ width: 320, maxWidth: "100%" }}
-            />
-          ) : null
-        }
-      >
-        {!busy && lists.length === 0 ? (
-          <Empty />
-        ) : (
-          <Table<VocabList>
-            rowKey="id"
-            loading={busy}
-            dataSource={filteredLists}
-            columns={columns}
-            pagination={{ pageSize: 10 }}
-            scroll={{ x: 860 }}
+      {lists.length > 0 ? (
+        <div className="lexigo-admin-catalog-toolbar">
+          <Input.Search
+            allowClear
+            placeholder="Rechercher (titre, matière, niveau, année…)"
+            value={listSearch}
+            onChange={(e) => setListSearch(e.target.value)}
+            className="lexigo-admin-catalog-search"
           />
-        )}
-      </Card>
+          <Typography.Text type="secondary" className="lexigo-admin-catalog-count">
+            {filteredLists.length} / {lists.length} liste{lists.length > 1 ? "s" : ""}
+          </Typography.Text>
+        </div>
+      ) : null}
+
+      {!busy && lists.length === 0 ? (
+        <Card className="lexigo-card lexigo-admin-catalog-section-card" bordered={false}>
+          <Empty description="Aucune liste. Créez-en une ou importez un fichier JSON." />
+        </Card>
+      ) : (
+        <>
+          <section className="lexigo-admin-catalog-section" aria-labelledby="lexigo-admin-published-heading">
+            <div className="lexigo-admin-catalog-section-head">
+              <Typography.Title level={4} id="lexigo-admin-published-heading" style={{ margin: 0 }}>
+                Publiées
+              </Typography.Title>
+              <Tag color="success">{publishedLists.length}</Tag>
+            </div>
+            <Card className="lexigo-card lexigo-admin-catalog-section-card lexigo-home-table-wrap" bordered={false}>
+              {publishedLists.length === 0 ? (
+                <Empty
+                  image={Empty.PRESENTED_IMAGE_SIMPLE}
+                  description="Aucune liste publiée pour l’instant."
+                />
+              ) : (
+                <Table<VocabList>
+                  rowKey="id"
+                  loading={busy}
+                  dataSource={publishedLists}
+                  columns={columns}
+                  pagination={{ pageSize: 10, hideOnSinglePage: true }}
+                  scroll={{ x: 860 }}
+                />
+              )}
+            </Card>
+          </section>
+
+          <section className="lexigo-admin-catalog-section" aria-labelledby="lexigo-admin-drafts-heading">
+            <div className="lexigo-admin-catalog-section-head">
+              <Typography.Title level={4} id="lexigo-admin-drafts-heading" style={{ margin: 0 }}>
+                Brouillons
+              </Typography.Title>
+              <Tag>{draftLists.length}</Tag>
+            </div>
+            <Card className="lexigo-card lexigo-admin-catalog-section-card lexigo-home-table-wrap" bordered={false}>
+              {draftLists.length === 0 ? (
+                <Empty
+                  image={Empty.PRESENTED_IMAGE_SIMPLE}
+                  description="Aucun brouillon — toutes les listes sont publiées."
+                />
+              ) : (
+                <Table<VocabList>
+                  rowKey="id"
+                  loading={busy}
+                  dataSource={draftLists}
+                  columns={columns}
+                  pagination={{ pageSize: 10, hideOnSinglePage: true }}
+                  scroll={{ x: 860 }}
+                />
+              )}
+            </Card>
+          </section>
+        </>
+      )}
+
+      <AdminPlayLauncher
+        listId={playLauncher?.id ?? ""}
+        listTitle={playLauncher?.title ?? ""}
+        open={Boolean(playLauncher)}
+        onClose={() => setPlayLauncher(null)}
+      />
 
       <Modal
         title="Partager le lien"

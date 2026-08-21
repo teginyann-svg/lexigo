@@ -11,8 +11,8 @@ export function isGameOnlyBuild(): boolean {
 
 /**
  * Routes dans le fragment (`/#/play/…`) au lieu du chemin (`/play/…`).
- * - **Production** (`vite build`) : **HashRouter par défaut** (WordPress / statique sans réécriture SPA).
- * - **`VITE_USE_HISTORY_ROUTER=1`** : forcer **BrowserRouter** (Netlify / nginx avec fallback `index.html`).
+ * - **Production** (`vite build`) : **HashRouter par défaut** sauf si `VITE_USE_HISTORY_ROUTER=1` (skolia.ch / nginx).
+ * - **`VITE_USE_HISTORY_ROUTER=1`** : **BrowserRouter** — URLs `/app`, `/math/fusee`, …
  * - **`VITE_USE_HASH_ROUTER=1`** : forcer le hash (redondant en prod ; utile si tu overrides le défaut).
  * - **Dev** (`vite`) : toujours **BrowserRouter** sauf si `VITE_USE_HASH_ROUTER` est activé pour tester le hash.
  */

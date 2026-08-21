@@ -1,5 +1,6 @@
 import React from "react";
 import { Alert, Button } from "antd";
+import { SKOLIA_NAME } from "./brand";
 import { isChunkLoadError } from "./lazyWithRetry";
 
 export class ErrorBoundary extends React.Component<
@@ -31,7 +32,7 @@ export class ErrorBoundary extends React.Component<
               <div>
                 <div style={{ marginBottom: 8 }}>
                   {staleChunk
-                    ? "Une nouvelle version de LexiGo est en ligne. Recharge la page pour continuer."
+                    ? `Une nouvelle version de ${SKOLIA_NAME} est en ligne. Recharge la page pour continuer.`
                     : message}
                 </div>
                 {staleChunk ? (

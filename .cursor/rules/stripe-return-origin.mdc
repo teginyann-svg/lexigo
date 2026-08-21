@@ -1,0 +1,44 @@
+---
+description: Stripe Checkout/Portal returns must keep the user on a session-safe origin
+alwaysApply: true
+---
+
+# Stripe return URLs (do not regress)
+
+**User lock (from Bassbird, adapted for Skolia):** Every return from Stripe back into the app should land on an origin that keeps the Supabase session. Auth lives in **per-origin** `localStorage` — sending Checkout from `localhost:5173` and returning to another port/host drops the session and can look like a logged-out or blank parent shell.
+
+## Current Lexigo implementation
+
+- App base URL helper: `getAppUrl()` in `server/src/lib/stripeConfig.ts` (`APP_URL`, default `http://localhost:5173`).
+- Checkout / portal URLs are built in `server/src/services/stripeService.ts`:
+  - success → `${appUrl}/app?checkout=success`
+  - cancel → `${appUrl}/app?checkout=canceled`
+  - portal return → `${getAppUrl()}/app`
+- Production: `APP_URL=https://skolia.ch` (see `docs/deploiement-infomaniak.md`).
+
+## Required behavior when touching billing
+
+- Prefer request **`Origin`** / **`Referer`** (when safe: localhost or host matches `APP_URL`) over a hard-coded wrong port — same idea as Bassbird’s `stripeReturnUrl`.
+- If you introduce a shared helper, put it next to Stripe server code and route **all** Checkout/Portal returns through it — do not invent a second builder.
+- Do not hard-code only `localhost:4173` (or another preview port) for returns while the user opened Checkout from **5173**.
+- Do not invent a different production host without updating deploy docs and `APP_URL`.
+
+```ts
+// ❌ BAD — always a mismatched hard-coded port
+success_url: "http://localhost:4173/app?checkout=success"
+
+// ✅ GOOD — APP_URL / request origin aligned with where the SPA runs
+success_url: `${appUrl}/app?checkout=success`
+```
+
+## Destinations (keep unless product asks otherwise)
+
+| Flow | Path |
+| --- | --- |
+| Checkout success | `/app?checkout=success` |
+| Checkout cancel | `/app?checkout=canceled` |
+| Customer Portal return | `/app` |
+
+## Before handoff
+
+When touching Stripe sessions: confirm success/cancel/return URLs stay session-safe; smoke parent `/app` after a test checkout return.

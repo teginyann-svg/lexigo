@@ -9,5 +9,9 @@ interface ImportMetaEnv {
   readonly VITE_USE_HASH_ROUTER?: string;
   /** `1` / `true` : **BrowserRouter** en prod (URLs `/play/…`) — pour hébergeurs avec réécriture SPA. */
   readonly VITE_USE_HISTORY_ROUTER?: string;
+  readonly VITE_SUPABASE_URL?: string;
+  readonly VITE_SUPABASE_PUBLISHABLE_KEY?: string;
+  readonly VITE_SUPABASE_ANON_KEY?: string;
+  readonly VITE_STRIPE_PUBLISHABLE_KEY?: string;
 }
 

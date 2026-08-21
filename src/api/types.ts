@@ -4,6 +4,8 @@ export type VocabEntry = {
   forms?: string;
   translation: string;
   enabled?: boolean;
+  /** Filière(s) explicites — « VG », « VP » ou « VG,VP ». Vide = hérite de la liste. */
+  tracks?: string;
 };
 
 export type CorrectionRules = {
@@ -23,8 +25,7 @@ export type VocabList = {
   subject: string;
   classe: string;
   /**
-   * Année (niveau scolaire) — valeurs au format "6", "7", "8", "9", "10", "11".
-   * Stocké comme string pour rester cohérent avec `classe` / `subject` côté form.
+   * Année(s) Harmos — une valeur ("9") ou plusieurs séparées par virgule ("6,8,9", "Gymnase").
    */
   annee: string;
   /**
@@ -32,6 +33,8 @@ export type VocabList = {
    * Stocké comme string libre pour permettre d'autres valeurs si nécessaire.
    */
   niveau: string;
+  /** Filière(s) par défaut pour les entrées — « VG », « VP » ou « VG,VP ». Vide = les deux. */
+  tracks?: string;
   published: boolean;
   correctionRules: CorrectionRules;
   entries: VocabEntry[];
@@ -39,5 +42,8 @@ export type VocabList = {
   updatedAt: number;
 };
 
-export type PlayVocabList = Pick<VocabList, "id" | "title" | "subject" | "correctionRules" | "entries">;
+export type PlayVocabList = Pick<
+  VocabList,
+  "id" | "title" | "subject" | "tracks" | "correctionRules" | "entries"
+>;
 

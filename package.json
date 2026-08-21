@@ -17,7 +17,11 @@
     "server:dev": "tsx watch server/src/index.ts",
     "server": "tsx server/src/index.ts",
     "export:desktop": "node scripts/export-desktop.mjs",
-    "sync:hardcoded-lists": "node scripts/sync-hardcoded-lists.mjs"
+    "sync:hardcoded-lists": "node scripts/sync-hardcoded-lists.mjs",
+    "verify:supabase": "node scripts/verify-supabase-schema.mjs",
+    "set-super-admin": "node scripts/set-super-admin.mjs",
+    "migrate:lists-to-db": "node scripts/migrate-lists-to-db.mjs",
+    "migrate:004-tracks": "node scripts/migrate-004-tracks.mjs"
   },
   "keywords": [],
   "author": "",
@@ -27,13 +31,17 @@
     "@ant-design/icons": "^6.0.0",
     "@fastify/cors": "^11.2.0",
     "@fastify/multipart": "^9.2.1",
+    "@supabase/supabase-js": "^2.106.2",
     "antd": "^5.27.1",
+    "conjugation-fr": "^0.3.4",
     "dotenv": "^17.2.1",
     "fastify": "^5.8.5",
+    "msedge-tts": "^2.0.7",
     "pdf-parse": "^2.4.5",
     "react": "^19.2.6",
     "react-dom": "^19.2.6",
     "react-router-dom": "^7.15.0",
+    "stripe": "^22.2.0",
     "zod": "^4.4.3"
   },
   "devDependencies": {

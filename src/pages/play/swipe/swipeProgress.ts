@@ -7,11 +7,13 @@
  *    set est terminé avec succès (tous les mots du set finalement connus).
  */
 
+import { LOCAL_STORAGE_KEYS } from "../../../auth/localPlayData";
+
 /** Facteur d'affichage / session pour les gains et pertes Swipe (+1 → +100, etc.). */
 export const SWIPE_XP_MULTIPLIER = 100;
 
-const STORAGE_KEY = "lexigo-swipe-progress";
-const LEGACY_STORAGE_KEY = "lexigo-apword-progress";
+const STORAGE_KEY = LOCAL_STORAGE_KEYS.swipeProgress;
+const LEGACY_STORAGE_KEY = LOCAL_STORAGE_KEYS.swipeProgressLegacy;
 
 export type SwipeListProgress = {
   /** Nombre de mots déjà validés dans la liste (avance par sets de SWIPE_SET_SIZE). */
@@ -89,12 +91,59 @@ export function getListFirstAttemptMissed(progress: SwipeProgress, listId: strin
   return listEntry(progress, listId).firstAttemptMissed ?? 0;
 }
 
-export function saveSwipeProgress(progress: SwipeProgress): void {
+export function parseSwipeListProgress(raw: unknown): SwipeListProgress {
+  return sanitizeListProgress(raw);
+}
+
+function hasListProgressData(entry: SwipeListProgress): boolean {
+  return (
+    entry.wordsCompleted > 0 ||
+    (entry.firstAttemptKnown ?? 0) > 0 ||
+    (entry.firstAttemptMissed ?? 0) > 0
+  );
+}
+
+/** Progression locale d'une liste (avant migration serveur). */
+export function loadLocalListProgress(listId: string): SwipeListProgress | null {
+  const entry = listEntry(loadSwipeProgress(), listId);
+  return hasListProgressData(entry) ? entry : null;
+}
+
+/** Retire une liste du cache local après migration serveur. */
+export function removeLocalListProgress(listId: string): void {
+  const progress = loadSwipeProgress();
+  if (!(listId in progress.lists)) return;
+  const lists = { ...progress.lists };
+  delete lists[listId];
+  saveSwipeProgressLocal({ lists });
+}
+
+type RemoteListSaveFn = (listId: string, listProgress: SwipeListProgress) => void;
+let remoteListSave: RemoteListSaveFn | null = null;
+
+/** Active la persistance serveur (session enfant) — debounce côté appelant. */
+export function setSwipeRemoteListSave(fn: RemoteListSaveFn | null): void {
+  remoteListSave = fn;
+}
+
+function saveSwipeProgressLocal(progress: SwipeProgress): void {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
   } catch {
-    // localStorage indisponible — sans incidence (la session courante reste fonctionnelle).
+    // localStorage indisponible
   }
+}
+
+function commitProgress(progress: SwipeProgress, changedListId: string): void {
+  if (remoteListSave) {
+    remoteListSave(changedListId, listEntry(progress, changedListId));
+    return;
+  }
+  saveSwipeProgressLocal(progress);
+}
+
+export function saveSwipeProgress(progress: SwipeProgress): void {
+  saveSwipeProgressLocal(progress);
 }
 
 /** Avance la progression d'une liste de `wordsAdded` mots et persiste. */
@@ -112,7 +161,7 @@ export function advanceListProgress(
       [listId]: { ...prev, wordsCompleted: prev.wordsCompleted + wordsAdded },
     },
   };
-  saveSwipeProgress(next);
+  commitProgress(next, listId);
   return next;
 }
 
@@ -136,7 +185,7 @@ export function appendSetFirstAttemptStats(
       },
     },
   };
-  saveSwipeProgress(next);
+  commitProgress(next, listId);
   return next;
 }
 
@@ -160,7 +209,7 @@ export function retreatSetFirstAttemptStats(
       },
     },
   };
-  saveSwipeProgress(next);
+  commitProgress(next, listId);
   return next;
 }
 
@@ -179,7 +228,27 @@ export function retreatListProgress(
       [listId]: { ...prev, wordsCompleted: Math.max(0, prev.wordsCompleted - wordsToRetreat) },
     },
   };
-  saveSwipeProgress(next);
+  commitProgress(next, listId);
+  return next;
+}
+
+/**
+ * Persiste un set interrompu (sortie volontaire en cours de partie).
+ * Avance `wordsCompleted` du nombre de mots déjà vus (1ʳᵉ tentative enregistrée)
+ * et cumule les stats de 1ʳᵉ tentative correspondantes.
+ */
+export function persistPartialSetProgress(
+  progress: SwipeProgress,
+  listId: string,
+  setWordIds: readonly string[],
+  firstAttempt: Readonly<Record<string, boolean>>,
+): SwipeProgress {
+  const seenIds = setWordIds.filter((id) => id in firstAttempt);
+  if (seenIds.length === 0) return progress;
+  const known = seenIds.filter((id) => firstAttempt[id]).length;
+  const missed = seenIds.length - known;
+  let next = advanceListProgress(progress, listId, seenIds.length);
+  next = appendSetFirstAttemptStats(next, listId, known, missed);
   return next;
 }
 
@@ -192,7 +261,7 @@ export function resetListProgress(progress: SwipeProgress, listId: string): Swip
       [listId]: { wordsCompleted: 0, firstAttemptKnown: 0, firstAttemptMissed: 0 },
     },
   };
-  saveSwipeProgress(next);
+  commitProgress(next, listId);
   return next;
 }
 

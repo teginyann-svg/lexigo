@@ -1,0 +1,63 @@
+---
+description: Canonical pattern for in-page help (?) buttons and popovers
+alwaysApply: true
+---
+
+# Help button presentation
+
+When adding “how to use” / contextual help next to a page or module title, follow this pattern (do not invent a tag, badge, or long lead paragraph instead).
+
+## Placement
+
+- Put the control **inside** the page/module `Typography.Title`, wrapped in `<span className="lexigo-title-help-slot">`, immediately after the title text.
+- Layout: **inline** after the last character (including when the H2 wraps), with a space (`margin-left` on the slot). The slot uses `inline-flex` + `height: 1lh` + `align-items: center` so the `?` stays **vertically centered** on that line.
+- Do **not** replace the title with help copy; keep a short `?` affordance only.
+- **Exercices** : ne **jamais** afficher `quiz.intro` / consignes générales en sous-titre sous le titre. Ces textes vont **uniquement** dans le popover `?` (lead + étapes). Le titre seul + `?` suffisent dans le header.
+
+## Control
+
+- Ant Design: `Popover` (`trigger="click"`, `placement="bottomLeft"`) wrapping a `Button` `type="text"`.
+- Icon: `QuestionCircleOutlined` only (no “Aide” / “Conjugaison” tag as the trigger).
+- Size: larger than default icon buttons — about **36×36** hit target, icon ~**22px**, so it reads next to an H2.
+- `aria-label` describing the help (e.g. `Comment utiliser Verbox`).
+- Color: brand / module accent (Verbox: Daybreak Blue); soft accent background on hover.
+
+## Popover content
+
+- Clear title: `Comment utiliser …`.
+- Short numbered steps (about **3**), plain French, one idea per line.
+- No fluff; examples in `<em>` when useful (e.g. verb samples).
+- Keep the body narrow (~260–300px).
+
+### Controls / shortcuts (canonical — use everywhere)
+
+When the module has **buttons, icons, or keyboard shortcuts**, present them as a **card list** inside the help — same presentation as Dictées. Do **not** bury controls only in prose.
+
+Each row:
+
+1. **Icon chip** (soft brand tint, ~28×28) with the real UI icon
+2. **Label** (`strong` title; optional secondary line)
+3. **Shortcut** on the right as `<kbd>` when there is one (omit the slot if none)
+
+Markup / styles reference (reuse — do not invent a parallel layout):
+
+- Wrapper: `.lexigo-conjugation-help.lexigo-help`
+- List: `.lexigo-help-controls`, chip `.lexigo-help-chip`, text `.lexigo-help-control-text`, keys `.lexigo-help-keys`
+- Examples: `DictationView`, `ConjugationReferenceView`, `ConjugationPracticeView`, `ConjugationClozeView`
+- CSS: `src/styles/global.css`
+
+Panel: light gray surround (`#F6F7FB`), white rows, thin border, compact gap. Icons match the real controls (settings cog, play, sound, arrows, search, etc.).
+
+## Keep help in sync (required)
+
+Whenever you change a module’s **flow, modalities, settings, shortcuts, or user-facing steps**, update that module’s help `Popover` **in the same change**. Do not ship UX that the `?` still describes incorrectly.
+
+- Grep `Comment utiliser` / `lexigo-conjugation-help` / `lexigo-help-controls` for the module you touched.
+- Steps and control rows must match what the student can actually do now.
+- Prefer ~3 steps; put controls in the card list, not a long paragraph.
+
+## Reference
+
+- Trigger / title row: `src/pages/user/ConjugationReferenceView.tsx`
+- Controls card list: `.lexigo-help-*` in `src/styles/global.css` (any module help above)
+- Styles: `.lexigo-conjugation-help-btn`, `.lexigo-conjugation-help` in `src/styles/global.css`

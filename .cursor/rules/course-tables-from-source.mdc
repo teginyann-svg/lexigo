@@ -1,0 +1,21 @@
+---
+description: Reproduire les tableaux markdown des cours Français en CourseLessonTable
+globs: src/francais/**/*
+alwaysApply: false
+---
+
+# Tableaux des cours Français
+
+Quand l’utilisateur fournit un **cours** (Grammaire, L’écrit, etc.) qui contient un tableau Markdown (`| … |`), **le reproduire** dans le curriculum avec `table: { headers, rows }` et le composant partagé `CourseLessonTableView`.
+
+## Faire
+
+- Convertir chaque tableau du texte source en `CourseLessonTable` (`src/francais/courseLessonTable.ts`).
+- Garder les mêmes colonnes et lignes (emphase `**…**` autorisée dans les cellules).
+- Rendre via `CourseLessonTableView` (déjà branché dans `GrammaireLessonView` / `TextesLessonView`).
+- Ne pas remplacer un tableau par une liste à puces « équivalente ».
+
+## Ne pas faire
+
+- Ignorer un tableau du brief « pour plus tard ».
+- Inventer un second système de tableau parallèle (Ant Table ad hoc, HTML inline hors `CourseLessonTableView`).

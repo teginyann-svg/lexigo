@@ -1,0 +1,43 @@
+---
+description: Treat user corrections as lasting preferences — reuse them next time
+alwaysApply: true
+---
+
+# Learn from corrections
+
+When the user corrects or redirects the agent (copy, UX, pedagogy, data, structure), treat that as a **durable preference**, not a one-off fix.
+
+## Do
+
+- **Apply the same standard** on the next similar task without waiting to be told again.
+- **Generalize** the correction: name the pattern (e.g. “Défi-only changes stay out of flashcards”, “tracks filter catalog + play the same way”, “card action bands mirror vertical inset”).
+- **Check siblings** in the same feature family for the same issue before handoff.
+- **Propose or update a focused `.cursor/rules` entry** when the correction is clearly a long-lived product rule and the user has not already forbidden docs/rules churn.
+
+## Do not
+
+- Reintroduce a pattern the user already rejected in this project (same session or prior threads when context is available).
+- Treat a correction as “only this file” when the ask was clearly about product behavior.
+- Ask the user to re-state a preference they already corrected unless requirements truly conflict.
+
+## Examples (Lexigo / Skolia)
+
+| Correction | Carry forward |
+| --- | --- |
+| Défi-only work | Edit `PlayDefiPage` / défi wiring; do **not** change `PlayFlashcardsPage` unless asked (`lexilogo-play-defi-scope.mdc`) |
+| Filières VG1 / VG2 / VP | One track model (`src/tracks.ts`); filter catalog + play consistently; don’t invent a parallel track enum |
+| Card body layout (play) | Section groups with clear spacing; last action band mirrors top/bottom inset (`lexilogo-ui-style-vibe.mdc`) |
+| “Sauvegarde” | Update README + CHANGELOG when behavior changed — not only code |
+| Regression / cassure | Ask whether to remove, revert, or continue — don’t silently delete the change (`lexilogo-engineering-behavior.mdc`) |
+| Help / “?” next to title | Title-row `Popover` + large `QuestionCircleOutlined` text button; short numbered steps — not a tag or lead blurb (`help-button-presentation.mdc`) |
+| Help `?` placement | Inline just after the last character of the (wrapping) title, with a space — not flex-aligned to the right of the whole H2 block |
+| Aide toujours synchro | Dès qu’un flux / réglage / raccourci change, mettre à jour le popover `Comment utiliser …` du module dans le même diff |
+| Exercices — pas d’intro sous le titre | Consignes / `quiz.intro` uniquement dans le `?`, jamais en paragraphe secondaire sous le H2 (`help-button-presentation.mdc`) |
+| Help popover contrôles | Présenter icônes / raccourcis en **liste de cartes** (chip + libellé + `kbd`) comme Dictées — partout (`help-button-presentation.mdc`) |
+| Conjugaison FR levels | Hub + Verbox modules available for **all** classes 6ème–11ème — do not gate Français conjugaison by year |
+| Verbox Phrases glossaire | New classic excerpts: difficulty (lexique + structure) + glossary only for rare words/verbs with `*` (`verbox-phrases-glossary.mdc`) |
+| Dictées / Orthographe | Hub Orthographe + Dictées: **20 textes/année** + word caps + vocab par âge (`classeKeys`, pools facile/moyen/9/10–11); no « ta classe » |
+| Dictées — pas de filler | Ne jamais allonger un texte avec des phrases hors récit (« Les enfants écoutent… », « Le récit reste clair… ») — seulement la suite de l’histoire |
+| Correction langagière | Module complet `CorrectionRules` + `answerGrading` (listes / Dictées) — réutiliser tel quel, ne pas inventer un sous-ensemble parallèle (`language-correction-module.mdc`) |
+| Grammaire CH | Compléments de verbe : **CVD** / **CVI** (pas COD / COI) — `swiss-grammar-terms.mdc` |
+| Tableaux de cours | Si le brief a un tableau Markdown, le reproduire avec `table` + `CourseLessonTableView` — `course-tables-from-source.mdc` |

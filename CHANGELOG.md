@@ -8,6 +8,42 @@ Format: `MAJOR.MINOR.PATCH` (SemVer).
 
 ### Added
 
+- **Shell Cours** : 3 sélecteurs header Classe / Groupe / Matière qui filtrent le sider (modules) ; sync search params (`UserAppShell`, `buildSiderModuleItems`).
+- **Français** : sider **Grammaire** / **Orthographe** / **Conjugaison** / **Vocabulaire** / **L'écrit** (6ème–11ème) ; Grammaire 9ème **Types et formes de phrases**, **Forme active / passive** ; L'écrit **Les genres de texte** (toutes années) + 9ème **Auteur / narrateur**, **Situation d’énonciation**, **Énoncé ancré**, **Registres de langue**, **Le roman** (incipit, débuts, clôture) avec exercices.
+- **Géométrie** (Mathématiques, **tous niveaux 6ème–11ème**) : hub `?view=geometrie` → chapitre **Figures géométriques planes** (`?view=geometrie-figures`) → **Cours** (`?view=geometrie-cours&lecon=…`) — 6 leçons (point/droite, angles, triangles, quadrilatères, cercle, polygones) ; figures SVG déclaratives (`src/math/geometry/draw/`, `figuresPlanesFigures.ts`) ; question de compréhension après chaque étape (déblocage) + QCM final (`figuresPlanesQuiz.ts`).
+- **Conjugaison** (Français, **tous niveaux 6ème–11ème**) : hub `?view=conjugaison` → **Verbox**, **Verbox Entraînement**, **Verbox Phrases** (extraits classiques à trous) ; API `/api/conjugation/*`.
+- **Orthographe** (Français, **tous niveaux 6ème–11ème**) : hub `?view=orthographe` → **Dictées** (`?view=dictees`) — textes classiques par année + glossaire mots rares (`*`), TTS **Microsoft Edge** (voix neurales FR), correction par mots avec phase de correction forcée.
+- **Palette Figma Colors** : familles nommées + rangs 1–10 (`src/styles/figmaPalette.ts`, CSS `--palette-*`) ; page dev `/dev/palette`.
+- **Hub tables de multiplication** (`?view=multiplication`) : cartes **Calculy** et **Space Quest** avec mascottes ; parcours par classe (`src/math/multiplicationCourse.ts`, `src/gameCatalog.ts`).
+- **Calculy** : landing hero (`?view=calculy`) → catalogue Fabrique (`?view=fabrique`) ; jeu **Fabrique** (`/math/fabrique`) — observation, construction, quiz ; API progression `fabrique-tables` ; assets `public/calculy/`.
+- **Space Quest** : landing hero (`?view=space-quest`) → catalogue missions (`?view=fusee`) → landing mission (`/math/fusee`) → jeu (`&play=1`) ; cockpit HUD, viewport voyage, énergie, ceinture d’astéroïdes, atterrissage ; assets `public/space-quest/`.
+- **Auth parent** : mot de passe oublié / réinitialisation (`/login/forgot`, `/login/reset-password`) ; doc [`docs/integration-espace-parent-skolia.md`](docs/integration-espace-parent-skolia.md).
+- **Rôles** : super-admin (`003_super_admin_role.sql`, `npm run set-super-admin`) ; accès jeu depuis le profil parent.
+- **Dev** : page **`/dev/screens`** — catalogue de liens vers les écrans (cours, hubs, jeux, parent).
+- **Vocabulaire** : sélecteur de mode (**Défi** / **Swipe**) sur le catalogue (`VocabGameModePicker`).
+- **Skolia / skolia.ch** : marque (`src/brand.ts`), logo, footers ; docs déploiement [`docs/deploiement-infomaniak.md`](docs/deploiement-infomaniak.md) et pas-à-pas [`docs/guide-pas-a-pas-skolia-ch.md`](docs/guide-pas-a-pas-skolia-ch.md).
+- **Parcours enfant** : sélection profil + PIN (`/child/select`, `/child/pin`) ; session enfant signée (`childSessionToken`) ; catalogue jouable filtré par année / matières ; sync foyer parent (`householdStorage`, `HouseholdSync`).
+- **Progression serveur** : API **`GET` / `PUT /api/progress`** (Swipe + Défi) ; table `lexigo_progress` ; repli `localStorage` si hors session enfant.
+- **Stripe (étape 8)** : checkout + portail client ; webhook `POST /api/webhooks/stripe` ; section facturation parent (`ParentBillingSection`) ; essai 14 j.
+- **Paywall strict (étape 9)** : garde `RequirePlayAccess` sur `/defi` et `/swipe` ; middleware `enforcePlayAccess` ; pages `/app/subscribe` et `PlayPaywallScreen` ; bannière essai `TrialBanner`.
+- **Dashboard parent (étape 10)** : **`GET /api/me/dashboard`** — listes jouées, dernière activité, badge « A révisé cette semaine », % maîtrise Swipe ; cartes `ChildDashboardCard` sur `/app`.
+- **Fusée Multiplication** : jeu maths (`/math/fusee`), logique `src/math/fusee/`, progression serveur (`skolia_game_progress`, migration `002_skolia_game_progress.sql`).
+- **Connexion parent** : case « Mémoriser sur cet appareil » — email + mot de passe en `localStorage` pour préremplir `/login` (dev / usage perso).
+- **Catalogue parent** : **`GET /api/me/children/:id/available-lists`** ; aperçu lecture seule (`ChildAvailableListsSection`).
+
+### Changed
+
+- **Catalogues maths** : en-tête titre + tag sur une ligne (tag à droite) ; retrait du libellé de classe redondant sous le titre.
+- **Hub multiplication** : mascottes Calculy / fusée alignées en hauteur (`112px`) sur les cartes.
+- **Fusée / Space Quest** : refonte gameplay (paliers d’altitude, évaluation de mission, cache progression) ; dashboard cockpit à la place de l’ancienne carte simple.
+- **README** : recentré Skolia / skolia.ch, hub multiplication, scripts prod, lien guides déploiement.
+- **TrialBanner** : rappels in-app J-3 / J-1 (alerte + lien abonnement) ; emails automatiques non branchés (optionnel MVP).
+
+- **Plateforme parents (MVP, étapes 0–4)** : schéma PostgreSQL Supabase (`profiles`, `children`, `student_profiles`, `lexigo_lists`, `child_list_assignments`, `lexigo_progress`) — migration `supabase/migrations/001_lexigo_platform_schema.sql` ; scripts **`npm run verify:supabase`**, **`npm run migrate:lists-to-db`**.
+- **Store listes (Supabase)** : backend Supabase par défaut si `SUPABASE_SERVICE_ROLE_KEY` (`supabaseListStore.ts`), fallback JSON (`LEXIGO_USE_JSON_STORE=1`) ; log `storeMode: supabase|json` au démarrage API.
+- **Auth parent** : client Supabase (`src/lib/supabaseClient.ts`) ; pages **`/login`**, **`/signup`**, espace protégé **`/app`** ; middleware JWT serveur (`requireAuth`) ; API **`GET /api/me`**.
+- **Profils enfants** : pages **`/app/children`**, **`/app/children/new`** ; API **`POST` / `GET` / `PATCH /api/me/children`** ; PIN hashé côté serveur (scrypt + sel, jamais en clair en DB) ; max **3 enfants actifs** ; démarrage essai 14 j (`trial_started_at`, statut **`trialing`**) au premier enfant créé.
+- **Docs MVP parents** : `docs/guide-implementation-mvp-parents.md`, `docs/etape-0-comptes-et-outils.md`, `docs/monetisation-plateforme-lexigo.md` (+ export HTML/PDF).
 - **Swipe — résumé** : bouton **Refaire tous les mots manqués** ; progression persistée **`firstAttemptKnown` / `firstAttemptMissed`** par liste (cumul sur tous les sets).
 - **Swipe — fin de set** : écran intermédiaire (Figma) — `SwipeSetIntermediaryResults`, cerveaux **+ / −**, rétention **% (n/n)** ; grille **barre + carte + brain-state** (jauge = hauteur de la carte).
 - **Swipe — HUD** : **Set X/Y** et **mots vus** au-dessus de la barre de progression sur toutes les phases (`SwipeHudStatsRow`).
@@ -36,6 +72,8 @@ Format: `MAJOR.MINOR.PATCH` (SemVer).
 
 ### Changed
 
+- **Backend listes** : routes `lists` / `playLists` async via facade `listStore.ts` (JSON ou Supabase).
+- **`.env.example`** : variables Supabase (`VITE_SUPABASE_*`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`).
 - **Fonds jeu** (ciel Swipe, nuit Défi) : `background-position: top center` sur toutes les routes play.
 - **Swipe — résumé révélé** : si le **vocabulaire est terminé**, rétention / précision / cerveaux et jauge **brain-state** portent sur **toute la liste** (pas seulement la session) ; retrait du bloc **Résultats par set** ; **Tout recommencer** (reset liste + nouvelle partie) ; barre de progression et jauge alignées sur la carte (**520px** ; hauteur jauge = carte).
 - **Swipe — continuePrompt** : barre globale alignée sur la carte (**420px**) ; padding corps carte **20px** vertical ; retrait du lien **Voir les résultats** (progression déjà sauvegardée).

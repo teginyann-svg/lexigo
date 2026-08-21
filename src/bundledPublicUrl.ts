@@ -1,8 +1,8 @@
 import { appAssetUrl } from "./appBaseUrl";
 
 /**
- * URL absolue d’un fichier copié depuis `public/` vers `dist/`, valable même si la **page HTML**
- * (ex. WordPress) n’est pas au même chemin que les bundles `dist/assets/*.js`.
+ * URL absolue d’un fichier copié depuis `public/` vers `dist/`, valable même si la page HTML
+ * n’est pas au même chemin que les bundles `dist/assets/*.js`.
  *
  * - **Dev** : chemins Vite habituels (`appAssetUrl`).
  * - **Prod** : `new URL(..., import.meta.url)` depuis **ce** module (toujours sous `assets/`).

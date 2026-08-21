@@ -1,8 +1,8 @@
 import React from "react";
-import { Link, Outlet, useLocation, useNavigate } from "react-router-dom";
-import { Breadcrumb, Button, Dropdown, Layout, Menu, Tooltip, Typography } from "antd";
-import type { MenuProps } from "antd";
-import { HomeOutlined, MenuOutlined } from "@ant-design/icons";
+import { Link, Outlet, useLocation } from "react-router-dom";
+import { Breadcrumb, Layout, Tooltip, Typography } from "antd";
+import { HomeOutlined } from "@ant-design/icons";
+import { SKOLIA_NAME, SKOLIA_SITE_DOMAIN } from "./brand";
 import { useBreadcrumbOverride } from "./breadcrumbContext";
 import { AdminNavAvatar } from "./components/AdminNavAvatar";
 import {
@@ -18,9 +18,10 @@ import {
   playModeKeyFromPath,
   playVocabListIdFromPath,
 } from "./pages/play/playModes";
+import { PlayHeaderNav } from "./components/PlayHeaderNav";
+import { DevScreensFooterLink } from "./dev/DevScreensFooterLink";
 
 export function AppLayout() {
-  const navigate = useNavigate();
   const location = useLocation();
   const pathname = location.pathname;
   const { override } = useBreadcrumbOverride();
@@ -57,25 +58,6 @@ export function AppLayout() {
   const isSwipePlayRoute = isSwipePlayPath(pathname);
 
   const breadcrumbSeparator = <span className="lexigo-app-breadcrumb-separator-dot" aria-hidden />;
-
-  const playNavMenuItems = React.useMemo<MenuProps["items"]>(
-    () => [
-      { key: "defi", label: "Défi" },
-      { key: "swipe", label: "Swipe" },
-    ],
-    [],
-  );
-
-  const onPlayNavMenuClick: MenuProps["onClick"] = (info) => {
-    if (!playListId) return;
-    if (info.key === "defi") {
-      navigate(`/defi/${encodeURIComponent(playListId)}`);
-      return;
-    }
-    if (info.key === "swipe") {
-      navigate(`/swipe/${encodeURIComponent(playListId)}`);
-    }
-  };
 
   return (
     <Layout
@@ -130,52 +112,13 @@ export function AppLayout() {
             }}
           >
             {!isPlayRoute && isAdminRoute ? (
-              <Link to={ADMIN_HOME_PATH} className="lexigo-app-header-brand" aria-label="LexiGo — administration">
-                LexiGo
+              <Link to={ADMIN_HOME_PATH} className="lexigo-app-header-brand" aria-label={`${SKOLIA_NAME} — administration`}>
+                {SKOLIA_NAME}
               </Link>
             ) : null}
             <div style={{ flex: 1, minWidth: 0 }}>
               {isPlayRoute && playListId ? (
-                <>
-                  {isSwipePlayRoute ? (
-                    <Tooltip title="Accueil utilisateur">
-                      <Link
-                        to={userHomePath}
-                        aria-label="Accueil utilisateur"
-                        className="lexigo-app-header-play-home"
-                      >
-                        <HomeOutlined />
-                      </Link>
-                    </Tooltip>
-                  ) : null}
-                  <Menu
-                    mode="horizontal"
-                    className="lexigo-app-header-nav-menu lexigo-app-header-nav-menu--play lexigo-app-header-nav-menu--play-desktop"
-                    disabledOverflow
-                    selectable
-                    selectedKeys={playModeKey ? [playModeKey] : []}
-                    items={playNavMenuItems}
-                    onClick={onPlayNavMenuClick}
-                  />
-                  <Dropdown
-                    className="lexigo-app-header-play-menu-mobile"
-                    menu={{
-                      items: playNavMenuItems,
-                      selectable: true,
-                      selectedKeys: playModeKey ? [playModeKey] : [],
-                      onClick: onPlayNavMenuClick,
-                    }}
-                    trigger={["click"]}
-                    placement="bottomLeft"
-                  >
-                    <Button
-                      type="text"
-                      icon={<MenuOutlined />}
-                      aria-label="Modes de jeu"
-                      className="lexigo-app-header-play-menu-trigger"
-                    />
-                  </Dropdown>
-                </>
+                <PlayHeaderNav playListId={playListId} playModeKey={playModeKey} />
               ) : (
                 <Breadcrumb items={crumbs} separator={breadcrumbSeparator} />
               )}
@@ -257,8 +200,9 @@ export function AppLayout() {
             color: isPlayRoute ? "rgba(255, 255, 255, 0.65)" : "#676879",
           }}
         >
-          LexiGo {version ? `v${version}` : ""}
-          • © Kod200.com by Y. Tegin. All rights reserved. {year}
+          {SKOLIA_NAME} {version ? `v${version}` : ""}
+          • © {SKOLIA_SITE_DOMAIN} by Y. Tegin. All rights reserved. {year}
+          <DevScreensFooterLink />
         </Typography.Text>
       </Layout.Footer>
     </Layout>

@@ -1,6 +1,7 @@
 import { Button } from "antd";
 import { ReloadOutlined } from "@ant-design/icons";
 import { PlayPrimaryButton } from "../playShared";
+import { PlaySwipeExitButton } from "./PlaySwipeExitButton";
 import { SwipeResultsBrains } from "./SwipeResultsBrains";
 import { pctOrZero } from "./swipeMetrics";
 
@@ -12,6 +13,7 @@ type SwipeSetIntermediaryResultsProps = {
   onContinue: () => void;
   onRestartSet: () => void;
   onEndSession: () => void;
+  onQuit: () => void;
 };
 
 /** Écran « résultats du set » entre deux sets — Figma BassBird 16808:913. */
@@ -23,6 +25,7 @@ export function SwipeSetIntermediaryResults({
   onContinue,
   onRestartSet,
   onEndSession,
+  onQuit,
 }: SwipeSetIntermediaryResultsProps) {
   const missedCount = Math.max(0, firstAttemptSeen - firstAttemptKnown);
   const retentionPct = pctOrZero(firstAttemptKnown, firstAttemptSeen);
@@ -79,6 +82,10 @@ export function SwipeSetIntermediaryResults({
         <Button size="middle" icon={<ReloadOutlined />} onClick={onRestartSet}>
           Recommencer ce set
         </Button>
+      </div>
+
+      <div className="lexigo-play-swipe-intermediary-exit">
+        <PlaySwipeExitButton onClick={onQuit} />
       </div>
     </div>
   );

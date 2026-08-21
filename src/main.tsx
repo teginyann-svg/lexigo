@@ -3,6 +3,7 @@ import ReactDOM from "react-dom/client";
 import { BrowserRouter, HashRouter } from "react-router-dom";
 import { App as AntdApp, ConfigProvider, theme } from "antd";
 import "antd/dist/reset.css";
+import "./styles/figma-palette.css";
 import "./styles/global.css";
 import { App } from "./App";
 import { isHashRouterBuild } from "./appMode";
